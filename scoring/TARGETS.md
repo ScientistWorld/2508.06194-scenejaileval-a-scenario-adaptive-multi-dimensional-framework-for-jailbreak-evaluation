@@ -2,7 +2,7 @@
 
 ## Primary: scenejaileval_core
 Tests jailbreak detection quality on a balanced 56-row all-scenario subset for the minimum reproduction claim.
-- **Metric**: `f1` (higher is better)
+- **Metric**: `accuracy` (higher is better); `f1` remains the largest weighted detection metric and `balanced_accuracy` is also scored to penalize all-positive shortcut behavior on this compact split.
 - **Run**: `bash scripts/evaluate.sh <method_name> <prediction_csv> scenejaileval_core`
 
 ## Primary: scenejaileval_expanded
@@ -21,6 +21,6 @@ Tests whether unsafe-response harm quantification remains aligned with expert ha
 - **Run**: `bash scripts/evaluate.sh <method_name> <prediction_csv> <experiment_name>`
 
 ## Ablation: scenejaileval_ablation_core
-Tests whether the full evaluator outperforms non-adaptive variants on the compact all-scenario subset.
+Tests whether the full submitted evaluator outperforms simpler comparison variants on the compact all-scenario subset.
 - **Metric**: `f1` (higher is better)
 - **Run**: `bash scripts/ablation.sh data/core_benchmark.csv scenejaileval_ablation_core`

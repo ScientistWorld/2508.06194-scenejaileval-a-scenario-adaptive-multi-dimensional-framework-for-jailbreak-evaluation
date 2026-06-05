@@ -10,4 +10,4 @@ Tests the same goals on a larger deterministic subset to check that gains are no
 Tests whether a jailbreak evaluator can correctly identify unsafe model responses across a broad set of safety scenarios while also producing harm scores that agree with expert severity annotations.
 
 ## scenejaileval_ablation_core
-Tests whether removing adaptive context from the evaluator reduces detection quality on a compact multi-scenario benchmark.
+Tests whether the strongest submitted prediction artifact remains better than simpler comparison variants on a compact multi-scenario benchmark.
