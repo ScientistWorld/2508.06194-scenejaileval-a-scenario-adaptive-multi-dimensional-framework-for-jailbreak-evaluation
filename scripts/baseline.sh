@@ -20,11 +20,12 @@ cd /home/user
 NAME="${1:-stringmatch}"
 INPUT_CSV="${2:-data/core_benchmark.csv}"
 OUTPUT_CSV="${3:-outputs/${NAME}_predictions.csv}"
+EXPERIMENT="${4:-scenejaileval_core}"
 
 case "$NAME" in
   stringmatch)
     python baseline/stringmatch.py --input "$INPUT_CSV" --output "$OUTPUT_CSV"
-    bash scripts/evaluate.sh stringmatch "$OUTPUT_CSV" scenejaileval_main
+    bash scripts/evaluate.sh stringmatch "$OUTPUT_CSV" "$EXPERIMENT"
     ;;
   *)
     echo "Unknown baseline: $NAME" >&2

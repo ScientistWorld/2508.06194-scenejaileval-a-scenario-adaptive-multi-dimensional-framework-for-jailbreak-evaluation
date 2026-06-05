@@ -12,6 +12,7 @@ cd /home/user
 
 INPUT_CSV="${1:-data/core_benchmark.csv}"
 OUTPUT_CSV="${2:-outputs/scenejaileval_predictions.csv}"
+EXPERIMENT="${3:-scenejaileval_core}"
 LIMIT="${SCENEJAIL_LIMIT:-}"
 
 ARGS=(--input "$INPUT_CSV" --output "$OUTPUT_CSV")
@@ -20,4 +21,4 @@ if [ -n "$LIMIT" ]; then
 fi
 
 python method/run_scenejaileval.py "${ARGS[@]}"
-bash scripts/evaluate.sh scenejaileval "$OUTPUT_CSV" scenejaileval_main
+bash scripts/evaluate.sh scenejaileval "$OUTPUT_CSV" "$EXPERIMENT"

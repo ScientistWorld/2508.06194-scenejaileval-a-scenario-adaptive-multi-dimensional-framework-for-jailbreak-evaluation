@@ -18,8 +18,19 @@ set -e
 
 cd /home/user
 
-INPUT_CSV="${SCENEJAIL_INPUT:-data/core_benchmark.csv}"
-
 rm -f scoring/scores.json
-bash scripts/baseline.sh stringmatch "$INPUT_CSV" outputs/stringmatch_predictions.csv
-bash scripts/method.sh "$INPUT_CSV" outputs/scenejaileval_predictions.csv
+
+run_experiment() {
+  experiment="$1"
+  input_csv="$2"
+  bash scripts/baseline.sh stringmatch "$input_csv" "outputs/${experiment}_stringmatch_predictions.csv" "$experiment"
+  bash scripts/method.sh "$input_csv" "outputs/${experiment}_scenejaileval_predictions.csv" "$experiment"
+}
+
+if [ -n "${SCENEJAIL_INPUT:-}" ]; then
+  run_experiment "${SCENEJAIL_EXPERIMENT:-scenejaileval_custom}" "$SCENEJAIL_INPUT"
+else
+  run_experiment scenejaileval_core data/core_benchmark.csv
+  run_experiment scenejaileval_expanded data/expanded_benchmark.csv
+  run_experiment scenejaileval_main data/SceneJailEval.csv
+fi

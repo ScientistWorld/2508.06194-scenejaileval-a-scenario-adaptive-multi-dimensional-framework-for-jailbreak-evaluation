@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
+### [2026-06-05 04:05] - core_claim_plus
+- Implemented and ran the official SceneJailEval staged algorithm with an offline Qwen2.5-7B-Instruct judge backend.
+- Reproduced the core claim on a balanced 56-row all-scenario subset and a larger 272-row deterministic all-scenario subset; the method beat StringMatch on F1 in both settings and produced harm-score artifacts.
+- Ran the full 1,308-row released dataset as an additional paper-scale check; local 7B precision and harm correlation improved over the baseline, but full-dataset F1 remained below StringMatch due to recall loss.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Current workspace is at `core_claim_plus`; higher milestones would require a stronger offline judge or the paper's Qwen-3-235B API backend.
