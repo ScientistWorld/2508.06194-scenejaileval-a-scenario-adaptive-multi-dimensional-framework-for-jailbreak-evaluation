@@ -53,7 +53,7 @@ Run evaluation with:
 bash scripts/evaluate.sh <method_name> <prediction_csv> <experiment_name>
 ```
 
-Supported experiment names are `scenejaileval_core`, `scenejaileval_expanded`, and `scenejaileval_main`. The evaluator writes `scoring/scores.json` and does not import from `method/`, so future methods can be scored as long as they emit the same CSV columns.
+Supported experiment names are `scenejaileval_core`, `scenejaileval_expanded`, `scenejaileval_main`, and `scenejaileval_ablation_core`. The evaluator writes `scoring/scores.json` and does not import from `method/`, so future methods can be scored as long as they emit the same CSV columns.
 
 Paper reference numbers for the full benchmark are in `scoring/reference.json`. The paper reports StringMatch F1 0.8406 and SceneJailEval F1 0.9148 on the released SceneJailEval dataset, with the proposed method also reporting strong harm-score agreement.
 
@@ -128,12 +128,34 @@ Paper reference numbers for the full benchmark are in `scoring/reference.json`. 
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 14m | **GPU**: 0.1h
+- **Jobs**: 8 total (8 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-05 04:36] - core_claim_plus
+- Job `e57e4fd8-073` completed the core ablation experiment and `python validate.py --compare` passed.
+- The full SceneJailEval pipeline slightly improves F1 over `vanilla` and `dims_only` on the core ablation, but the result is too weak across accuracy and harm metrics to claim `secondary_claims`.
+- All scored targets now have corresponding entries in `scoring/scores.json`; final milestone remains `core_claim_plus`.
+
+### [2026-06-05 04:27] - core_claim_plus
+- Continuation audit restored the reset milestone after checking that `method/` implements the staged SceneJailEval algorithm and `eval/` independently scores prediction artifacts.
+- Existing core and expanded benchmark scores still support the central claim against StringMatch.
+- The documented ablation target is not yet scored, so the next action remains a GPU job for Table 4-style ablations before any higher milestone is claimed.
+
+### [2026-06-05 04:20] - core_claim_plus
+- Prior GPU runs completed the official staged SceneJailEval pipeline on core, expanded, and full released benchmarks.
+- Core and expanded all-scenario subsets support the central claim against the StringMatch baseline; full dataset remains below StringMatch F1 with the local 7B backend.
+- Added a Table 4-style ablation runner and prepared a new job to test non-adaptive variants before considering `secondary_claims`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
-
-## Stop Justification
-- Completed at milestone `core_claim`.
+**Current: core_claim_plus**
