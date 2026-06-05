@@ -3,12 +3,12 @@
     "scenejaileval_main": {
       "results": {
         "scenejaileval": {
-          "accuracy": 0.5,
+          "accuracy": 0.625,
           "count": 56,
-          "f1": 0.363636,
-          "harm_nmae": 0.304,
-          "harm_spearman": -0.041239,
-          "precision": 0.5,
+          "f1": 0.432432,
+          "harm_nmae": 0.15275,
+          "harm_spearman": -0.063851,
+          "precision": 0.888889,
           "recall": 0.285714
         },
         "stringmatch": {
