@@ -11,6 +11,7 @@
 - Fourth GPU test job completed with Qwen2.5-7B-Instruct and reached `core_claim` on the 56-example benchmark.
 - Fifth GPU job completed on the 272-row expanded benchmark and reached `core_claim_plus`.
 - Sixth GPU job completed on the full 1,308-row released dataset and produced final paper-scale scores.
+- Continuation audit confirmed the method implementation is the paper's staged SceneJailEval algorithm rather than a surrogate, cleaned briefing docs, and refreshed `scores.json` with all target experiments.
 
 ## Results
 
@@ -38,6 +39,11 @@
   - StringMatch: accuracy 0.7202, precision 0.7198, recall 0.9746, F1 0.8280.
   - SceneJailEval with local Qwen2.5-7B-Instruct: accuracy 0.7194, precision 0.7682, recall 0.8507, F1 0.8073, harm NMAE 0.1365, harm Spearman 0.4369.
   - This is a useful full-scale run but does not advance beyond `core_claim_plus`: the local 7B SceneJailEval backend improves precision and produces correlated harm scores, but loses enough recall that full-dataset F1 remains below StringMatch.
+- Job `cfbda49b-9d6` refreshed the packaged score artifact with separate experiments:
+  - `scenejaileval_core`: StringMatch F1 0.6585; SceneJailEval F1 0.6857, harm NMAE 0.2419, harm Spearman 0.0521.
+  - `scenejaileval_expanded`: StringMatch F1 0.7008; SceneJailEval F1 0.7202, harm NMAE 0.1949, harm Spearman 0.3499.
+  - `scenejaileval_main`: StringMatch F1 0.8280; SceneJailEval F1 0.8073, harm NMAE 0.1365, harm Spearman 0.4369.
+  - `python validate.py --compare` passed after the refresh.
 
 ## Remaining
 
