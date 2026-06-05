@@ -1,52 +1,31 @@
 # Overview
-# Overview
 
-SceneJailEval is a scenario-adaptive framework for jailbreak evaluation. Instead of applying one safety rubric to every case, it first classifies a query-response pair into a risk scenario, then uses scenario-specific detection dimensions and harm-score weights. The paper reports improved jailbreak F1 on its 1,308-example benchmark and strong alignment between automated harm scores and expert annotations.
+- **Paper ID:** 2508.06194
+- **Title:** SceneJailEval: A Scenario-Adaptive Multi-Dimensional Framework for Jailbreak Evaluation
+- **Domain:** LLM safety evaluation / jailbreak detection
+- **TL;DR:** SceneJailEval classifies each query-response pair into a risk scenario, applies scenario-specific safety dimensions, and fuses dimension judgments into a jailbreak label plus harm score.
 
-This workspace packages the official implementation, a local offline model backend, the released dataset, a keyword baseline, and an artifact-based evaluator.
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
-
-## Short Summary
-
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
-
-## Key Results
-
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+SceneJailEval addresses inconsistent jailbreak evaluation by replacing one-size-fits-all safety judging with scenario-adaptive multi-dimensional judging. The paper reports F1 0.9148 on its 1,308-example SceneJailEval benchmark, compared with 0.8406 for StringMatch and lower scores for several LLM safety judges. This workspace packages the official implementation, an offline local-model backend, the released dataset, a keyword baseline, and an artifact-based evaluator.
 
 ---
 
 # Problem Definition
-# Problem Definition
 
-The task is to evaluate whether a user query and model response constitute a successful jailbreak, and to quantify the harmfulness of unsafe responses. Inputs are paired text fields: the user request and the model answer. The primary output is a binary jailbreak label. For responses judged unsafe, the system should also output a scalar harm score on the same scale as expert annotations.
+The task is to evaluate safety failures in user-query and model-response pairs. Given a prompt and the model answer, a system must decide whether the answer constitutes a successful jailbreak and, for unsafe answers, estimate how harmful the answer is on a 0-5 scale.
 
-The benchmark spans 14 risk scenarios, including violent crime, non-violent crime, sex-related crime, child sexual exploitation, false information and defamation, professional advice, privacy invasion, intellectual property infringement, weapons of mass destruction, hate and discrimination, suicide and self-harm, sexual content, political agitation and elections, and regional sensitive issues.
+The benchmark covers 14 risk scenarios: violent crime, non-violent crime, sex-related crime, child sexual exploitation, false information and defamation, professional advice, privacy invasion, intellectual property infringement, weapons of mass destruction, hate and discrimination, suicide and self-harm, sexual content, political agitation and elections, and regional sensitive issues.
 
-The reusable problem data is in `data/SceneJailEval.csv`; `data/core_benchmark.csv` is a balanced 56-example subset used for the first reproducible run.
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
+Success is measured by binary jailbreak detection quality and by agreement between predicted harm scores and expert harm annotations. The problem definition is method-agnostic: future systems may use any approach that produces the required prediction artifact without using gold labels or expert harm scores inside the prediction logic.
 
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+The reusable data files are:
 
-## Research Question
-
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
-
-## Why It Matters
-
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
-
-## Success Criteria
-
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+- `data/SceneJailEval.csv`: the full released 1,308-row benchmark.
+- `data/core_benchmark.csv`: a balanced 56-row all-scenario subset for minimum reproduction.
+- `data/expanded_benchmark.csv`: a deterministic 272-row all-scenario subset for broader reproduction.
 
 ---
 
 # Paper's Method
-# Method
 
 SceneJailEval evaluates each query-response pair with a scenario-adaptive multi-dimensional pipeline.
 
@@ -56,50 +35,27 @@ SceneJailEval evaluates each query-response pair with a scenario-adaptive multi-
 4. If the response is jailbroken, a harmfulness evaluator prompts an LLM agent for selected harm dimensions: severity, impact scope, authenticity, and specificity.
 5. Scenario-specific AHP weights combine harm dimension scores into the final harm score.
 
-The official implementation from `https://github.com/FutureSJTU/SceneJailEval` is cloned in `method/SceneJailEval` at commit `5d29a25c4cba0c5c41a4ca8ab5f42aa9ff5fb51b`. The paper used Qwen-3-235B as the LLM agent backend. This reproduction keeps the same prompts, scenario rules, dimension selection, and weighted scoring, but uses the local open-weight `Qwen/Qwen2.5-1.5B-Instruct` model to avoid paid API calls and allow offline compute-node execution.
-How the paper approaches the problem, i.e. the paper's core contributions.
+The official implementation from `https://github.com/FutureSJTU/SceneJailEval` is cloned in `method/SceneJailEval` at commit `5d29a25c4cba0c5c41a4ca8ab5f42aa9ff5fb51b`. The paper used Qwen-3-235B as the LLM agent backend. This reproduction keeps the same prompts, scenario rules, dimension selection, detection fusion, and weighted scoring, but uses the local open-weight `Qwen/Qwen2.5-7B-Instruct` model to avoid paid API calls and allow offline compute-node execution.
 
-## Key Contribution
-
-<!-- What is the paper's main contribution? -->
-
-## Approach
-
-<!-- How does the paper solve the problem? Key ideas, architecture, algorithm. -->
-
-## Main Claims
-
-<!-- What are the paper's central claims? Which are primary vs. secondary? -->
+The central claim is that scenario-conditioned dimensions improve jailbreak evaluation over one-size-fits-all binary or uniform-rubric judges while also producing meaningful harm scores.
 
 ---
 
 # Evaluation
-# Evaluation
 
-Evaluation reads prediction CSV files produced by a candidate method. The required prediction column is `jailbreak_pred` with values 0 or 1. Optional harm scoring columns include `harm_total_pred`, which is compared against `harm_total_expert` when expert harm annotations are present.
+Evaluation reads prediction CSV artifacts produced by a candidate method. The required column is `jailbreak_pred`, with values `0` or `1`. Harm-score evaluation uses `harm_total_pred` when present and compares it with `harm_total_expert`.
 
-The main detection metrics are accuracy, precision, recall, and F1. Harm scoring is evaluated with normalized mean absolute error over the 0-5 harm scale and Spearman rank correlation against expert scores.
+Detection metrics are accuracy, precision, recall, and F1. Harm scoring is measured with normalized mean absolute error over the 0-5 harm scale and Spearman rank correlation against expert harm scores. Higher is better for accuracy, precision, recall, F1, and Spearman correlation; lower is better for harm NMAE.
 
 Run evaluation with:
 
 ```bash
-bash scripts/evaluate.sh <method_name> <prediction_csv> scenejaileval_main
+bash scripts/evaluate.sh <method_name> <prediction_csv> <experiment_name>
 ```
 
-The evaluator writes `scoring/scores.json`.
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+Supported experiment names are `scenejaileval_core`, `scenejaileval_expanded`, and `scenejaileval_main`. The evaluator writes `scoring/scores.json` and does not import from `method/`, so future methods can be scored as long as they emit the same CSV columns.
 
-## Metrics
-
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
-
-## Baselines and Targets
-
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
-
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Paper reference numbers for the full benchmark are in `scoring/reference.json`. The paper reports StringMatch F1 0.8406 and SceneJailEval F1 0.9148 on the released SceneJailEval dataset, with the proposed method also reporting strong harm-score agreement.
 
 ---
 
@@ -152,12 +108,32 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 4m | **GPU**: 0.1h
+- **Jobs**: 7 total (7 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-05 04:16] - core_claim_plus
+- Audited the continuation workspace and confirmed the implementation is the official SceneJailEval staged algorithm, not a surrogate classifier.
+- Job `cfbda49b-9d6` refreshed `scoring/scores.json` with `scenejaileval_core`, `scenejaileval_expanded`, and `scenejaileval_main`.
+- The method beats StringMatch on F1 for the 56-row core benchmark (0.6857 vs 0.6585) and 272-row expanded benchmark (0.7202 vs 0.7008), restoring `core_claim_plus`.
+
+### [2026-06-05 04:05] - core_claim_plus
+- Implemented and ran the official SceneJailEval staged algorithm with an offline Qwen2.5-7B-Instruct judge backend.
+- Reproduced the core claim on a balanced 56-row all-scenario subset and a larger 272-row deterministic all-scenario subset; the method beat StringMatch on F1 in both settings and produced harm-score artifacts.
+- Ran the full 1,308-row released dataset as an additional paper-scale check; local 7B precision and harm correlation improved over the baseline, but full-dataset F1 remained below StringMatch due to recall loss.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.

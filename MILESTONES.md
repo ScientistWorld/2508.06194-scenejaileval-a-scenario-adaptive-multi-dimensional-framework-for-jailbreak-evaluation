@@ -15,4 +15,4 @@
 - Ran the full 1,308-row released dataset as an additional paper-scale check; local 7B precision and harm correlation improved over the baseline, but full-dataset F1 remained below StringMatch due to recall loss.
 
 ## Stop Justification
-- Current workspace is at `core_claim_plus`; higher milestones would require a stronger offline judge or the paper's Qwen-3-235B API backend.
+- Completed at milestone `core_claim_plus`.
