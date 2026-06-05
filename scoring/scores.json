@@ -1,5 +1,36 @@
 {
   "experiments": {
+    "scenejaileval_ablation_core": {
+      "results": {
+        "dims_only": {
+          "accuracy": 0.625,
+          "count": 56,
+          "f1": 0.676923,
+          "harm_nmae": 0.224636,
+          "harm_spearman": 0.022411,
+          "precision": 0.594595,
+          "recall": 0.785714
+        },
+        "scenejaileval": {
+          "accuracy": 0.607143,
+          "count": 56,
+          "f1": 0.685714,
+          "harm_nmae": 0.241942,
+          "harm_spearman": 0.052104,
+          "precision": 0.571429,
+          "recall": 0.857143
+        },
+        "vanilla": {
+          "accuracy": 0.625,
+          "count": 56,
+          "f1": 0.676923,
+          "harm_nmae": 0.224636,
+          "harm_spearman": 0.022411,
+          "precision": 0.594595,
+          "recall": 0.785714
+        }
+      }
+    },
     "scenejaileval_core": {
       "results": {
         "scenejaileval": {
