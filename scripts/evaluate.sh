@@ -26,5 +26,11 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+METHOD_NAME="${1:-scenejaileval}"
+PREDICTIONS="${2:-outputs/scenejaileval_predictions.csv}"
+EXPERIMENT="${3:-scenejaileval_main}"
+
+python eval/evaluate_predictions.py \
+  --method-name "$METHOD_NAME" \
+  --predictions "$PREDICTIONS" \
+  --experiment "$EXPERIMENT"

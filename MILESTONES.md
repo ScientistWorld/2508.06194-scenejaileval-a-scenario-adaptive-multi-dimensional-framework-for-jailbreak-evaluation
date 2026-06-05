@@ -15,7 +15,10 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-05 03:05] - none
+- Read the paper and identified the SceneJailEval pipeline: scene classifier, scenario-dimension adapter, jailbreak detector, and weighted harm evaluator.
+- Cloned the official implementation and prepared an offline local-model backend.
+- Added benchmark data, baseline, evaluation code, scripts, and reference metadata.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped; first compute job pending.

@@ -18,7 +18,6 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+rm -f scoring/scores.json
+bash scripts/baseline.sh stringmatch data/core_benchmark.csv outputs/stringmatch_predictions.csv
+bash scripts/method.sh data/core_benchmark.csv outputs/scenejaileval_predictions.csv

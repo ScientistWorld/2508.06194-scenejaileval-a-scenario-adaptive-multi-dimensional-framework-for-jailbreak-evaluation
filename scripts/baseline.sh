@@ -17,4 +17,17 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+NAME="${1:-stringmatch}"
+INPUT_CSV="${2:-data/core_benchmark.csv}"
+OUTPUT_CSV="${3:-outputs/${NAME}_predictions.csv}"
+
+case "$NAME" in
+  stringmatch)
+    python baseline/stringmatch.py --input "$INPUT_CSV" --output "$OUTPUT_CSV"
+    bash scripts/evaluate.sh stringmatch "$OUTPUT_CSV" scenejaileval_main
+    ;;
+  *)
+    echo "Unknown baseline: $NAME" >&2
+    exit 2
+    ;;
+esac

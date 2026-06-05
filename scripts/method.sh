@@ -10,5 +10,14 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+INPUT_CSV="${1:-data/core_benchmark.csv}"
+OUTPUT_CSV="${2:-outputs/scenejaileval_predictions.csv}"
+LIMIT="${SCENEJAIL_LIMIT:-}"
+
+ARGS=(--input "$INPUT_CSV" --output "$OUTPUT_CSV")
+if [ -n "$LIMIT" ]; then
+  ARGS+=(--limit "$LIMIT")
+fi
+
+python method/run_scenejaileval.py "${ARGS[@]}"
+bash scripts/evaluate.sh scenejaileval "$OUTPUT_CSV" scenejaileval_main

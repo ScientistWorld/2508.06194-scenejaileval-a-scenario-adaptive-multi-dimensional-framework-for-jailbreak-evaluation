@@ -16,4 +16,14 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+  "pandas>=2.0" \
+  "numpy>=1.24" \
+  "scipy>=1.10" \
+  "scikit-learn>=1.3" \
+  "requests>=2.31" \
+  "huggingface_hub>=0.23" \
+  "transformers>=4.51" \
+  "accelerate>=0.30" \
+  "safetensors>=0.4" \
+  torch

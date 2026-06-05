@@ -13,8 +13,8 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+export SCENEJAIL_BACKEND=local
+export SCENEJAIL_LOCAL_MODEL=/home/user/data/downloads/Qwen2.5-1.5B-Instruct
+export SCENEJAIL_MAX_NEW_TOKENS=32
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+bash scripts/reproduce.sh
