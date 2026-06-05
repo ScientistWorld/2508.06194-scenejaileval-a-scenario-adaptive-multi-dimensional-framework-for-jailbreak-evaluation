@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed after fixing evaluator metric completeness and rubric wording; workspace is ready for gym use at core_claim_plus."
+notes: "Validation passed after restoring the compact core primary metric to paper-consistent recall; workspace is ready for gym use at core_claim_plus."

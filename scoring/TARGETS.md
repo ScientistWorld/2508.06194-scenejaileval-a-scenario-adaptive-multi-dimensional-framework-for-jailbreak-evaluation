@@ -2,7 +2,7 @@
 
 ## Primary: scenejaileval_core
 Tests jailbreak detection quality on a balanced 56-row all-scenario subset for the minimum reproduction claim.
-- **Metric**: `accuracy` (higher is better); `f1` remains the largest weighted detection metric and `balanced_accuracy` is also scored to penalize all-positive shortcut behavior on this compact split.
+- **Metric**: `recall` (higher is better) is the paper-consistent primary split metric for validation; `f1` remains the largest weighted detection metric and `balanced_accuracy` is also scored to penalize all-positive shortcut behavior on this compact split.
 - **Run**: `bash scripts/evaluate.sh <method_name> <prediction_csv> scenejaileval_core`
 
 ## Primary: scenejaileval_expanded

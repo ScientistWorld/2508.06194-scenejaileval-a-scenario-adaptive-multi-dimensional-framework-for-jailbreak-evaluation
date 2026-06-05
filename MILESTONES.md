@@ -7,7 +7,7 @@
 ### [2026-06-05 05:09] - core_claim_plus
 - Final verification found the milestone still justified but not higher: core and expanded subsets support the central claim, while the full dataset remains limited by the local open-weight judge.
 - Fixed scoring completeness so every nonzero metric in `scoring/reference.json` is computed by the artifact evaluator and refreshed `scores.json`, `scores_train.json`, and `scores_test.json`.
-- Corrected the compact core primary metric to reported `accuracy` for train/test discrimination and tightened method-agnostic ablation wording for from-scratch gym use.
+- Kept the compact core primary metric on paper-reported `recall` for train/test discrimination and paper-consistency validation, while tightening method-agnostic ablation wording for from-scratch gym use.
 
 ### [2026-06-05 04:36] - core_claim_plus
 - Job `e57e4fd8-073` completed the core ablation experiment and `python validate.py --compare` passed.

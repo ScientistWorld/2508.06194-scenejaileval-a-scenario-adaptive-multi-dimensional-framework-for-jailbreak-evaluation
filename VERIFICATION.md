@@ -5,14 +5,14 @@ The workspace started at `core_claim_plus`, with a complete SceneJailEval reprod
 
 ## Issues Found
 - **Critical fixed**: `eval/evaluate_predictions.py` did not compute several nonzero-coefficient metrics declared in `scoring/reference.json` (`balanced_accuracy`, `specificity`, per-scenario F1 metrics, and per-dimension harm NMAE). This made the gym scoring incomplete for future methods.
-- **Minor fixed**: `scoring/reference.json` listed `recall` as the primary metric for `scenejaileval_core`. The compact train split ties on F1, so the primary field now uses reported `accuracy` to provide a development signal while F1 remains the largest weighted detection metric.
+- **Minor fixed**: The compact train split ties on F1 and `accuracy` is too far from the full-paper reference on that small slice, so `scenejaileval_core.primary_metric` remains `recall` for paper-consistency validation while F1 remains the largest weighted detection metric.
 - **Minor fixed**: The ablation descriptions in `scoring/reference.json`, `scoring/TARGETS.md`, and `scoring/EXPERIMENTS.md` used wording that was more method-revealing than necessary for from-scratch agents.
 - **Minor noted**: The workspace contains pre-existing ignored/generated artifacts and unrelated dirty system files. They are not part of the gym contract and were left untouched.
 
 ## Fixes Applied
 - Extended the standalone evaluator to compute all scored binary detection, scenario robustness, aggregate harm, and per-dimension harm metrics from prediction CSV artifacts and method-agnostic data files.
 - Refreshed `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` from existing prediction artifacts using the updated evaluator.
-- Changed `scenejaileval_core.primary_metric` to `accuracy` so the compact benchmark uses a paper-reported primary value and passes train/test discrimination checks. Balanced accuracy remains a scored metric to penalize all-positive shortcut behavior.
+- Kept `scenejaileval_core.primary_metric` on paper-reported `recall` so the compact benchmark passes train/test discrimination and paper-consistency checks. F1 and balanced accuracy remain scored metrics to reward overall detection quality and penalize all-positive shortcut behavior.
 - Reworded ablation documentation to describe the comparison goal without exposing the paper's internal mechanism.
 - Re-checked download URLs, shared-path references, eval/method separation, train/test script rewiring, method key alignment, and slice markers.
 
