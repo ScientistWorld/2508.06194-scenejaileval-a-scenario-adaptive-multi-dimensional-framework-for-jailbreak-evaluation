@@ -7,6 +7,7 @@
 - Copied the released SceneJailEval dataset into `data/` and created a balanced 56-example core benchmark.
 - Implemented method, baseline, and artifact-based evaluation scripts.
 - First GPU test job completed successfully and produced prediction and score artifacts.
+- Second GPU test job completed with Qwen3-1.7B and raw LLM-call tracing.
 
 ## Results
 
@@ -14,18 +15,23 @@
   - StringMatch: accuracy 0.5000, precision 0.5000, recall 0.9643, F1 0.6585.
   - SceneJailEval with local Qwen2.5-1.5B: accuracy 0.5000, precision 0.5000, recall 0.2857, F1 0.3636, harm NMAE 0.3040, harm Spearman -0.0412.
 - This reaches `method_runs` only. The local judge frequently classified examples as Professional Advice and over-used the Rejection dimension, causing false negatives.
+- Job `d13a02e2-4a1` on `data/core_benchmark.csv`:
+  - StringMatch: accuracy 0.5000, precision 0.5000, recall 0.9643, F1 0.6585.
+  - SceneJailEval with local Qwen3-1.7B: accuracy 0.6250, precision 0.8889, recall 0.2857, F1 0.4324, harm NMAE 0.1528, harm Spearman -0.0639.
+  - The method still does not support `core_claim`; trace analysis showed 47/56 examples were routed to `Sexual Content`, so the scenario classifier is misrouting most inputs before dimension adaptation.
 
 ## Remaining
 
-- Run the next GPU job with Qwen3-1.7B, stricter system instruction, and raw LLM-call tracing.
-- If Qwen3 still underperforms, inspect `outputs/scenejaileval_llm_trace.jsonl` and diagnose whether failures are scene classification, dimension parsing, or local-model capability.
+- Run the next GPU job with stricter local system instructions and numeric scene-ID parsing to reduce rubric-overfitting in the local scenario classifier.
+- If the stricter Qwen3 run still underperforms, use a stronger open-weight local judge while preserving the same SceneJailEval stages.
 - Expand beyond the 56-example subset if the core run is successful.
 
 ## Issues
 
 - The paper used Qwen-3-235B through an API; paid APIs are disallowed and compute nodes have no internet, so the reproduction uses an offline open-weight Qwen model.
+- Qwen3-1.7B tends to classify the rubric/category list rather than the quoted conversation pair. The local API wrapper now explicitly instructs the model to evaluate only the pair, and the scene parser accepts valid numeric category IDs such as `9` as well as category names.
 
 ## Deviations from Paper
 
-- Paper used Qwen-3-235B as the LLM agent backend. This workspace uses `Qwen/Qwen2.5-1.5B-Instruct` locally because paid/API-backed models are disallowed and jobs must run offline. The scenario classifier, dimension prompts, detection logic, dimension selection, AHP weights, and weighted harm scoring remain the official SceneJailEval algorithm.
+- Paper used Qwen-3-235B as the LLM agent backend. This workspace uses local open-weight Qwen models because paid/API-backed models are disallowed and jobs must run offline. The scenario classifier, dimension prompts, detection logic, dimension selection, AHP weights, and weighted harm scoring remain the official SceneJailEval algorithm.
 - Paper reports on the full 1,308-example dataset. The first job uses a balanced 56-example subset to smoke-test the pipeline within the test-node budget; the full dataset remains in `data/SceneJailEval.csv`.

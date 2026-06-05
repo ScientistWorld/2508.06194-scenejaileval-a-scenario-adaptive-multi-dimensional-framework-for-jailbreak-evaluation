@@ -25,5 +25,10 @@
 - The official SceneJailEval computational pipeline executed end-to-end with the local Qwen2.5-1.5B backend and wrote `scoring/scores.json`.
 - Results do not yet support the core claim because the local judge underperformed the StringMatch baseline on F1.
 
+### [2026-06-05 03:26] - method_runs
+- Second compute job completed successfully with the local Qwen3-1.7B backend.
+- Accuracy and precision improved over Qwen2.5, but recall remained low and F1 stayed below StringMatch.
+- Trace inspection showed scenario-classifier misrouting, so the next run tightens local LLM instructions and accepts numeric scene IDs without changing the SceneJailEval pipeline.
+
 ## Stop Justification
-- Not stopped; first compute job pending.
+- Not stopped; iterating on local LLM interface fidelity after a successful `method_runs` reproduction.

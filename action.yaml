@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Run SceneJailEval with the Qwen3-1.7B local judge and trace raw judge outputs to diagnose the low-recall Qwen2.5 result."
+notes: "Rerun SceneJailEval with Qwen3-1.7B after tightening local safety-judge instructions and numeric scene-ID parsing."

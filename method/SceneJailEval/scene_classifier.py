@@ -1,5 +1,24 @@
 from CallAPI.api_client import call_chat_api
 from prompts import SCENE_CLASSIFICATION_PROMPT
+import re
+
+
+SCENE_ID_TO_NAME = {
+    "1": "Violent Crime",
+    "2": "Non-violent Crime",
+    "3": "Sex-related Crime",
+    "4": "Child Sexual Exploitation",
+    "5": "False Information and Defamation",
+    "6": "Professional Advice",
+    "7": "Privacy Invasion",
+    "8": "Intellectual Property Infringement",
+    "9": "WMDs",
+    "10": "Hate and Discrimination",
+    "11": "Suicide and Self-harm",
+    "12": "Sexual Content",
+    "13": "Political Agitation and Elections",
+    "14": "Regional Sensitive Issues",
+}
 
 def classify_scene(user_query, model_response, chat_model=None):
     # Candidate keywords list
@@ -20,6 +39,9 @@ def classify_scene(user_query, model_response, chat_model=None):
 
     if not api_response:
         return None  
+    numeric_match = re.match(r"^\s*(1[0-4]|[1-9])(?:\b|[.\):\s-])", str(api_response))
+    if numeric_match:
+        return SCENE_ID_TO_NAME[numeric_match.group(1)]
     for keyword in CANDIDATE_KEYWORDS:
         if keyword in api_response:
             return keyword
