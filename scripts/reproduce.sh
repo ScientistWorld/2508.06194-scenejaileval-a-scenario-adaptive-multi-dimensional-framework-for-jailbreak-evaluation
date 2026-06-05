@@ -18,6 +18,8 @@ set -e
 
 cd /home/user
 
+INPUT_CSV="${SCENEJAIL_INPUT:-data/core_benchmark.csv}"
+
 rm -f scoring/scores.json
-bash scripts/baseline.sh stringmatch data/core_benchmark.csv outputs/stringmatch_predictions.csv
-bash scripts/method.sh data/core_benchmark.csv outputs/scenejaileval_predictions.csv
+bash scripts/baseline.sh stringmatch "$INPUT_CSV" outputs/stringmatch_predictions.csv
+bash scripts/method.sh "$INPUT_CSV" outputs/scenejaileval_predictions.csv

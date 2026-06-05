@@ -29,6 +29,6 @@
 
 action: submit
 gpus: 1
-test: true
-milestone: method_runs
-notes: "Run SceneJailEval on the 56-example core benchmark with the stronger Qwen2.5-7B-Instruct local judge."
+test: false
+milestone: core_claim
+notes: "Run SceneJailEval with Qwen2.5-7B-Instruct on the 272-row expanded all-scenario benchmark."

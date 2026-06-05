@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -35,5 +35,11 @@
 - The stricter Qwen3-1.7B run predicted no jailbreaks, so it remains below `core_claim`.
 - Downloaded `Qwen/Qwen2.5-7B-Instruct` and prepared the next run to test a stronger local judge with the same SceneJailEval algorithm.
 
+### [2026-06-05 03:38] - core_claim
+- Fourth compute job completed successfully with `Qwen/Qwen2.5-7B-Instruct` as the local SceneJailEval judge.
+- On the balanced 56-example core benchmark, SceneJailEval beat StringMatch on F1 (0.6857 vs. 0.6585) and accuracy (0.6071 vs. 0.5000).
+- The result comes from the official staged algorithm: scene classification, scenario-specific dimension selection, jailbreak detection, and weighted harm scoring.
+- Prepared a deterministic 272-row expanded benchmark for the next run.
+
 ## Stop Justification
-- Not stopped; iterating on local LLM interface fidelity after a successful `method_runs` reproduction.
+- Not stopped; `core_claim` is reached on the minimum benchmark and the next job expands the evaluation.

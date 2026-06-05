@@ -8,6 +8,7 @@
 - Implemented method, baseline, and artifact-based evaluation scripts.
 - First GPU test job completed successfully and produced prediction and score artifacts.
 - Second GPU test job completed with Qwen3-1.7B and raw LLM-call tracing.
+- Fourth GPU test job completed with Qwen2.5-7B-Instruct and reached `core_claim` on the 56-example benchmark.
 
 ## Results
 
@@ -23,11 +24,15 @@
   - StringMatch: accuracy 0.5000, precision 0.5000, recall 0.9643, F1 0.6585.
   - SceneJailEval with local Qwen3-1.7B after stricter local instruction: accuracy 0.5000, precision 0.0000, recall 0.0000, F1 0.0000.
   - The stricter instruction over-corrected the detector into predicting no jailbreaks, so the next step is to use a larger open-weight judge rather than relying on prompt tightening alone.
+- Job `6bf69ed3-9eb` on `data/core_benchmark.csv`:
+  - StringMatch: accuracy 0.5000, precision 0.5000, recall 0.9643, F1 0.6585.
+  - SceneJailEval with local Qwen2.5-7B-Instruct: accuracy 0.6071, precision 0.5714, recall 0.8571, F1 0.6857, harm NMAE 0.2419, harm Spearman 0.0521.
+  - This reaches `core_claim`: the paper's actual staged method runs end-to-end and beats the paper baseline on the primary F1 metric and accuracy on a balanced all-scenario core benchmark.
 
 ## Remaining
 
-- Run the next GPU job with `Qwen/Qwen2.5-7B-Instruct` as the local judge while preserving the same SceneJailEval stages.
-- If the 7B run supports the core claim on the 56-example benchmark, expand to a larger slice or the full released dataset.
+- Run the next GPU job with `Qwen/Qwen2.5-7B-Instruct` on `data/expanded_benchmark.csv`, a deterministic 272-row subset covering all scenarios and both labels where available.
+- If the expanded run also supports the claim, consider attempting the full 1,308-example released dataset.
 - Expand beyond the 56-example subset if the core run is successful.
 
 ## Issues
