@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run CPU-only train/test split scoring from existing prediction CSVs and populate scores_train/test.json."
+notes: "Stratified disjoint row split; 135 train metrics, 135 test metrics; proposed main F1 0.804845/0.794595 and harm NMAE 0.129632/0.144129 train/test; compact worst_scene_f1 retained as zero-weight diagnostic due floor saturation."
