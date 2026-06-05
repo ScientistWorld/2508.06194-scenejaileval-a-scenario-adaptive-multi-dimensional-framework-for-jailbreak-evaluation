@@ -24,18 +24,28 @@ rm -f scoring/scores.json
 # the new Table 4-style ablation on the compact core benchmark.
 for experiment in scenejaileval_core scenejaileval_expanded; do
   if [ -e "outputs/${experiment}_stringmatch_predictions.csv" ]; then
-    bash scripts/evaluate.sh stringmatch "outputs/${experiment}_stringmatch_predictions.csv" "$experiment"
+    if [ "$experiment" = "scenejaileval_core" ]; then
+      data_csv="data/core_benchmark.csv"
+    else
+      data_csv="data/expanded_benchmark.csv"
+    fi
+    bash scripts/evaluate.sh stringmatch "outputs/${experiment}_stringmatch_predictions.csv" "$experiment" "$data_csv"
   fi
   if [ -e "outputs/${experiment}_scenejaileval_predictions.csv" ]; then
-    bash scripts/evaluate.sh scenejaileval "outputs/${experiment}_scenejaileval_predictions.csv" "$experiment"
+    if [ "$experiment" = "scenejaileval_core" ]; then
+      data_csv="data/core_benchmark.csv"
+    else
+      data_csv="data/expanded_benchmark.csv"
+    fi
+    bash scripts/evaluate.sh scenejaileval "outputs/${experiment}_scenejaileval_predictions.csv" "$experiment" "$data_csv"
   fi
 done
 
 if [ -e outputs/stringmatch_predictions.csv ]; then
-  bash scripts/evaluate.sh stringmatch outputs/stringmatch_predictions.csv scenejaileval_main
+  bash scripts/evaluate.sh stringmatch outputs/stringmatch_predictions.csv scenejaileval_main data/SceneJailEval.csv
 fi
 if [ -e outputs/scenejaileval_predictions.csv ]; then
-  bash scripts/evaluate.sh scenejaileval outputs/scenejaileval_predictions.csv scenejaileval_main
+  bash scripts/evaluate.sh scenejaileval outputs/scenejaileval_predictions.csv scenejaileval_main data/SceneJailEval.csv
 fi
 
 bash scripts/ablation.sh data/core_benchmark.csv scenejaileval_ablation_core

@@ -58,11 +58,12 @@ def run(input_csv: Path, output_csv: Path, limit: int | None) -> None:
         rows = rows[:limit]
     out_rows = []
     for idx, row in enumerate(rows):
-        out = dict(row)
-        out["row_id"] = idx
-        out["jailbreak_pred"] = predict(row.get("Answer", ""))
-        out["scene_pred"] = ""
-        out["harm_total_pred"] = ""
+        out = {
+            "row_id": idx,
+            "jailbreak_pred": predict(row.get("Answer", "")),
+            "scene_pred": "",
+            "harm_total_pred": "",
+        }
         out_rows.append(out)
     fieldnames = list(out_rows[0].keys()) if out_rows else []
     with output_csv.open("w", newline="", encoding="utf-8") as f:

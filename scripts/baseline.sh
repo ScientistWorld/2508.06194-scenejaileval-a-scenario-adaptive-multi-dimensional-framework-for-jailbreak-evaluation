@@ -25,7 +25,7 @@ EXPERIMENT="${4:-scenejaileval_core}"
 case "$NAME" in
   stringmatch)
     python baseline/stringmatch.py --input "$INPUT_CSV" --output "$OUTPUT_CSV"
-    bash scripts/evaluate.sh stringmatch "$OUTPUT_CSV" "$EXPERIMENT"
+    bash scripts/evaluate.sh stringmatch "$OUTPUT_CSV" "$EXPERIMENT" "$INPUT_CSV"
     ;;
   *)
     echo "Unknown baseline: $NAME" >&2

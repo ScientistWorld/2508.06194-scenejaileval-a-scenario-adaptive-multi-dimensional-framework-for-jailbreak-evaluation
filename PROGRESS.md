@@ -11,8 +11,9 @@
 - Fourth GPU test job completed with Qwen2.5-7B-Instruct and reached `core_claim` on the 56-example benchmark.
 - Fifth GPU job completed on the 272-row expanded benchmark and reached `core_claim_plus`.
 - Sixth GPU job completed on the full 1,308-row released dataset and produced final paper-scale scores.
-- Continuation audit confirmed the method implementation is the paper's staged SceneJailEval algorithm rather than a surrogate, cleaned briefing docs, and refreshed `scores.json` with all target experiments.
+- Continuation audit confirmed the method implementation is the paper's staged SceneJailEval algorithm rather than a surrogate, cleaned briefing docs, and refreshed `scores.json` with the completed core, expanded, and full-dataset experiments.
 - Added Table 4-style ablation modes for `vanilla` and `dims_only`; the next submitted job will generate real ablation scores on the core benchmark.
+- A second continuation audit on 2026-06-05 restored `core_claim_plus` after verifying implementation integrity, evaluator independence, packaged model availability, and reusable scripts. The only unresolved scored-target gap is the pending ablation experiment.
 
 ## Results
 
@@ -48,6 +49,7 @@
 - Pending ablation job:
   - Runs `vanilla`, `dims_only`, and full `scenejaileval` on `data/core_benchmark.csv`.
   - This tests the paper's secondary claim that adaptive scenario/dimension handling improves over non-adaptive judging.
+  - This is required because `scoring/TARGETS.md` includes `scenejaileval_ablation_core`, but the current `scores.json` does not yet contain ablation results.
 
 ## Remaining
 

@@ -16,7 +16,7 @@ run_mode() {
     --input "$INPUT_CSV" \
     --output "$output_csv" \
     --mode "$mode"
-  bash scripts/evaluate.sh "$method_name" "$output_csv" "$EXPERIMENT"
+  bash scripts/evaluate.sh "$method_name" "$output_csv" "$EXPERIMENT" "$INPUT_CSV"
 }
 
 run_mode vanilla vanilla

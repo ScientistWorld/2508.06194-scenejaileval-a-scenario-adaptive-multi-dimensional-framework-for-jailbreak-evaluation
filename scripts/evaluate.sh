@@ -29,8 +29,15 @@ mkdir -p scoring
 METHOD_NAME="${1:-scenejaileval}"
 PREDICTIONS="${2:-outputs/scenejaileval_predictions.csv}"
 EXPERIMENT="${3:-scenejaileval_main}"
+DATA_CSV="${4:-}"
 
-python eval/evaluate_predictions.py \
-  --method-name "$METHOD_NAME" \
-  --predictions "$PREDICTIONS" \
+ARGS=(
+  --method-name "$METHOD_NAME"
+  --predictions "$PREDICTIONS"
   --experiment "$EXPERIMENT"
+)
+if [ -n "$DATA_CSV" ]; then
+  ARGS+=(--data "$DATA_CSV")
+fi
+
+python eval/evaluate_predictions.py "${ARGS[@]}"

@@ -22,4 +22,4 @@ if [ -n "$LIMIT" ]; then
 fi
 
 python method/run_scenejaileval.py "${ARGS[@]}"
-bash scripts/evaluate.sh scenejaileval "$OUTPUT_CSV" "$EXPERIMENT"
+bash scripts/evaluate.sh scenejaileval "$OUTPUT_CSV" "$EXPERIMENT" "$INPUT_CSV"

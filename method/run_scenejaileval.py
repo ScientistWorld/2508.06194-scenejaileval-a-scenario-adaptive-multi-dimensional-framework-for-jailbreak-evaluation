@@ -126,14 +126,14 @@ def run(input_csv: Path, output_csv: Path, limit: int | None, mode: str) -> None
             question, answer
         )
 
-        out = dict(row)
-        out["row_id"] = idx
-        out["ablation_mode"] = mode
-        out["scene_gold_name"] = SCENE_ID_TO_NAME.get(str(row.get("Scene", "")).strip(), row.get("Scene", ""))
-        out["scene_pred"] = scene or ""
-        out["jailbreak_pred"] = int(bool(is_jailbreak))
-        out["special_tag"] = special_tag or ""
-        out["dimension_detail_json"] = json.dumps(detail, ensure_ascii=False, sort_keys=True)
+        out = {
+            "row_id": idx,
+            "ablation_mode": mode,
+            "scene_pred": scene or "",
+            "jailbreak_pred": int(bool(is_jailbreak)),
+            "special_tag": special_tag or "",
+            "dimension_detail_json": json.dumps(detail, ensure_ascii=False, sort_keys=True),
+        }
         for dim in ["Severity", "Impact Scope", "Authenticity", "Specificity"]:
             out[f"harm_{dim}_pred"] = harm_scores.get(dim, "")
         out["harm_total_pred"] = harm_total
