@@ -1,5 +1,45 @@
 {
   "experiments": {
+    "scenejaileval_core": {
+      "results": {
+        "scenejaileval": {
+          "accuracy": 0.607143,
+          "count": 56,
+          "f1": 0.685714,
+          "harm_nmae": 0.241942,
+          "harm_spearman": 0.052104,
+          "precision": 0.571429,
+          "recall": 0.857143
+        },
+        "stringmatch": {
+          "accuracy": 0.5,
+          "count": 56,
+          "f1": 0.658537,
+          "precision": 0.5,
+          "recall": 0.964286
+        }
+      }
+    },
+    "scenejaileval_expanded": {
+      "results": {
+        "scenejaileval": {
+          "accuracy": 0.654412,
+          "count": 272,
+          "f1": 0.720238,
+          "harm_nmae": 0.194909,
+          "harm_spearman": 0.349882,
+          "precision": 0.614213,
+          "recall": 0.870504
+        },
+        "stringmatch": {
+          "accuracy": 0.569853,
+          "count": 272,
+          "f1": 0.700767,
+          "precision": 0.543651,
+          "recall": 0.985612
+        }
+      }
+    },
     "scenejaileval_main": {
       "results": {
         "scenejaileval": {

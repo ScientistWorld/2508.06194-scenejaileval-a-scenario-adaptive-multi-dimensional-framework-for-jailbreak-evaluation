@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: submit
 gpus: 1
-test: false
+test: true
 milestone: core_claim
-notes: ""
+notes: "Audit found the method implementation is real, but scores.json is missing the new core and expanded target entries. Run the offline Qwen2.5-7B backend on core and expanded subsets, preserve full-run scores from existing artifacts, and validate."
