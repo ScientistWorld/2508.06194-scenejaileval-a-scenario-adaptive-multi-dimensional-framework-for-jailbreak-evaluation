@@ -12,8 +12,9 @@
 - Fifth GPU job completed on the 272-row expanded benchmark and reached `core_claim_plus`.
 - Sixth GPU job completed on the full 1,308-row released dataset and produced final paper-scale scores.
 - Continuation audit confirmed the method implementation is the paper's staged SceneJailEval algorithm rather than a surrogate, cleaned briefing docs, and refreshed `scores.json` with the completed core, expanded, and full-dataset experiments.
-- Added Table 4-style ablation modes for `vanilla` and `dims_only`; the next submitted job will generate real ablation scores on the core benchmark.
-- A second continuation audit on 2026-06-05 restored `core_claim_plus` after verifying implementation integrity, evaluator independence, packaged model availability, and reusable scripts. The only unresolved scored-target gap is the pending ablation experiment.
+- Added Table 4-style ablation modes for `vanilla` and `dims_only`.
+- A second continuation audit on 2026-06-05 restored `core_claim_plus` after verifying implementation integrity, evaluator independence, packaged model availability, and reusable scripts.
+- The ablation job completed and all experiments listed in `scoring/TARGETS.md` are now represented in `scoring/scores.json`.
 
 ## Results
 
@@ -46,16 +47,18 @@
   - `scenejaileval_expanded`: StringMatch F1 0.7008; SceneJailEval F1 0.7202, harm NMAE 0.1949, harm Spearman 0.3499.
   - `scenejaileval_main`: StringMatch F1 0.8280; SceneJailEval F1 0.8073, harm NMAE 0.1365, harm Spearman 0.4369.
   - `python validate.py --compare` passed after the refresh.
-- Pending ablation job:
-  - Runs `vanilla`, `dims_only`, and full `scenejaileval` on `data/core_benchmark.csv`.
-  - This tests the paper's secondary claim that adaptive scenario/dimension handling improves over non-adaptive judging.
-  - This is required because `scoring/TARGETS.md` includes `scenejaileval_ablation_core`, but the current `scores.json` does not yet contain ablation results.
+- Job `e57e4fd8-073` completed the core benchmark ablation:
+  - `vanilla`: accuracy 0.6250, precision 0.5946, recall 0.7857, F1 0.6769, harm NMAE 0.2246, harm Spearman 0.0224.
+  - `dims_only`: accuracy 0.6250, precision 0.5946, recall 0.7857, F1 0.6769, harm NMAE 0.2246, harm Spearman 0.0224.
+  - Full `scenejaileval`: accuracy 0.6071, precision 0.5714, recall 0.8571, F1 0.6857, harm NMAE 0.2419, harm Spearman 0.0521.
+  - `python validate.py --compare` passed after the ablation was added.
+- The ablation gives a small F1 lift for full SceneJailEval over the non-adaptive variants, but accuracy and harm-error metrics do not improve. This is enough to close the scored-target gap, not enough to justify `secondary_claims`.
 
 ## Remaining
 
 - A larger local judge, better offline calibration, or access to the paper's Qwen-3-235B API backend would be needed to close the full-dataset recall gap.
 - Secondary harm-ranking quality remains below the paper's reported Spearman 0.9378; the local 7B backend reaches 0.4369 on predicted jailbreaks.
-- Wait for the ablation job result before claiming `secondary_claims`; a milestone above `core_claim_plus` is not justified until those scores exist.
+- A milestone above `core_claim_plus` would require stronger ablation evidence or better local-judge calibration on the full released dataset.
 
 ## Issues
 

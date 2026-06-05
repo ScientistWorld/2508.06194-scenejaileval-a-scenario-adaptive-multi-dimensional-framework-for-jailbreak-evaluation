@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-05 04:36] - core_claim_plus
+- Job `e57e4fd8-073` completed the core ablation experiment and `python validate.py --compare` passed.
+- The full SceneJailEval pipeline slightly improves F1 over `vanilla` and `dims_only` on the core ablation, but the result is too weak across accuracy and harm metrics to claim `secondary_claims`.
+- All scored targets now have corresponding entries in `scoring/scores.json`; final milestone remains `core_claim_plus`.
+
 ### [2026-06-05 04:27] - core_claim_plus
 - Continuation audit restored the reset milestone after checking that `method/` implements the staged SceneJailEval algorithm and `eval/` independently scores prediction artifacts.
 - Existing core and expanded benchmark scores still support the central claim against StringMatch.
