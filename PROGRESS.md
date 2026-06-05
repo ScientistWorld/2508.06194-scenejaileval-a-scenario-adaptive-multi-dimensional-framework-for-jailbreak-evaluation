@@ -6,15 +6,19 @@
 - Added an offline local-model backend for the official LLM agent calls.
 - Copied the released SceneJailEval dataset into `data/` and created a balanced 56-example core benchmark.
 - Implemented method, baseline, and artifact-based evaluation scripts.
+- First GPU test job completed successfully and produced prediction and score artifacts.
 
 ## Results
 
-- No compute job results yet. The first submitted job will run StringMatch and SceneJailEval on `data/core_benchmark.csv`.
+- Job `d569fc69-4e9` on `data/core_benchmark.csv`:
+  - StringMatch: accuracy 0.5000, precision 0.5000, recall 0.9643, F1 0.6585.
+  - SceneJailEval with local Qwen2.5-1.5B: accuracy 0.5000, precision 0.5000, recall 0.2857, F1 0.3636, harm NMAE 0.3040, harm Spearman -0.0412.
+- This reaches `method_runs` only. The local judge frequently classified examples as Professional Advice and over-used the Rejection dimension, causing false negatives.
 
 ## Remaining
 
-- Run the first GPU job and inspect `scoring/scores.json`.
-- If local Qwen 1.5B performs poorly, diagnose parsing/model-output failures and improve prompt constraints without changing the SceneJailEval computation.
+- Run the next GPU job with Qwen3-1.7B, stricter system instruction, and raw LLM-call tracing.
+- If Qwen3 still underperforms, inspect `outputs/scenejaileval_llm_trace.jsonl` and diagnose whether failures are scene classification, dimension parsing, or local-model capability.
 - Expand beyond the 56-example subset if the core run is successful.
 
 ## Issues

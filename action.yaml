@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Smoke-test the offline SceneJailEval pipeline on the 56-example core benchmark and write scoring/scores.json."
+milestone: method_runs
+notes: "Run SceneJailEval with the Qwen3-1.7B local judge and trace raw judge outputs to diagnose the low-recall Qwen2.5 result."

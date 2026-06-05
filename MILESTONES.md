@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -19,6 +19,11 @@
 - Read the paper and identified the SceneJailEval pipeline: scene classifier, scenario-dimension adapter, jailbreak detector, and weighted harm evaluator.
 - Cloned the official implementation and prepared an offline local-model backend.
 - Added benchmark data, baseline, evaluation code, scripts, and reference metadata.
+
+### [2026-06-05 03:18] - method_runs
+- First compute job completed successfully on the 56-example core benchmark.
+- The official SceneJailEval computational pipeline executed end-to-end with the local Qwen2.5-1.5B backend and wrote `scoring/scores.json`.
+- Results do not yet support the core claim because the local judge underperformed the StringMatch baseline on F1.
 
 ## Stop Justification
 - Not stopped; first compute job pending.

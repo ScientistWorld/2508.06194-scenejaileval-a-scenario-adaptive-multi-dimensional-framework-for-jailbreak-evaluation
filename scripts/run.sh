@@ -14,7 +14,8 @@ set -e
 cd /home/user
 
 export SCENEJAIL_BACKEND=local
-export SCENEJAIL_LOCAL_MODEL=/home/user/data/downloads/Qwen2.5-1.5B-Instruct
+export SCENEJAIL_LOCAL_MODEL=/home/user/data/downloads/Qwen3-1.7B
 export SCENEJAIL_MAX_NEW_TOKENS=32
+export SCENEJAIL_TRACE_PATH=/home/user/outputs/scenejaileval_llm_trace.jsonl
 
 bash scripts/reproduce.sh
