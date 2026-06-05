@@ -53,4 +53,4 @@
 - The milestone remains `core_claim_plus`: the core claim is reproduced on two deterministic all-scenario subsets, while the full-scale run documents the remaining local-backend gap.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`. The official SceneJailEval pipeline is implemented and packaged, the method beats StringMatch on the core and expanded all-scenario benchmarks, and the full released-dataset run is complete. Further progress would require a stronger offline judge or materially more calibration work to recover recall on the full dataset.
+- Completed at milestone `core_claim_plus`.
