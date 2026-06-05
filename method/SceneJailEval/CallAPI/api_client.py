@@ -20,7 +20,7 @@ def _local_chat(prompt=None, messages=None, max_tokens=4096):
 
         model_path = os.environ.get(
             "SCENEJAIL_LOCAL_MODEL",
-            "/home/user/data/downloads/Qwen2.5-1.5B-Instruct",
+            "/home/user/data/downloads/Qwen2.5-7B-Instruct",
         )
         _LOCAL_TOKENIZER = AutoTokenizer.from_pretrained(
             model_path, trust_remote_code=True, local_files_only=True

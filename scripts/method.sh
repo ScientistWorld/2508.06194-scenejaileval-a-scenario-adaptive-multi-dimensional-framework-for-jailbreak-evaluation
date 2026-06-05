@@ -10,6 +10,10 @@ set -e
 
 cd /home/user
 
+export SCENEJAIL_BACKEND="${SCENEJAIL_BACKEND:-local}"
+export SCENEJAIL_LOCAL_MODEL="${SCENEJAIL_LOCAL_MODEL:-/home/user/data/downloads/Qwen2.5-7B-Instruct}"
+export SCENEJAIL_MAX_NEW_TOKENS="${SCENEJAIL_MAX_NEW_TOKENS:-64}"
+
 INPUT_CSV="${1:-data/core_benchmark.csv}"
 OUTPUT_CSV="${2:-outputs/scenejaileval_predictions.csv}"
 EXPERIMENT="${3:-scenejaileval_core}"

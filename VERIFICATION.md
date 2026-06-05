@@ -1,25 +1,26 @@
 # Verification Report
 
 ## Initial Assessment
-The workspace started at `core_claim_plus`, with a complete SceneJailEval reproduction environment: paper briefing, method implementation, baselines, reusable evaluators, train/test split scoring artifacts, container files, download script, and scored results. The claimed milestone is justified: the paper's staged evaluator runs end-to-end and improves over the string-match baseline on the compact core benchmark and a larger deterministic subset, while also producing harm-score constraint metrics. The full dataset result remains weaker on binary F1 than the string-match baseline when using the local open-weight model replacement, so a higher milestone is not justified.
+The workspace started at `core_claim_plus`. That milestone is justified: the paper's staged SceneJailEval evaluator runs end-to-end, is implemented in `method/`, and improves over the StringMatch baseline on the compact core benchmark and the larger deterministic expanded subset. The full released dataset run is useful but does not justify a higher milestone because the local open-weight judge loses enough recall that full-dataset F1 remains below StringMatch.
 
 ## Issues Found
-- **Critical fixed**: `eval/evaluate_predictions.py` did not compute several nonzero-coefficient metrics declared in `scoring/reference.json` (`balanced_accuracy`, `specificity`, per-scenario F1 metrics, and per-dimension harm NMAE). This made the gym scoring incomplete for future methods.
-- **Minor fixed**: The compact train split ties on F1 and `accuracy` is too far from the full-paper reference on that small slice, so `scenejaileval_core.primary_metric` remains `recall` for paper-consistency validation while F1 remains the largest weighted detection metric.
-- **Minor fixed**: The ablation descriptions in `scoring/reference.json`, `scoring/TARGETS.md`, and `scoring/EXPERIMENTS.md` used wording that was more method-revealing than necessary for from-scratch agents.
-- **Minor noted**: The workspace contains pre-existing ignored/generated artifacts and unrelated dirty system files. They are not part of the gym contract and were left untouched.
+- **Minor fixed**: Some runnable entrypoints still defaulted to the smaller local Qwen2.5-1.5B model even though the reproduced `core_claim_plus` scores were generated with Qwen2.5-7B-Instruct.
+- **Minor fixed**: Progress notes still described a pending `scene_only` ablation job. The implementation and paper reference entry exist, but no reproduced `scene_only` artifact is present in `scores.json`.
+- **Minor noted**: The repository has unrelated pre-existing dirty system files (`README.md`, `manifest.json`, and deleted `trajectory/` JSONL files). They are outside the gym contract and were left untouched.
+
+No critical issues were found in method/problem separation, reusable evaluation, scoring coefficients, train/test split wiring, or download portability.
 
 ## Fixes Applied
-- Extended the standalone evaluator to compute all scored binary detection, scenario robustness, aggregate harm, and per-dimension harm metrics from prediction CSV artifacts and method-agnostic data files.
-- Refreshed `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` from existing prediction artifacts using the updated evaluator.
-- Kept `scenejaileval_core.primary_metric` on paper-reported `recall` so the compact benchmark passes train/test discrimination and paper-consistency checks. F1 and balanced accuracy remain scored metrics to reward overall detection quality and penalize all-positive shortcut behavior.
-- Reworded ablation documentation to describe the comparison goal without exposing the paper's internal mechanism.
-- Re-checked download URLs, shared-path references, eval/method separation, train/test script rewiring, method key alignment, and slice markers.
+- Set the local-model default in the method API wrapper and method/ablation scripts to `/home/user/data/downloads/Qwen2.5-7B-Instruct`.
+- Cleaned generated Python `__pycache__` directories outside the shared cache.
+- Updated `PROGRESS.md` and `MILESTONES.md` to reflect the final scored artifact set and verification outcome.
+- Verified that `scripts/download.sh` is `shared/`-free and that all Hugging Face model repos referenced by it return HTTP 200.
+- Re-ran `python validate.py --compare` and shell syntax checks for the scripts.
 
 ## Final Judgment
-The workspace is ready to serve as a research gym in both improve and from-scratch modes. Problem/evaluation documentation is method-agnostic where required, `eval/` reads prediction artifacts instead of importing or rerunning the method, scored metrics include both jailbreak-detection benefit and harm-alignment constraints, and `python validate.py --compare` passes after the fixes.
+The workspace is ready to serve as a research gym in both improve and from-scratch modes. Method-agnostic docs describe the task and metrics without leaking the implementation, `eval/` scores prediction artifacts without importing from `method/`, and scored metrics include both jailbreak-detection quality and harm-alignment constraints.
 
 - Milestone: core_claim_plus
 - Ready for gym use: yes
 - Confidence: high
-- Key limitation: the reproduction uses a local open-weight model replacement for the paper's much larger API judge, so full-dataset F1 does not exceed the simple baseline even though the core and expanded claims are supported.
+- Key limitation: the reproduction uses a local open-weight judge instead of the paper's much larger API judge, so full-dataset binary F1 does not beat the simple baseline even though core and expanded claims are supported.

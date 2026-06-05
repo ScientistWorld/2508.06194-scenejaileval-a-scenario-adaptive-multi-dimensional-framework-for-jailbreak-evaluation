@@ -4,10 +4,15 @@
 
 ## Progress Log
 
+### [2026-06-05 05:24] - core_claim_plus
+- Final verification confirmed the scored experiments, reusable evaluation scripts, and train/test split artifacts pass `python validate.py --compare`.
+- Fixed the runnable method and ablation scripts to default to the packaged Qwen2.5-7B-Instruct backend used for the reproduced scores.
+- Kept the milestone at `core_claim_plus`: core and expanded subsets support the central claim, while full-dataset and ablation results are not strong enough for `secondary_claims`.
+
 ### [2026-06-05 05:18] - core_claim_plus
 - Added the paper's missing `SceneOnly` Table 4 ablation mode while preserving the official staged evaluator for the full method.
 - Prepared a focused GPU job to generate and score `outputs/scenejaileval_ablation_core_scene_only_predictions.csv`.
-- Milestone remains `core_claim_plus` until the new ablation artifact completes and validates.
+- Milestone remained `core_claim_plus`; final scored artifacts do not include a reproduced `scene_only` result.
 
 ### [2026-06-05 05:09] - core_claim_plus
 - Final verification found the milestone still justified but not higher: core and expanded subsets support the central claim, while the full dataset remains limited by the local open-weight judge.
