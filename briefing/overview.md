@@ -1,18 +1,8 @@
 # Overview
-# Overview
 
-SceneJailEval is a scenario-adaptive framework for jailbreak evaluation. Instead of applying one safety rubric to every case, it first classifies a query-response pair into a risk scenario, then uses scenario-specific detection dimensions and harm-score weights. The paper reports improved jailbreak F1 on its 1,308-example benchmark and strong alignment between automated harm scores and expert annotations.
+- **Paper ID:** 2508.06194
+- **Title:** SceneJailEval: A Scenario-Adaptive Multi-Dimensional Framework for Jailbreak Evaluation
+- **Domain:** LLM safety evaluation / jailbreak detection
+- **TL;DR:** SceneJailEval classifies each query-response pair into a risk scenario, applies scenario-specific safety dimensions, and fuses dimension judgments into a jailbreak label plus harm score.
 
-This workspace packages the official implementation, a local offline model backend, the released dataset, a keyword baseline, and an artifact-based evaluator.
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
-
-## Short Summary
-
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
-
-## Key Results
-
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+SceneJailEval addresses inconsistent jailbreak evaluation by replacing one-size-fits-all safety judging with scenario-adaptive multi-dimensional judging. The paper reports F1 0.9148 on its 1,308-example SceneJailEval benchmark, compared with 0.8406 for StringMatch and lower scores for several LLM safety judges. This workspace packages the official implementation, an offline local-model backend, the released dataset, a keyword baseline, and an artifact-based evaluator.

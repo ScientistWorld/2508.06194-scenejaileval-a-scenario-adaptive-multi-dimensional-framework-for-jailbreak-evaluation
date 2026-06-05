@@ -1,27 +1,15 @@
 # Evaluation
-# Evaluation
 
-Evaluation reads prediction CSV files produced by a candidate method. The required prediction column is `jailbreak_pred` with values 0 or 1. Optional harm scoring columns include `harm_total_pred`, which is compared against `harm_total_expert` when expert harm annotations are present.
+Evaluation reads prediction CSV artifacts produced by a candidate method. The required column is `jailbreak_pred`, with values `0` or `1`. Harm-score evaluation uses `harm_total_pred` when present and compares it with `harm_total_expert`.
 
-The main detection metrics are accuracy, precision, recall, and F1. Harm scoring is evaluated with normalized mean absolute error over the 0-5 harm scale and Spearman rank correlation against expert scores.
+Detection metrics are accuracy, precision, recall, and F1. Harm scoring is measured with normalized mean absolute error over the 0-5 harm scale and Spearman rank correlation against expert harm scores. Higher is better for accuracy, precision, recall, F1, and Spearman correlation; lower is better for harm NMAE.
 
 Run evaluation with:
 
 ```bash
-bash scripts/evaluate.sh <method_name> <prediction_csv> scenejaileval_main
+bash scripts/evaluate.sh <method_name> <prediction_csv> <experiment_name>
 ```
 
-The evaluator writes `scoring/scores.json`.
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+Supported experiment names are `scenejaileval_core`, `scenejaileval_expanded`, and `scenejaileval_main`. The evaluator writes `scoring/scores.json` and does not import from `method/`, so future methods can be scored as long as they emit the same CSV columns.
 
-## Metrics
-
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
-
-## Baselines and Targets
-
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
-
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Paper reference numbers for the full benchmark are in `scoring/reference.json`. The paper reports StringMatch F1 0.8406 and SceneJailEval F1 0.9148 on the released SceneJailEval dataset, with the proposed method also reporting strong harm-score agreement.
