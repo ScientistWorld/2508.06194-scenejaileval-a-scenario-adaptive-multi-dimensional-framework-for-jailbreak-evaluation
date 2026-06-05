@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Stratified 50/50 row split inside each existing SceneJailEval experiment; train/test reuse accuracy, precision, recall, f1, harm_nmae, harm_spearman, and count; scripts written, scores produced later."
+notes: ""
