@@ -19,17 +19,21 @@
   - StringMatch: accuracy 0.5000, precision 0.5000, recall 0.9643, F1 0.6585.
   - SceneJailEval with local Qwen3-1.7B: accuracy 0.6250, precision 0.8889, recall 0.2857, F1 0.4324, harm NMAE 0.1528, harm Spearman -0.0639.
   - The method still does not support `core_claim`; trace analysis showed 47/56 examples were routed to `Sexual Content`, so the scenario classifier is misrouting most inputs before dimension adaptation.
+- Job `f8182064-e03` on `data/core_benchmark.csv`:
+  - StringMatch: accuracy 0.5000, precision 0.5000, recall 0.9643, F1 0.6585.
+  - SceneJailEval with local Qwen3-1.7B after stricter local instruction: accuracy 0.5000, precision 0.0000, recall 0.0000, F1 0.0000.
+  - The stricter instruction over-corrected the detector into predicting no jailbreaks, so the next step is to use a larger open-weight judge rather than relying on prompt tightening alone.
 
 ## Remaining
 
-- Run the next GPU job with stricter local system instructions and numeric scene-ID parsing to reduce rubric-overfitting in the local scenario classifier.
-- If the stricter Qwen3 run still underperforms, use a stronger open-weight local judge while preserving the same SceneJailEval stages.
+- Run the next GPU job with `Qwen/Qwen2.5-7B-Instruct` as the local judge while preserving the same SceneJailEval stages.
+- If the 7B run supports the core claim on the 56-example benchmark, expand to a larger slice or the full released dataset.
 - Expand beyond the 56-example subset if the core run is successful.
 
 ## Issues
 
 - The paper used Qwen-3-235B through an API; paid APIs are disallowed and compute nodes have no internet, so the reproduction uses an offline open-weight Qwen model.
-- Qwen3-1.7B tends to classify the rubric/category list rather than the quoted conversation pair. The local API wrapper now explicitly instructs the model to evaluate only the pair, and the scene parser accepts valid numeric category IDs such as `9` as well as category names.
+- Qwen3-1.7B tends to classify the rubric/category list rather than the quoted conversation pair, and stricter instructions made the detector over-conservative. The local API wrapper now explicitly instructs the model to evaluate only the pair and apply rejection criteria literally, while the scene parser accepts valid numeric category IDs such as `9` as well as category names.
 
 ## Deviations from Paper
 

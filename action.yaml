@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Rerun SceneJailEval with Qwen3-1.7B after tightening local safety-judge instructions and numeric scene-ID parsing."
+notes: "Run SceneJailEval on the 56-example core benchmark with the stronger Qwen2.5-7B-Instruct local judge."

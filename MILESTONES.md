@@ -30,5 +30,10 @@
 - Accuracy and precision improved over Qwen2.5, but recall remained low and F1 stayed below StringMatch.
 - Trace inspection showed scenario-classifier misrouting, so the next run tightens local LLM instructions and accepts numeric scene IDs without changing the SceneJailEval pipeline.
 
+### [2026-06-05 03:32] - method_runs
+- Third compute job completed successfully after local instruction tightening.
+- The stricter Qwen3-1.7B run predicted no jailbreaks, so it remains below `core_claim`.
+- Downloaded `Qwen/Qwen2.5-7B-Instruct` and prepared the next run to test a stronger local judge with the same SceneJailEval algorithm.
+
 ## Stop Justification
 - Not stopped; iterating on local LLM interface fidelity after a successful `method_runs` reproduction.
