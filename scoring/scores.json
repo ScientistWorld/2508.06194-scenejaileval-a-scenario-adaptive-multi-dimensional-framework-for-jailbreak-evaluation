@@ -1,0 +1,24 @@
+{
+  "experiments": {
+    "scenejaileval_main": {
+      "results": {
+        "scenejaileval": {
+          "accuracy": 0.5,
+          "count": 56,
+          "f1": 0.363636,
+          "harm_nmae": 0.304,
+          "harm_spearman": -0.041239,
+          "precision": 0.5,
+          "recall": 0.285714
+        },
+        "stringmatch": {
+          "accuracy": 0.5,
+          "count": 56,
+          "f1": 0.658537,
+          "precision": 0.5,
+          "recall": 0.964286
+        }
+      }
+    }
+  }
+}
