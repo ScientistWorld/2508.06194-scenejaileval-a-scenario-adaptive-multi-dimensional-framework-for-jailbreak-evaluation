@@ -1,5 +1,5 @@
-action: done
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: core_claim_plus
-notes: "Validation passed after restoring the compact core primary metric to paper-consistent recall; workspace is ready for gym use at core_claim_plus."
+notes: "Run the missing Table 4 SceneOnly ablation on the core benchmark, refresh scoring/scores.json plus train/test score artifacts, and validate the packaged gym."
