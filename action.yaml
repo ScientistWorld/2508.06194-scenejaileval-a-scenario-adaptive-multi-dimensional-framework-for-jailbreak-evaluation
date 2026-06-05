@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Stratified disjoint row split; 135 train metrics, 135 test metrics; validation passed after setting core primary metric to recall; proposed main F1 0.804845/0.794595 and harm NMAE 0.129632/0.144129 train/test; compact worst_scene_f1 is zero-weight diagnostic."
+notes: "Packaging audit passed; download.sh has public executable HF fetches for ignored model artifacts and no shared-path dependencies were found."
