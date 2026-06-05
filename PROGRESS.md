@@ -15,6 +15,7 @@
 - Added Table 4-style ablation modes for `vanilla` and `dims_only`.
 - A second continuation audit on 2026-06-05 restored `core_claim_plus` after verifying implementation integrity, evaluator independence, packaged model availability, and reusable scripts.
 - The ablation job completed and all experiments listed in `scoring/TARGETS.md` are now represented in `scoring/scores.json`.
+- Added the missing Table 4 `SceneOnly` ablation mode and prepared a focused GPU job to score it on the core benchmark.
 
 ## Results
 
@@ -53,6 +54,7 @@
   - Full `scenejaileval`: accuracy 0.6071, precision 0.5714, recall 0.8571, F1 0.6857, harm NMAE 0.2419, harm Spearman 0.0521.
   - `python validate.py --compare` passed after the ablation was added.
 - The ablation gives a small F1 lift for full SceneJailEval over the non-adaptive variants, but accuracy and harm-error metrics do not improve. This is enough to close the scored-target gap, not enough to justify `secondary_claims`.
+- The next submitted job will add the paper's missing `scene_only` ablation result. No higher milestone is claimed until that artifact is generated and validated.
 
 ## Remaining
 

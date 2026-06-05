@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-05 05:18] - core_claim_plus
+- Added the paper's missing `SceneOnly` Table 4 ablation mode while preserving the official staged evaluator for the full method.
+- Prepared a focused GPU job to generate and score `outputs/scenejaileval_ablation_core_scene_only_predictions.csv`.
+- Milestone remains `core_claim_plus` until the new ablation artifact completes and validates.
+
 ### [2026-06-05 05:09] - core_claim_plus
 - Final verification found the milestone still justified but not higher: core and expanded subsets support the central claim, while the full dataset remains limited by the local open-weight judge.
 - Fixed scoring completeness so every nonzero metric in `scoring/reference.json` is computed by the artifact evaluator and refreshed `scores.json`, `scores_train.json`, and `scores_test.json`.

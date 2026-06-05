@@ -20,5 +20,6 @@ run_mode() {
 }
 
 run_mode vanilla vanilla
+run_mode scene_only scene_only
 run_mode dims_only dims_only
 run_mode full scenejaileval

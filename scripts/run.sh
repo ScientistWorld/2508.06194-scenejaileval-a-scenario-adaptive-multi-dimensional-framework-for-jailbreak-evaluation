@@ -1,9 +1,24 @@
 #!/bin/bash
-# Compute-node entrypoint for the train/test scoring split.
+# Compute-node entrypoint for the missing SceneOnly ablation.
 
 set -euo pipefail
 
 cd /home/user
+
+export SCENEJAIL_BACKEND=local
+export SCENEJAIL_LOCAL_MODEL=/home/user/data/downloads/Qwen2.5-7B-Instruct
+export SCENEJAIL_MAX_NEW_TOKENS=64
+
+python method/run_scenejaileval.py \
+  --input data/core_benchmark.csv \
+  --output outputs/scenejaileval_ablation_core_scene_only_predictions.csv \
+  --mode scene_only
+
+bash scripts/evaluate.sh \
+  scene_only \
+  outputs/scenejaileval_ablation_core_scene_only_predictions.csv \
+  scenejaileval_ablation_core \
+  data/core_benchmark.csv
 
 rm -f scoring/scores_train.json scoring/scores_test.json
 rm -rf scoring/eval_manifests/train scoring/eval_manifests/test
@@ -52,3 +67,5 @@ for experiment in sorted(reference_experiments):
 
 print("Split scoring sanity checks passed.")
 PY
+
+python validate.py --compare
