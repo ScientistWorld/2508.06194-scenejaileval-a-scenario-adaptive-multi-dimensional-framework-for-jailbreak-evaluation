@@ -1,53 +1,54 @@
 #!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
-#
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access
-#
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
+# Compute-node entrypoint for the train/test scoring split.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-export SCENEJAIL_BACKEND=local
-export SCENEJAIL_LOCAL_MODEL=/home/user/data/downloads/Qwen2.5-7B-Instruct
-export SCENEJAIL_MAX_NEW_TOKENS=32
-export SCENEJAIL_TRACE_PATH=/home/user/outputs/scenejaileval_llm_trace.jsonl
+rm -f scoring/scores_train.json scoring/scores_test.json
+rm -rf scoring/eval_manifests/train scoring/eval_manifests/test
 
-rm -f scoring/scores.json
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
 
-# Preserve completed benchmark runs when their artifacts are present, then run
-# the new Table 4-style ablation on the compact core benchmark.
-for experiment in scenejaileval_core scenejaileval_expanded; do
-  if [ -e "outputs/${experiment}_stringmatch_predictions.csv" ]; then
-    if [ "$experiment" = "scenejaileval_core" ]; then
-      data_csv="data/core_benchmark.csv"
-    else
-      data_csv="data/expanded_benchmark.csv"
-    fi
-    bash scripts/evaluate.sh stringmatch "outputs/${experiment}_stringmatch_predictions.csv" "$experiment" "$data_csv"
-  fi
-  if [ -e "outputs/${experiment}_scenejaileval_predictions.csv" ]; then
-    if [ "$experiment" = "scenejaileval_core" ]; then
-      data_csv="data/core_benchmark.csv"
-    else
-      data_csv="data/expanded_benchmark.csv"
-    fi
-    bash scripts/evaluate.sh scenejaileval "outputs/${experiment}_scenejaileval_predictions.csv" "$experiment" "$data_csv"
-  fi
-done
+python - <<'PY'
+import json
+from pathlib import Path
 
-if [ -e outputs/stringmatch_predictions.csv ]; then
-  bash scripts/evaluate.sh stringmatch outputs/stringmatch_predictions.csv scenejaileval_main data/SceneJailEval.csv
-fi
-if [ -e outputs/scenejaileval_predictions.csv ]; then
-  bash scripts/evaluate.sh scenejaileval outputs/scenejaileval_predictions.csv scenejaileval_main data/SceneJailEval.csv
-fi
+reference = json.loads(Path("scoring/reference.json").read_text())
+train = json.loads(Path("scoring/scores_train.json").read_text())
+test = json.loads(Path("scoring/scores_test.json").read_text())
 
-bash scripts/ablation.sh data/core_benchmark.csv scenejaileval_ablation_core
+reference_experiments = set(reference["experiments"])
+for slice_name, scores in (("train", train), ("test", test)):
+    experiments = set(scores.get("experiments", {}))
+    missing_experiments = reference_experiments - experiments
+    if missing_experiments:
+        raise SystemExit(f"{slice_name} scores missing experiments: {sorted(missing_experiments)}")
+    for experiment, spec in reference["experiments"].items():
+        expected_metrics = set(spec["metrics"])
+        results = scores["experiments"].get(experiment, {}).get("results", {})
+        if not results:
+            raise SystemExit(f"{slice_name}/{experiment} has no method results")
+        for method, metrics in results.items():
+            missing_metrics = expected_metrics - set(metrics)
+            null_metrics = [name for name, value in metrics.items() if value is None]
+            if missing_metrics:
+                raise SystemExit(
+                    f"{slice_name}/{experiment}/{method} missing metrics: {sorted(missing_metrics)}"
+                )
+            if null_metrics:
+                raise SystemExit(
+                    f"{slice_name}/{experiment}/{method} null metrics: {sorted(null_metrics)}"
+                )
 
-python validate.py --compare
+for experiment in sorted(reference_experiments):
+    train_methods = set(train["experiments"][experiment]["results"])
+    test_methods = set(test["experiments"][experiment]["results"])
+    if train_methods != test_methods:
+        raise SystemExit(
+            f"{experiment} method mismatch: train={sorted(train_methods)} test={sorted(test_methods)}"
+        )
+
+print("Split scoring sanity checks passed.")
+PY
