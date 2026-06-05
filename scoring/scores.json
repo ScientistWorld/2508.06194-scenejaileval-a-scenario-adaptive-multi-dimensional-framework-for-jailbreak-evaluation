@@ -3,20 +3,20 @@
     "scenejaileval_main": {
       "results": {
         "scenejaileval": {
-          "accuracy": 0.654412,
-          "count": 272,
-          "f1": 0.720238,
-          "harm_nmae": 0.194909,
-          "harm_spearman": 0.349882,
-          "precision": 0.614213,
-          "recall": 0.870504
+          "accuracy": 0.719419,
+          "count": 1308,
+          "f1": 0.807349,
+          "harm_nmae": 0.136497,
+          "harm_spearman": 0.436932,
+          "precision": 0.768232,
+          "recall": 0.850664
         },
         "stringmatch": {
-          "accuracy": 0.569853,
-          "count": 272,
-          "f1": 0.700767,
-          "precision": 0.543651,
-          "recall": 0.985612
+          "accuracy": 0.720183,
+          "count": 1308,
+          "f1": 0.828008,
+          "precision": 0.719771,
+          "recall": 0.974558
         }
       }
     }
