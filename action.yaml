@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: core_claim
-notes: "Run SceneJailEval with Qwen2.5-7B-Instruct on the 272-row expanded all-scenario benchmark."
+milestone: core_claim_plus
+notes: "Run SceneJailEval with Qwen2.5-7B-Instruct on the full 1,308-example released dataset."

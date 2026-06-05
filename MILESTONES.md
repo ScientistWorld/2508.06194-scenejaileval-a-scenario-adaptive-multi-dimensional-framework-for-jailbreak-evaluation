@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -41,5 +41,11 @@
 - The result comes from the official staged algorithm: scene classification, scenario-specific dimension selection, jailbreak detection, and weighted harm scoring.
 - Prepared a deterministic 272-row expanded benchmark for the next run.
 
+### [2026-06-05 03:44] - core_claim_plus
+- Fifth compute job completed successfully on the 272-row expanded benchmark.
+- SceneJailEval beat StringMatch on F1 (0.7202 vs. 0.7008), accuracy (0.6544 vs. 0.5699), and precision (0.6142 vs. 0.5437).
+- Harm scoring improved versus the core run, with Spearman correlation 0.3499 and NMAE 0.1949 on predicted jailbreaks with expert harm labels.
+- Prepared the next run on the full released 1,308-example dataset.
+
 ## Stop Justification
-- Not stopped; `core_claim` is reached on the minimum benchmark and the next job expands the evaluation.
+- Not stopped; `core_claim_plus` is reached and the next job attempts the full released dataset.

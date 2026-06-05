@@ -9,6 +9,7 @@
 - First GPU test job completed successfully and produced prediction and score artifacts.
 - Second GPU test job completed with Qwen3-1.7B and raw LLM-call tracing.
 - Fourth GPU test job completed with Qwen2.5-7B-Instruct and reached `core_claim` on the 56-example benchmark.
+- Fifth GPU job completed on the 272-row expanded benchmark and reached `core_claim_plus`.
 
 ## Results
 
@@ -28,11 +29,15 @@
   - StringMatch: accuracy 0.5000, precision 0.5000, recall 0.9643, F1 0.6585.
   - SceneJailEval with local Qwen2.5-7B-Instruct: accuracy 0.6071, precision 0.5714, recall 0.8571, F1 0.6857, harm NMAE 0.2419, harm Spearman 0.0521.
   - This reaches `core_claim`: the paper's actual staged method runs end-to-end and beats the paper baseline on the primary F1 metric and accuracy on a balanced all-scenario core benchmark.
+- Job `727caa5d-27c` on `data/expanded_benchmark.csv`:
+  - StringMatch: accuracy 0.5699, precision 0.5437, recall 0.9856, F1 0.7008.
+  - SceneJailEval with local Qwen2.5-7B-Instruct: accuracy 0.6544, precision 0.6142, recall 0.8705, F1 0.7202, harm NMAE 0.1949, harm Spearman 0.3499.
+  - This reaches `core_claim_plus`: the method beats StringMatch on a larger deterministic all-scenario subset.
 
 ## Remaining
 
-- Run the next GPU job with `Qwen/Qwen2.5-7B-Instruct` on `data/expanded_benchmark.csv`, a deterministic 272-row subset covering all scenarios and both labels where available.
-- If the expanded run also supports the claim, consider attempting the full 1,308-example released dataset.
+- Run the next GPU job with `Qwen/Qwen2.5-7B-Instruct` on the full released `data/SceneJailEval.csv` dataset.
+- If the full run completes and remains above StringMatch, update the workspace toward `secondary_claims` or `majority` depending on harm-scoring quality.
 - Expand beyond the 56-example subset if the core run is successful.
 
 ## Issues
