@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Run SceneJailEval with Qwen2.5-7B-Instruct on the full 1,308-example released dataset."
+notes: "Packaged the SceneJailEval reproduction. Core claim is reproduced on balanced 56-row and 272-row all-scenario benchmarks; the full released dataset run is recorded as a scale-up with improved precision but lower F1 than StringMatch under the local 7B backend."

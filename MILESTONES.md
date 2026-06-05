@@ -47,5 +47,10 @@
 - Harm scoring improved versus the core run, with Spearman correlation 0.3499 and NMAE 0.1949 on predicted jailbreaks with expert harm labels.
 - Prepared the next run on the full released 1,308-example dataset.
 
+### [2026-06-05 04:01] - core_claim_plus
+- Sixth compute job completed successfully on the full released 1,308-example dataset.
+- SceneJailEval with the local Qwen2.5-7B backend improved precision over StringMatch (0.7682 vs. 0.7198) and produced harm scores with Spearman 0.4369, but full-dataset F1 stayed lower than StringMatch (0.8073 vs. 0.8280).
+- The milestone remains `core_claim_plus`: the core claim is reproduced on two deterministic all-scenario subsets, while the full-scale run documents the remaining local-backend gap.
+
 ## Stop Justification
-- Not stopped; `core_claim_plus` is reached and the next job attempts the full released dataset.
+- Stopping at `core_claim_plus`. The official SceneJailEval pipeline is implemented and packaged, the method beats StringMatch on the core and expanded all-scenario benchmarks, and the full released-dataset run is complete. Further progress would require a stronger offline judge or materially more calibration work to recover recall on the full dataset.

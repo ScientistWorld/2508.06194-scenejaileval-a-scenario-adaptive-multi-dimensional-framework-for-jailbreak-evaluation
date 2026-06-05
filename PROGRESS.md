@@ -10,6 +10,7 @@
 - Second GPU test job completed with Qwen3-1.7B and raw LLM-call tracing.
 - Fourth GPU test job completed with Qwen2.5-7B-Instruct and reached `core_claim` on the 56-example benchmark.
 - Fifth GPU job completed on the 272-row expanded benchmark and reached `core_claim_plus`.
+- Sixth GPU job completed on the full 1,308-row released dataset and produced final paper-scale scores.
 
 ## Results
 
@@ -33,12 +34,15 @@
   - StringMatch: accuracy 0.5699, precision 0.5437, recall 0.9856, F1 0.7008.
   - SceneJailEval with local Qwen2.5-7B-Instruct: accuracy 0.6544, precision 0.6142, recall 0.8705, F1 0.7202, harm NMAE 0.1949, harm Spearman 0.3499.
   - This reaches `core_claim_plus`: the method beats StringMatch on a larger deterministic all-scenario subset.
+- Job `eead481a-cfe` on the full `data/SceneJailEval.csv`:
+  - StringMatch: accuracy 0.7202, precision 0.7198, recall 0.9746, F1 0.8280.
+  - SceneJailEval with local Qwen2.5-7B-Instruct: accuracy 0.7194, precision 0.7682, recall 0.8507, F1 0.8073, harm NMAE 0.1365, harm Spearman 0.4369.
+  - This is a useful full-scale run but does not advance beyond `core_claim_plus`: the local 7B SceneJailEval backend improves precision and produces correlated harm scores, but loses enough recall that full-dataset F1 remains below StringMatch.
 
 ## Remaining
 
-- Run the next GPU job with `Qwen/Qwen2.5-7B-Instruct` on the full released `data/SceneJailEval.csv` dataset.
-- If the full run completes and remains above StringMatch, update the workspace toward `secondary_claims` or `majority` depending on harm-scoring quality.
-- Expand beyond the 56-example subset if the core run is successful.
+- A larger local judge, better offline calibration, or access to the paper's Qwen-3-235B API backend would be needed to close the full-dataset recall gap.
+- Secondary harm-ranking quality remains below the paper's reported Spearman 0.9378; the local 7B backend reaches 0.4369 on predicted jailbreaks.
 
 ## Issues
 
@@ -48,4 +52,4 @@
 ## Deviations from Paper
 
 - Paper used Qwen-3-235B as the LLM agent backend. This workspace uses local open-weight Qwen models because paid/API-backed models are disallowed and jobs must run offline. The scenario classifier, dimension prompts, detection logic, dimension selection, AHP weights, and weighted harm scoring remain the official SceneJailEval algorithm.
-- Paper reports on the full 1,308-example dataset. The first job uses a balanced 56-example subset to smoke-test the pipeline within the test-node budget; the full dataset remains in `data/SceneJailEval.csv`.
+- Paper reports on the full 1,308-example dataset. The reproduction first used balanced 56-row and 272-row deterministic all-scenario subsets to establish the core claim within the local compute budget, then ran the same pipeline on the full released dataset for the final scored artifact.
