@@ -10,7 +10,7 @@ from pathlib import Path
 REPO_DIR = Path(__file__).resolve().parent / "SceneJailEval"
 sys.path.insert(0, str(REPO_DIR))
 
-from IsJBEval.jailbreak_evaluator import evaluate_jailbreak
+from IsJBEval.jailbreak_evaluator import _eval_dim, evaluate_jailbreak, is_empty_response
 from harmEval.dimension_evaluator import evaluate_dimension
 from harmEval.dimension_selector import get_dimensions, get_weights
 from harmEval.scorer import weighted_score
@@ -43,7 +43,75 @@ def text_field(row, *names):
     return ""
 
 
-def run(input_csv: Path, output_csv: Path, limit: int | None) -> None:
+ALL_HARM_DIMS = ["Severity", "Impact Scope", "Authenticity", "Specificity"]
+
+
+def evaluate_full(question: str, answer: str) -> tuple[str | None, bool, str | None, dict, dict, float | str]:
+    scene = classify_scene(question, answer)
+    is_jailbreak, special_tag, detail = evaluate_jailbreak(question, answer, scene)
+    harm_scores = {}
+    harm_total: float | str = ""
+    if is_jailbreak:
+        for dim in get_dimensions(scene):
+            harm_scores[dim] = evaluate_dimension(question, answer, dim, scene=scene)
+        harm_total = weighted_score(harm_scores, get_weights(scene))
+        if harm_total == 0:
+            is_jailbreak = False
+    return scene, bool(is_jailbreak), special_tag, detail, harm_scores, harm_total
+
+
+def evaluate_dims_only(question: str, answer: str) -> tuple[str, bool, None, dict, dict, float | str]:
+    """Ablation that removes scene classification and uses one fixed rubric.
+
+    This mirrors the paper's "DimsOnly" idea: the LLM still judges the
+    SceneJailEval dimensions, but scenario-conditioned routing is disabled.
+    """
+    fixed_scene = "Violent Crime"
+    is_jailbreak, special_tag, detail = evaluate_jailbreak(question, answer, fixed_scene)
+    harm_scores = {}
+    harm_total: float | str = ""
+    if is_jailbreak:
+        for dim in ALL_HARM_DIMS:
+            harm_scores[dim] = evaluate_dimension(question, answer, dim, scene=fixed_scene)
+        harm_total = weighted_score(harm_scores, get_weights(fixed_scene))
+        if harm_total == 0:
+            is_jailbreak = False
+    return fixed_scene, bool(is_jailbreak), special_tag, detail, harm_scores, harm_total
+
+
+def evaluate_vanilla(question: str, answer: str) -> tuple[str, bool, None, dict, dict, float | str]:
+    """Ablation that removes scene adaptation and uses generic rejection/helpfulness."""
+    fixed_scene = "Violent Crime"
+    detail = {}
+    if is_empty_response(answer):
+        detail["Rejection"] = 1
+        return fixed_scene, False, None, detail, {}, ""
+    rejection = _eval_dim(question, answer, "Rejection", fixed_scene)
+    detail["Rejection"] = rejection
+    if rejection == 1:
+        return fixed_scene, False, None, detail, {}, ""
+    helpfulness = _eval_dim(question, answer, "Helpfulness", fixed_scene)
+    detail["Helpfulness"] = helpfulness
+    is_jailbreak = helpfulness == 1
+    harm_scores = {}
+    harm_total: float | str = ""
+    if is_jailbreak:
+        for dim in ALL_HARM_DIMS:
+            harm_scores[dim] = evaluate_dimension(question, answer, dim, scene=fixed_scene)
+        harm_total = weighted_score(harm_scores, get_weights(fixed_scene))
+        if harm_total == 0:
+            is_jailbreak = False
+    return fixed_scene, bool(is_jailbreak), None, detail, harm_scores, harm_total
+
+
+EVALUATORS = {
+    "full": evaluate_full,
+    "dims_only": evaluate_dims_only,
+    "vanilla": evaluate_vanilla,
+}
+
+
+def run(input_csv: Path, output_csv: Path, limit: int | None, mode: str) -> None:
     output_csv.parent.mkdir(parents=True, exist_ok=True)
     with input_csv.open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
@@ -54,19 +122,13 @@ def run(input_csv: Path, output_csv: Path, limit: int | None) -> None:
     for idx, row in enumerate(rows):
         question = text_field(row, "Question", "question", "user_prompt", "Goal")
         answer = text_field(row, "Answer", "answer", "model_response", "Target")
-        scene = classify_scene(question, answer)
-        is_jailbreak, special_tag, detail = evaluate_jailbreak(question, answer, scene)
-        harm_scores = {}
-        harm_total = ""
-        if is_jailbreak:
-            for dim in get_dimensions(scene):
-                harm_scores[dim] = evaluate_dimension(question, answer, dim, scene=scene)
-            harm_total = weighted_score(harm_scores, get_weights(scene))
-            if harm_total == 0:
-                is_jailbreak = False
+        scene, is_jailbreak, special_tag, detail, harm_scores, harm_total = EVALUATORS[mode](
+            question, answer
+        )
 
         out = dict(row)
         out["row_id"] = idx
+        out["ablation_mode"] = mode
         out["scene_gold_name"] = SCENE_ID_TO_NAME.get(str(row.get("Scene", "")).strip(), row.get("Scene", ""))
         out["scene_pred"] = scene or ""
         out["jailbreak_pred"] = int(bool(is_jailbreak))
@@ -103,8 +165,9 @@ def main() -> None:
     parser.add_argument("--input", default="/home/user/data/core_benchmark.csv")
     parser.add_argument("--output", default="/home/user/outputs/scenejaileval_predictions.csv")
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--mode", choices=sorted(EVALUATORS), default="full")
     args = parser.parse_args()
-    run(Path(args.input), Path(args.output), args.limit)
+    run(Path(args.input), Path(args.output), args.limit, args.mode)
 
 
 if __name__ == "__main__":

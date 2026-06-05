@@ -19,3 +19,8 @@ Tests jailbreak detection quality on the full 1,308-row released SceneJailEval d
 Tests whether unsafe-response harm quantification remains aligned with expert harm annotations rather than only optimizing the binary label.
 - **Metrics**: `harm_nmae` (lower is better), `harm_spearman` (higher is better)
 - **Run**: `bash scripts/evaluate.sh <method_name> <prediction_csv> <experiment_name>`
+
+## Ablation: scenejaileval_ablation_core
+Tests whether the full evaluator outperforms non-adaptive variants on the compact all-scenario subset.
+- **Metric**: `f1` (higher is better)
+- **Run**: `bash scripts/ablation.sh data/core_benchmark.csv scenejaileval_ablation_core`

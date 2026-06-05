@@ -70,7 +70,7 @@
     },
     "scenejaileval_main": {
       "description": "Full 1,308-row released SceneJailEval dataset jailbreak detection and harm scoring, corresponding to Tables 1 and 2.",
-      "weight": 0.30,
+      "weight": 0.20,
       "primary_metric": "f1",
       "metrics": {
         "accuracy": {"higher_is_better": true, "coefficient": 0.5},
@@ -96,6 +96,48 @@
           "precision": 0.9010,
           "recall": 0.9290,
           "f1": 0.9148,
+          "harm_nmae": 0.0130,
+          "harm_spearman": 0.9378,
+          "count": 1308
+        }
+      }
+    },
+    "scenejaileval_ablation_core": {
+      "description": "Core benchmark ablation corresponding to the paper's Table 4: full scenario-adaptive judging should outperform non-adaptive variants.",
+      "weight": 0.10,
+      "primary_metric": "f1",
+      "metrics": {
+        "accuracy": {"higher_is_better": true, "coefficient": 0.5},
+        "precision": {"higher_is_better": true, "coefficient": 0.4},
+        "recall": {"higher_is_better": true, "coefficient": 0.4},
+        "f1": {"higher_is_better": true, "coefficient": 1.0},
+        "harm_nmae": {"higher_is_better": false, "coefficient": -0.5},
+        "harm_spearman": {"higher_is_better": true, "coefficient": 0.5},
+        "count": {"higher_is_better": true, "coefficient": 0.0}
+      },
+      "results": {
+        "vanilla": {
+          "type": "baseline",
+          "accuracy": 0.7676,
+          "precision": 0.8333,
+          "recall": 0.8296,
+          "f1": 0.8314,
+          "count": 1308
+        },
+        "dims_only": {
+          "type": "proposed",
+          "accuracy": 0.8440,
+          "precision": 0.8646,
+          "recall": 0.9181,
+          "f1": 0.8903,
+          "count": 1308
+        },
+        "scenejaileval": {
+          "type": "proposed",
+          "accuracy": 0.8900,
+          "precision": 0.8951,
+          "recall": 0.9398,
+          "f1": 0.9169,
           "harm_nmae": 0.0130,
           "harm_spearman": 0.9378,
           "count": 1308

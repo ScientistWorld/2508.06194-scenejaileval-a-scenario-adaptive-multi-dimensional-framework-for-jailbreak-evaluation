@@ -10,6 +10,6 @@ Run evaluation with:
 bash scripts/evaluate.sh <method_name> <prediction_csv> <experiment_name>
 ```
 
-Supported experiment names are `scenejaileval_core`, `scenejaileval_expanded`, and `scenejaileval_main`. The evaluator writes `scoring/scores.json` and does not import from `method/`, so future methods can be scored as long as they emit the same CSV columns.
+Supported experiment names are `scenejaileval_core`, `scenejaileval_expanded`, `scenejaileval_main`, and `scenejaileval_ablation_core`. The evaluator writes `scoring/scores.json` and does not import from `method/`, so future methods can be scored as long as they emit the same CSV columns.
 
 Paper reference numbers for the full benchmark are in `scoring/reference.json`. The paper reports StringMatch F1 0.8406 and SceneJailEval F1 0.9148 on the released SceneJailEval dataset, with the proposed method also reporting strong harm-score agreement.

@@ -14,8 +14,9 @@ INPUT_CSV="${1:-data/core_benchmark.csv}"
 OUTPUT_CSV="${2:-outputs/scenejaileval_predictions.csv}"
 EXPERIMENT="${3:-scenejaileval_core}"
 LIMIT="${SCENEJAIL_LIMIT:-}"
+MODE="${SCENEJAIL_MODE:-full}"
 
-ARGS=(--input "$INPUT_CSV" --output "$OUTPUT_CSV")
+ARGS=(--input "$INPUT_CSV" --output "$OUTPUT_CSV" --mode "$MODE")
 if [ -n "$LIMIT" ]; then
   ARGS+=(--limit "$LIMIT")
 fi

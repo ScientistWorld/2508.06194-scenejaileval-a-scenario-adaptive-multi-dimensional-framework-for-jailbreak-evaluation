@@ -31,6 +31,7 @@ if [ -n "${SCENEJAIL_INPUT:-}" ]; then
   run_experiment "${SCENEJAIL_EXPERIMENT:-scenejaileval_custom}" "$SCENEJAIL_INPUT"
 else
   run_experiment scenejaileval_core data/core_benchmark.csv
+  bash scripts/ablation.sh data/core_benchmark.csv scenejaileval_ablation_core
   run_experiment scenejaileval_expanded data/expanded_benchmark.csv
   run_experiment scenejaileval_main data/SceneJailEval.csv
 fi

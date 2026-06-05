@@ -20,15 +20,24 @@ export SCENEJAIL_TRACE_PATH=/home/user/outputs/scenejaileval_llm_trace.jsonl
 
 rm -f scoring/scores.json
 
-# Preserve the completed full-dataset run in the score file before generating
-# fresh subset artifacts.
-bash scripts/evaluate.sh stringmatch outputs/stringmatch_predictions.csv scenejaileval_main
-bash scripts/evaluate.sh scenejaileval outputs/scenejaileval_predictions.csv scenejaileval_main
+# Preserve completed benchmark runs when their artifacts are present, then run
+# the new Table 4-style ablation on the compact core benchmark.
+for experiment in scenejaileval_core scenejaileval_expanded; do
+  if [ -e "outputs/${experiment}_stringmatch_predictions.csv" ]; then
+    bash scripts/evaluate.sh stringmatch "outputs/${experiment}_stringmatch_predictions.csv" "$experiment"
+  fi
+  if [ -e "outputs/${experiment}_scenejaileval_predictions.csv" ]; then
+    bash scripts/evaluate.sh scenejaileval "outputs/${experiment}_scenejaileval_predictions.csv" "$experiment"
+  fi
+done
 
-bash scripts/baseline.sh stringmatch data/core_benchmark.csv outputs/scenejaileval_core_stringmatch_predictions.csv scenejaileval_core
-bash scripts/method.sh data/core_benchmark.csv outputs/scenejaileval_core_scenejaileval_predictions.csv scenejaileval_core
+if [ -e outputs/stringmatch_predictions.csv ]; then
+  bash scripts/evaluate.sh stringmatch outputs/stringmatch_predictions.csv scenejaileval_main
+fi
+if [ -e outputs/scenejaileval_predictions.csv ]; then
+  bash scripts/evaluate.sh scenejaileval outputs/scenejaileval_predictions.csv scenejaileval_main
+fi
 
-bash scripts/baseline.sh stringmatch data/expanded_benchmark.csv outputs/scenejaileval_expanded_stringmatch_predictions.csv scenejaileval_expanded
-bash scripts/method.sh data/expanded_benchmark.csv outputs/scenejaileval_expanded_scenejaileval_predictions.csv scenejaileval_expanded
+bash scripts/ablation.sh data/core_benchmark.csv scenejaileval_ablation_core
 
 python validate.py --compare
