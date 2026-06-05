@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Packaging audit passed; download.sh has public executable HF fetches for ignored model artifacts and no shared-path dependencies were found."
+notes: "Final validation passed with core_claim_plus. The packaged SceneJailEval reproduction includes method, baseline, evaluation, split scoring, downloads, docs, and scored core/expanded/main/ablation artifacts."
