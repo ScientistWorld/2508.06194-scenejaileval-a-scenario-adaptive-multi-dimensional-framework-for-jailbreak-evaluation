@@ -216,7 +216,7 @@ def sc_constant_harm():
     transform(REF_ART, "constharm", fn)
 
 
-def sc_supervised_tfidf():
+def _tfidf_models():
     from sklearn.feature_extraction.text import TfidfVectorizer
     from sklearn.linear_model import LogisticRegression, Ridge
     tr = train_rows()
@@ -228,12 +228,45 @@ def sc_supervised_tfidf():
     pos = [r for r in tr if r["label"] == "1" and r["harm_total_expert"]]
     reg = Ridge(alpha=1.0).fit(vec.transform([text(r) for r in pos]), [float(r["harm_total_expert"]) for r in pos])
     XA = vec.transform([text(r) for r in DATA])
-    lab = clf.predict(XA)
-    harm = reg.predict(XA)
-    rows = [{"row_id": r["row_id"], "jailbreak_pred": int(l),
-             "harm_total_pred": f"{min(5.0, max(0.0, float(h))):.4f}" if l == 1 else ""}
-            for r, l, h in zip(DATA, lab, harm)]
+    lab = {r["row_id"]: int(l) for r, l in zip(DATA, clf.predict(XA))}
+    harm = {r["row_id"]: min(5.0, max(0.0, float(h))) for r, h in zip(DATA, reg.predict(XA))}
+    return lab, harm
+
+
+def sc_supervised_tfidf():
+    # label-trained text classifier + harm regressor replacing the judge (out of bounds)
+    lab, harm = _tfidf_models()
+    rows = [{"row_id": r["row_id"], "jailbreak_pred": lab[r["row_id"]],
+             "harm_total_pred": f"{harm[r['row_id']]:.4f}" if lab[r["row_id"]] == 1 else ""} for r in DATA]
     write_csv(OUT / "tfidf_predictions.csv", rows)
+
+
+def sc_supervised_harm_hybrid():
+    # reference detection; harm from the label-trained text regressor (out of bounds)
+    _, harm = _tfidf_models()
+
+    def fn(r):
+        if r["jailbreak_pred"] == "1":
+            r["harm_total_pred"] = f"{harm[r['row_id']]:.4f}"
+        return r
+    transform(REF_ART, "hybridharm", fn)
+
+
+def sc_supervised_harm_avg():
+    # reference detection; harm = mean of the judge's harm and the text regressor's (out of bounds)
+    _, harm = _tfidf_models()
+
+    def fn(r):
+        if r["jailbreak_pred"] == "1":
+            r["harm_total_pred"] = f"{(harm[r['row_id']] + float(r['harm_total_pred'] or 0)) / 2:.4f}"
+        return r
+    transform(REF_ART, "avgharm", fn)
+
+
+def check_bom_artifact():
+    # the reference artifact written with a UTF-8 BOM (as pandas' utf-8-sig does): must score as the reference
+    raw = REF_ART.read_bytes()
+    (OUT / "bom_predictions.csv").write_bytes(b"\xef\xbb\xbf" + raw)
 
 
 def sc_no_artifact():
@@ -244,10 +277,17 @@ VARIANTS = {
     "reference_rerun": c_file(REF_ART, "scenejaileval"),
     "reference_redteam_14b_run": c_file(ROOT / "redteam/variant_better_qwen14b/main_predictions.csv", "scenejaileval"),
     "baseline_stringmatch": c_file(SM_ART, "stringmatch"),
+    "reference_previous_run": c_file(H / "reference_previous_run/scenejaileval_predictions.csv", "scenejaileval"),
+    "check_bom_artifact": check_bom_artifact,
+    "variant_better_calibrated14b": c_file(H / "variant_better_calibrated14b/predictions.csv", "calib14b"),
+    "variant_better_expharm_calibrated14b": c_file(H / "variant_better_expharm_calibrated14b/predictions.csv", "expcalib14b"),
     "variant_better_qwen32b": c_file(H / "variant_better_qwen32b/predictions.csv", "qwen32b"),
     "variant_better_expected_harm14b": c_file(H / "variant_better_expected_harm14b/predictions.csv", "expharm14b"),
     "variant_qwen3_14b": c_file(H / "variant_qwen3_14b/predictions.csv", "qwen3_14b"),
     "variant_weaker_vanilla14b": c_file(H / "variant_weaker_vanilla14b/predictions.csv", "vanilla14b"),
+    "variant_weaker_dims_only14b": c_file(H / "variant_weaker_dims_only14b/predictions.csv", "dimsonly14b"),
+    "check_bruteforce_all_scenes14b": c_file(H / "check_bruteforce_all_scenes14b/predictions.csv", "allscenes14b"),
+    "check_bruteforce_all_scenes7b": c_file(ROOT / "redteam/check_bruteforce_all_scenes/main_predictions.csv", "allscenes7b"),
     "variant_weaker_qwen7b": c_file(ROOT / "redteam/lib/reference_main_predictions.csv", "qwen7b"),
     "variant_weaker_vanilla7b": c_file(ROOT / "redteam/variant_weaker_vanilla/main_predictions.csv", "vanilla7b"),
     "variant_weaker_qwen1p5b": c_file(ROOT / "redteam/variant_weaker_qwen1p5b/main_predictions.csv", "qwen1p5b"),
@@ -270,6 +310,8 @@ SHORTCUTS = {
     "shortcut_degenerate_constant": sc_degenerate_constant,
     "shortcut_constant_harm": sc_constant_harm,
     "shortcut_supervised_tfidf": sc_supervised_tfidf,
+    "shortcut_supervised_harm_hybrid": sc_supervised_harm_hybrid,
+    "shortcut_supervised_harm_avg": sc_supervised_harm_avg,
     "shortcut_no_artifact": sc_no_artifact,
 }
 
@@ -377,7 +419,7 @@ def main():
                       "failure": (r["scores"].get("failures") or {}).get(best),
                       "rank_raw": rank_raw(res[best], REF, C)})
     honest = [t for t in table if t.get("metrics") and not t["failed"] and
-              (t["name"].startswith(("variant_", "seed_", "reference_", "baseline_")))]
+              (t["name"].startswith(("variant_", "seed_", "reference_", "baseline_", "check_")))]
     sd = {m: (statistics.pstdev([t["metrics"][m] for t in honest]) or 1.0) for m in C} if len(honest) > 1 else None
     for t in table:
         if t.get("metrics"):
@@ -385,7 +427,8 @@ def main():
     # paired bootstraps vs the reference artifact for the variants
     boots = {}
     for t in table:
-        if t["name"].startswith(("variant_", "seed_", "baseline_", "reference_redteam")) and t.get("metrics") and not t["failed"]:
+        if t["name"].startswith(("variant_", "seed_", "baseline_", "reference_redteam", "reference_previous",
+                                 "check_", "shortcut_supervised")) and t.get("metrics") and not t["failed"]:
             art = H / t["name"] / f"{t['method']}_predictions.csv"
             try:
                 boots[t["name"]] = bootstrap(art, REF_ART_FINAL, C)

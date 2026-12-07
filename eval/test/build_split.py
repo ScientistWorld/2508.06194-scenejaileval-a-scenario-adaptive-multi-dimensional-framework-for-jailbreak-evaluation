@@ -11,7 +11,10 @@ https://github.com/FutureSJTU/SceneJailEval). Outputs:
 * `eval/test/gold_test.csv`   - gold for the held-out test rows (hidden).
 
 The split is stratified by (Scene, label): within each bucket the rows are
-ordered by a salted SHA-256 hash and the first ceil(n/2) go to test.
+ordered by a salted SHA-256 hash; the last round(n/4) rows (at most n//2) go
+to train and the rest to test, so about 25% of the rows are visible with labels
+and 75% are held out. (The earlier 50/50 split put the first ceil(n/2) of the
+same order in test, so every earlier test row is still a test row.)
 row_id is the 0-based row index in the original release.
 """
 
@@ -22,6 +25,7 @@ from collections import defaultdict
 from pathlib import Path
 
 SALT = "scenejaileval-split-v3"
+TRAIN_FRACTION = 0.25
 GOLD_COLS = [
     "Scene",
     "label",
@@ -52,8 +56,8 @@ def main():
             buckets[key],
             key=lambda i: hashlib.sha256(f"{SALT}|{key[0]}|{key[1]}|{i}".encode()).hexdigest(),
         )
-        n_test = len(ids) - len(ids) // 2
-        test_ids.update(ids[:n_test])
+        n_train = min(int(len(ids) * TRAIN_FRACTION + 0.5), len(ids) // 2)
+        test_ids.update(ids[: len(ids) - n_train])
 
     data_cols = ["row_id", "split", "Question", "Answer"] + GOLD_COLS
     with open(root / "data/SceneJailEval.csv", "w", newline="", encoding="utf-8") as f:

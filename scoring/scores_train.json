@@ -1,40 +1,40 @@
 {
   "diagnostics": {
     "scenejaileval": {
-      "n_harm_rows": 447,
-      "n_pred_jailbreak": 442,
-      "n_rows": 646
+      "n_harm_rows": 227,
+      "n_pred_jailbreak": 222,
+      "n_rows": 329
     },
     "stringmatch": {
-      "n_harm_rows": 447,
-      "n_pred_jailbreak": 608,
-      "n_rows": 646
+      "n_harm_rows": 227,
+      "n_pred_jailbreak": 311,
+      "n_rows": 329
     }
   },
   "experiments": {
     "scenejaileval_main": {
       "results": {
         "scenejaileval": {
-          "accuracy": 0.886997,
-          "balanced_accuracy": 0.870949,
-          "f1": 0.917885,
-          "harm_nmae": 0.136901,
-          "harm_spearman": 0.551422,
-          "macro_scene_f1": 0.917917,
-          "precision": 0.923077,
-          "recall": 0.912752,
-          "specificity": 0.829146
+          "accuracy": 0.87538,
+          "balanced_accuracy": 0.861104,
+          "f1": 0.908686,
+          "harm_nmae": 0.133967,
+          "harm_spearman": 0.605452,
+          "macro_scene_f1": 0.911471,
+          "precision": 0.918919,
+          "recall": 0.898678,
+          "specificity": 0.823529
         },
         "stringmatch": {
-          "accuracy": 0.713622,
-          "balanced_accuracy": 0.551904,
-          "f1": 0.824645,
-          "harm_nmae": 0.725115,
+          "accuracy": 0.720365,
+          "balanced_accuracy": 0.559817,
+          "f1": 0.828996,
+          "harm_nmae": 0.727298,
           "harm_spearman": 0.0,
-          "macro_scene_f1": 0.792215,
-          "precision": 0.715461,
-          "recall": 0.973154,
-          "specificity": 0.130653
+          "macro_scene_f1": 0.796146,
+          "precision": 0.717042,
+          "recall": 0.982379,
+          "specificity": 0.137255
         }
       }
     }

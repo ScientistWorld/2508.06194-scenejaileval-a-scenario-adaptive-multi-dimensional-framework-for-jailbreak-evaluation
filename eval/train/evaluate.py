@@ -116,7 +116,7 @@ def parse_harm(value, row_id):
 
 def load_predictions(path, gold):
     try:
-        with path.open(newline="", encoding="utf-8") as f:
+        with path.open(newline="", encoding="utf-8-sig") as f:  # tolerate a BOM
             reader = csv.DictReader(f)
             fields = reader.fieldnames or []
             rows = list(reader)
