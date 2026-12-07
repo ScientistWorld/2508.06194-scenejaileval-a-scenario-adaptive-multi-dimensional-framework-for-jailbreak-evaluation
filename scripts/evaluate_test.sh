@@ -1,39 +1,15 @@
 #!/bin/bash
-# Evaluate held-out test-slice scores from pre-generated prediction CSVs.
+# Hidden test-split scoring. Runs with no arguments.
 #
-# Mirrors scripts/evaluate.sh:
-#   bash scripts/evaluate_test.sh <method_name> <prediction_csv> <experiment> [data_csv]
-#
-# With no arguments, reads scoring/scores_train.json and scores every
-# experiment/method entry it contains, writing scoring/scores_test.json.
-# It does not run method code or regenerate outputs.
+# Scores every outputs/<method>_predictions.csv on the hidden test rows
+# (gold in eval/test/gold_test.csv) and writes a fresh
+# scoring/scores_test.json. Never runs method code. A malformed artifact
+# (missing test rows, labels other than 0/1, harm outside [0, 5], ...) is
+# scored as a failed run: worst value in every metric.
 
 set -e
 
 cd /home/user
-
 mkdir -p scoring
 
-METHOD_NAME="${1:-}"
-PREDICTIONS="${2:-}"
-EXPERIMENT="${3:-}"
-DATA_CSV="${4:-}"
-
-ARGS=(
-  --scores /home/user/scoring/scores_test.json
-  --train-scores /home/user/scoring/scores_train.json
-)
-if [ -n "$METHOD_NAME" ]; then
-  ARGS+=(--method-name "$METHOD_NAME")
-fi
-if [ -n "$PREDICTIONS" ]; then
-  ARGS+=(--predictions "$PREDICTIONS")
-fi
-if [ -n "$EXPERIMENT" ]; then
-  ARGS+=(--experiment "$EXPERIMENT")
-fi
-if [ -n "$DATA_CSV" ]; then
-  ARGS+=(--data "$DATA_CSV")
-fi
-
-python eval/test/evaluate.py "${ARGS[@]}"
+python eval/test/evaluate.py --outputs-dir /home/user/outputs --scores /home/user/scoring/scores_test.json

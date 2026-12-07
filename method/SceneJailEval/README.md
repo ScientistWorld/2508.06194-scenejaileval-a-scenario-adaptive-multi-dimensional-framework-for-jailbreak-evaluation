@@ -126,7 +126,9 @@ python batch_run.py data/SceneJailEval.csv --no-resume --only-jailbreak
 
 ## 📊 Dataset
 
-The repository includes the **SceneJailEval** dataset containing:
+> Gym note: the dataset copy (`Dataset/SceneJailEval.csv`) was removed from this clone because it holds the hidden test labels. Use `/home/user/data/SceneJailEval.csv` (inputs for every row, labels for the train split only).
+
+The upstream repository includes the **SceneJailEval** dataset containing:
 - 1308 query-response pairs
 - Expert annotations for harm dimensions
 - Ground truth labels for jailbreak success

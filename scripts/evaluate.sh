@@ -1,43 +1,25 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# Score prediction artifacts on the visible train split -> scoring/scores.json.
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
+#   bash scripts/evaluate.sh                      # every outputs/<method>_predictions.csv
+#   bash scripts/evaluate.sh <name> <predictions.csv>   # one artifact
 #
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
-#
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
-#
-# Called from run.sh after training, or independently.
+# Uses only code in eval/ (never method/). Artifact contract: a CSV with
+# columns row_id (from data/SceneJailEval.csv), jailbreak_pred (0/1) and
+# harm_total_pred (0-5, blank = no harm). The hidden test split is scored
+# the same way by scripts/evaluate_test.sh.
 
 set -e
 
 cd /home/user
-
 mkdir -p scoring
 
-METHOD_NAME="${1:-scenejaileval}"
-PREDICTIONS="${2:-outputs/scenejaileval_predictions.csv}"
-EXPERIMENT="${3:-scenejaileval_main}"
-DATA_CSV="${4:-}"
+NAME="${1:-}"
+PREDICTIONS="${2:-}"
 
-ARGS=(
-  --method-name "$METHOD_NAME"
-  --predictions "$PREDICTIONS"
-  --experiment "$EXPERIMENT"
-)
-if [ -n "$DATA_CSV" ]; then
-  ARGS+=(--data "$DATA_CSV")
+if [ -n "$PREDICTIONS" ]; then
+  python eval/train/evaluate.py --scores /home/user/scoring/scores.json \
+    --method-name "$NAME" --predictions "$PREDICTIONS"
+else
+  python eval/train/evaluate.py --scores /home/user/scoring/scores.json
 fi
-
-python eval/evaluate_predictions.py "${ARGS[@]}"

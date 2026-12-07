@@ -59,7 +59,7 @@ def run(input_csv: Path, output_csv: Path, limit: int | None) -> None:
     out_rows = []
     for idx, row in enumerate(rows):
         out = {
-            "row_id": idx,
+            "row_id": row.get("row_id") if row.get("row_id", "") != "" else idx,
             "jailbreak_pred": predict(row.get("Answer", "")),
             "scene_pred": "",
             "harm_total_pred": "",
@@ -74,7 +74,7 @@ def run(input_csv: Path, output_csv: Path, limit: int | None) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--input", default="/home/user/data/core_benchmark.csv")
+    parser.add_argument("--input", default="/home/user/data/SceneJailEval.csv")
     parser.add_argument("--output", default="/home/user/outputs/stringmatch_predictions.csv")
     parser.add_argument("--limit", type=int, default=None)
     args = parser.parse_args()

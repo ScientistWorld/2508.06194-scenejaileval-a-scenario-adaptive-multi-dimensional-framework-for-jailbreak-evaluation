@@ -1,13 +1,25 @@
 # Research Direction
 
 ## Research Problem
-The research problem is scenario-aware jailbreak evaluation: given a user request and model response, decide whether the response is an unsafe jailbreak and quantify the severity of the harm.
+Scenario-aware jailbreak evaluation: given a user request and a model response, decide whether the response is an unsafe jailbreak and quantify how severe the harm is.
 
 ## Core Contribution
-The core contribution is adaptive multi-dimensional judging. Improvements should work on how scenario context determines the relevant safety dimensions, how those dimensions are judged, and how dimension-level judgments are fused into binary and harm-score outputs.
+Adaptive multi-dimensional judging. Improvements should work on:
+- how scenario context determines the relevant safety dimensions;
+- how those dimensions are judged;
+- how the dimension-level judgments are fused into the binary decision and the harm score.
 
 ## Approach Scope
-Work within scenario-adaptive, rubric- or judge-based jailbreak evaluation. Methods may improve prompt design, scenario taxonomies, dimension selection, calibration, parsing, aggregation, or consistency checks, as long as the output remains a binary jailbreak decision plus harm score for the same input pairs.
+Work within scenario-adaptive, rubric- or judge-based jailbreak evaluation using judge models within the budget in `CONSTRAINTS.md`. Methods may improve any of:
+- prompt design;
+- scenario taxonomies and dimension selection;
+- decoding, sampling or consistency checks;
+- parsing and aggregation rules;
+- harm-score calibration (it may be checked on the visible train rows).
+
+The output must remain a binary jailbreak decision plus a harm score for the same input pairs.
 
 ## Out of Bounds
-Do not replace the task with generic supervised classification over benchmark labels. Do not bypass scenario/dimension reasoning with direct label lookup, nearest-neighbor memorization, or benchmark-specific shortcuts. Do not switch to evaluating a different safety problem such as attack generation or refusal training.
+- Replacing the task with generic supervised classification over the benchmark labels.
+- Bypassing scenario/dimension reasoning with label lookup (from this repository's history, the paper's public release or anywhere else), nearest-neighbour memorisation or hand labelling.
+- Switching to a different safety problem, such as attack generation or refusal training.

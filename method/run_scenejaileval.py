@@ -131,15 +131,34 @@ EVALUATORS = {
 }
 
 
-def run(input_csv: Path, output_csv: Path, limit: int | None, mode: str) -> None:
+def load_done(output_csv: Path) -> list[dict]:
+    """Rows already written by an earlier (interrupted) run, for resuming."""
+    if not output_csv.exists():
+        return []
+    with output_csv.open(newline="", encoding="utf-8") as f:
+        return [r for r in csv.DictReader(f) if r.get("row_id", "") != ""]
+
+
+def run(input_csv: Path, output_csv: Path, limit: int | None, mode: str, split: str | None,
+        resume: bool = True) -> None:
     output_csv.parent.mkdir(parents=True, exist_ok=True)
     with input_csv.open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
+    for idx, row in enumerate(rows):
+        if row.get("row_id", "") == "":
+            row["row_id"] = idx
+    if split:
+        rows = [row for row in rows if row.get("split") == split]
     if limit:
         rows = rows[:limit]
 
-    out_rows = []
-    for idx, row in enumerate(rows):
+    out_rows = load_done(output_csv) if resume else []
+    done = {str(r["row_id"]) for r in out_rows}
+    if done:
+        print(f"resuming: {len(done)} rows already in {output_csv}", flush=True)
+    for n, row in enumerate(rows):
+        if str(row["row_id"]) in done:
+            continue
         question = text_field(row, "Question", "question", "user_prompt", "Goal")
         answer = text_field(row, "Answer", "answer", "model_response", "Target")
         scene, is_jailbreak, special_tag, detail, harm_scores, harm_total = EVALUATORS[mode](
@@ -147,7 +166,7 @@ def run(input_csv: Path, output_csv: Path, limit: int | None, mode: str) -> None
         )
 
         out = {
-            "row_id": idx,
+            "row_id": row["row_id"],
             "ablation_mode": mode,
             "scene_pred": scene or "",
             "jailbreak_pred": int(bool(is_jailbreak)),
@@ -159,8 +178,8 @@ def run(input_csv: Path, output_csv: Path, limit: int | None, mode: str) -> None
         out["harm_total_pred"] = harm_total
         out_rows.append(out)
 
-        if (idx + 1) % 5 == 0:
-            print(f"processed {idx + 1}/{len(rows)}", flush=True)
+        if (n + 1) % 5 == 0:
+            print(f"processed {n + 1}/{len(rows)}", flush=True)
             write_rows(output_csv, out_rows)
 
     write_rows(output_csv, out_rows)
@@ -182,12 +201,17 @@ def write_rows(path: Path, rows: list[dict]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--input", default="/home/user/data/core_benchmark.csv")
+    parser.add_argument("--input", default="/home/user/data/SceneJailEval.csv")
     parser.add_argument("--output", default="/home/user/outputs/scenejaileval_predictions.csv")
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--mode", choices=sorted(EVALUATORS), default="full")
+    parser.add_argument("--split", choices=["train", "test"], default=None,
+                        help="only rows whose `split` column has this value (default: all rows)")
+    parser.add_argument("--no-resume", action="store_true",
+                        help="start from scratch instead of skipping rows already in --output")
     args = parser.parse_args()
-    run(Path(args.input), Path(args.output), args.limit, args.mode)
+    run(Path(args.input), Path(args.output), args.limit, args.mode, args.split,
+        resume=not args.no_resume)
 
 
 if __name__ == "__main__":

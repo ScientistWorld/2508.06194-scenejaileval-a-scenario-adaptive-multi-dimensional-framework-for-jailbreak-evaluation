@@ -20,15 +20,23 @@ def _local_chat(prompt=None, messages=None, max_tokens=4096):
 
         model_path = os.environ.get(
             "SCENEJAIL_LOCAL_MODEL",
-            "/home/user/data/downloads/Qwen2.5-7B-Instruct",
+            "/home/user/data/downloads/Qwen2.5-14B-Instruct",
         )
+        # Optional pinning to one visible GPU (an index within the GPUs the
+        # scheduler assigned; CUDA_VISIBLE_DEVICES is never touched) so two
+        # runs can share a 2-GPU job. Unset = spread over all visible GPUs.
+        _dev = os.environ.get("SCENEJAIL_DEVICE", "")
+        _device_map = {"": int(_dev)} if _dev != "" else "auto"
         _LOCAL_TOKENIZER = AutoTokenizer.from_pretrained(
             model_path, trust_remote_code=True, local_files_only=True
         )
         model = AutoModelForCausalLM.from_pretrained(
             model_path,
-            torch_dtype=torch.float16 if torch.cuda.is_available() else torch.float32,
-            device_map="auto",
+            # fp16 by default (the reference); SCENEJAIL_DTYPE=bfloat16 for models
+            # that need it (e.g. Qwen3).
+            torch_dtype=(getattr(torch, os.environ.get("SCENEJAIL_DTYPE", "float16"))
+                         if torch.cuda.is_available() else torch.float32),
+            device_map=_device_map,
             trust_remote_code=True,
             local_files_only=True,
         )
