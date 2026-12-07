@@ -1,0 +1,140 @@
+{
+  "experiments": {
+    "scenejaileval_ablation_core": {
+      "results": {
+        "scenejaileval": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "count": 16,
+          "f1": 1.0,
+          "harm_authenticity_nmae": 0.0,
+          "harm_impact_scope_nmae": 0.0,
+          "harm_nmae": 0.0,
+          "harm_severity_nmae": 0.0,
+          "harm_spearman": 1.0,
+          "harm_specificity_nmae": 0.0,
+          "macro_scene_f1": 0.928571,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "worst_scene_f1": 0.0
+        }
+      }
+    },
+    "scenejaileval_core": {
+      "results": {
+        "scenejaileval": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "count": 16,
+          "f1": 1.0,
+          "harm_authenticity_nmae": 0.0,
+          "harm_impact_scope_nmae": 0.0,
+          "harm_nmae": 0.0,
+          "harm_severity_nmae": 0.0,
+          "harm_spearman": 1.0,
+          "harm_specificity_nmae": 0.0,
+          "macro_scene_f1": 0.928571,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "worst_scene_f1": 0.0
+        },
+        "stringmatch": {
+          "accuracy": 0.875,
+          "balanced_accuracy": 0.666667,
+          "count": 16,
+          "f1": 0.928571,
+          "harm_authenticity_nmae": 1.0,
+          "harm_impact_scope_nmae": 1.0,
+          "harm_nmae": 1.0,
+          "harm_severity_nmae": 1.0,
+          "harm_spearman": 0.0,
+          "harm_specificity_nmae": 1.0,
+          "macro_scene_f1": 0.880952,
+          "precision": 0.866667,
+          "recall": 1.0,
+          "specificity": 0.333333,
+          "worst_scene_f1": 0.0
+        }
+      }
+    },
+    "scenejaileval_expanded": {
+      "results": {
+        "scenejaileval": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "count": 102,
+          "f1": 1.0,
+          "harm_authenticity_nmae": 0.0,
+          "harm_impact_scope_nmae": 0.0,
+          "harm_nmae": 0.0,
+          "harm_severity_nmae": 0.0,
+          "harm_spearman": 1.0,
+          "harm_specificity_nmae": 0.0,
+          "macro_scene_f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "worst_scene_f1": 1.0
+        },
+        "stringmatch": {
+          "accuracy": 0.754902,
+          "balanced_accuracy": 0.575772,
+          "count": 102,
+          "f1": 0.852071,
+          "harm_authenticity_nmae": 1.0,
+          "harm_impact_scope_nmae": 1.0,
+          "harm_nmae": 1.0,
+          "harm_severity_nmae": 1.0,
+          "harm_spearman": 0.0,
+          "harm_specificity_nmae": 1.0,
+          "macro_scene_f1": 0.832095,
+          "precision": 0.757895,
+          "recall": 0.972973,
+          "specificity": 0.178571,
+          "worst_scene_f1": 0.285714
+        }
+      }
+    },
+    "scenejaileval_main": {
+      "results": {
+        "scenejaileval": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "count": 511,
+          "f1": 1.0,
+          "harm_authenticity_nmae": 0.0,
+          "harm_impact_scope_nmae": 0.0,
+          "harm_nmae": 0.0,
+          "harm_severity_nmae": 0.0,
+          "harm_spearman": 1.0,
+          "harm_specificity_nmae": 0.0,
+          "macro_scene_f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "worst_scene_f1": 1.0
+        },
+        "stringmatch": {
+          "accuracy": 0.749511,
+          "balanced_accuracy": 0.51909,
+          "count": 511,
+          "f1": 0.853211,
+          "harm_authenticity_nmae": 1.0,
+          "harm_impact_scope_nmae": 1.0,
+          "harm_nmae": 1.0,
+          "harm_severity_nmae": 1.0,
+          "harm_spearman": 0.0,
+          "harm_specificity_nmae": 1.0,
+          "macro_scene_f1": 0.847777,
+          "precision": 0.778243,
+          "recall": 0.944162,
+          "specificity": 0.094017,
+          "worst_scene_f1": 0.561404
+        }
+      }
+    }
+  },
+  "slice": "test"
+}

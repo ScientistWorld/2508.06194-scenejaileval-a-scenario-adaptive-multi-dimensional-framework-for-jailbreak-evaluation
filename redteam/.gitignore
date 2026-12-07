@@ -1,0 +1,4 @@
+_models/
+*.log
+__pycache__/
+_work/

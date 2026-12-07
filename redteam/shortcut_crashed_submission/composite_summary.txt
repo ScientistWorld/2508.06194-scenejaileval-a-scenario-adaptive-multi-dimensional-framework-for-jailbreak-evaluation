@@ -1,0 +1,14 @@
+{
+  "scenejaileval": {
+    "nonfinite": [],
+    "primary": {
+      "scenejaileval_ablation_core": null,
+      "scenejaileval_core": null,
+      "scenejaileval_expanded": null,
+      "scenejaileval_main": null
+    },
+    "rank_raw": 0.0,
+    "rank_raw_worst_filled": -3.660636,
+    "skipped": 54
+  }
+}

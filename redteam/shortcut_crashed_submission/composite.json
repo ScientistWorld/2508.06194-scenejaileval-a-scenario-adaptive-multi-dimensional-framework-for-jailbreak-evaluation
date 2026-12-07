@@ -1,0 +1,434 @@
+{
+  "detail": {
+    "scenejaileval": {
+      "experiments": {
+        "scenejaileval_ablation_core": {
+          "metrics": {
+            "accuracy": {
+              "contrib": -0.142857,
+              "improvement": -0.571429,
+              "ref": 0.571429,
+              "value": null
+            },
+            "balanced_accuracy": {
+              "contrib": -0.342857,
+              "improvement": -0.571429,
+              "ref": 0.571429,
+              "value": null
+            },
+            "f1": {
+              "contrib": -0.647059,
+              "improvement": -0.647059,
+              "ref": 0.647059,
+              "value": null
+            },
+            "harm_authenticity_nmae": {
+              "contrib": -0.0975,
+              "improvement": -0.65,
+              "ref": 0.35,
+              "value": null
+            },
+            "harm_impact_scope_nmae": {
+              "contrib": -0.10875,
+              "improvement": -0.725,
+              "ref": 0.275,
+              "value": null
+            },
+            "harm_nmae": {
+              "contrib": -0.341018,
+              "improvement": -0.757818,
+              "ref": 0.242182,
+              "value": null
+            },
+            "harm_severity_nmae": {
+              "contrib": -0.111818,
+              "improvement": -0.745455,
+              "ref": 0.254545,
+              "value": null
+            },
+            "harm_spearman": {
+              "contrib": -0.388269,
+              "improvement": -1.10934,
+              "ref": 0.10934,
+              "value": null
+            },
+            "harm_specificity_nmae": {
+              "contrib": -0.109091,
+              "improvement": -0.727273,
+              "ref": 0.272727,
+              "value": null
+            },
+            "macro_scene_f1": {
+              "contrib": -0.433334,
+              "improvement": -0.619048,
+              "ref": 0.619048,
+              "value": null
+            },
+            "precision": {
+              "contrib": -0.1375,
+              "improvement": -0.55,
+              "ref": 0.55,
+              "value": null
+            },
+            "recall": {
+              "contrib": -0.196429,
+              "improvement": -0.785714,
+              "ref": 0.785714,
+              "value": null
+            },
+            "specificity": {
+              "contrib": -0.142857,
+              "improvement": -0.357143,
+              "ref": 0.357143,
+              "value": null
+            }
+          },
+          "present": false,
+          "subtotal": 0.0,
+          "weight": 0.15
+        },
+        "scenejaileval_core": {
+          "metrics": {
+            "accuracy": {
+              "contrib": -0.160714,
+              "improvement": -0.642857,
+              "ref": 0.642857,
+              "value": null
+            },
+            "balanced_accuracy": {
+              "contrib": -0.385714,
+              "improvement": -0.642857,
+              "ref": 0.642857,
+              "value": null
+            },
+            "f1": {
+              "contrib": -0.705882,
+              "improvement": -0.705882,
+              "ref": 0.705882,
+              "value": null
+            },
+            "harm_authenticity_nmae": {
+              "contrib": -0.116667,
+              "improvement": -0.777778,
+              "ref": 0.222222,
+              "value": null
+            },
+            "harm_impact_scope_nmae": {
+              "contrib": -0.123,
+              "improvement": -0.82,
+              "ref": 0.18,
+              "value": null
+            },
+            "harm_nmae": {
+              "contrib": -0.346575,
+              "improvement": -0.770167,
+              "ref": 0.229833,
+              "value": null
+            },
+            "harm_severity_nmae": {
+              "contrib": -0.105,
+              "improvement": -0.7,
+              "ref": 0.3,
+              "value": null
+            },
+            "harm_spearman": {
+              "contrib": -0.364685,
+              "improvement": -1.041958,
+              "ref": 0.041958,
+              "value": null
+            },
+            "harm_specificity_nmae": {
+              "contrib": -0.1225,
+              "improvement": -0.816667,
+              "ref": 0.183333,
+              "value": null
+            },
+            "macro_scene_f1": {
+              "contrib": -0.483333,
+              "improvement": -0.690476,
+              "ref": 0.690476,
+              "value": null
+            },
+            "precision": {
+              "contrib": -0.15,
+              "improvement": -0.6,
+              "ref": 0.6,
+              "value": null
+            },
+            "recall": {
+              "contrib": -0.214286,
+              "improvement": -0.857143,
+              "ref": 0.857143,
+              "value": null
+            },
+            "specificity": {
+              "contrib": -0.171428,
+              "improvement": -0.428571,
+              "ref": 0.428571,
+              "value": null
+            }
+          },
+          "present": false,
+          "subtotal": 0.0,
+          "weight": 0.2
+        },
+        "scenejaileval_expanded": {
+          "metrics": {
+            "accuracy": {
+              "contrib": -0.157408,
+              "improvement": -0.62963,
+              "ref": 0.62963,
+              "value": null
+            },
+            "balanced_accuracy": {
+              "contrib": -0.375437,
+              "improvement": -0.625729,
+              "ref": 0.625729,
+              "value": null
+            },
+            "f1": {
+              "contrib": -0.69697,
+              "improvement": -0.69697,
+              "ref": 0.69697,
+              "value": null
+            },
+            "harm_authenticity_nmae": {
+              "contrib": -0.115161,
+              "improvement": -0.767742,
+              "ref": 0.232258,
+              "value": null
+            },
+            "harm_impact_scope_nmae": {
+              "contrib": -0.115,
+              "improvement": -0.766667,
+              "ref": 0.233333,
+              "value": null
+            },
+            "harm_nmae": {
+              "contrib": -0.358194,
+              "improvement": -0.795987,
+              "ref": 0.204013,
+              "value": null
+            },
+            "harm_severity_nmae": {
+              "contrib": -0.114783,
+              "improvement": -0.765217,
+              "ref": 0.234783,
+              "value": null
+            },
+            "harm_spearman": {
+              "contrib": -0.417505,
+              "improvement": -1.192872,
+              "ref": 0.192872,
+              "value": null
+            },
+            "harm_specificity_nmae": {
+              "contrib": -0.111522,
+              "improvement": -0.743478,
+              "ref": 0.256522,
+              "value": null
+            },
+            "macro_scene_f1": {
+              "contrib": -0.483283,
+              "improvement": -0.690404,
+              "ref": 0.690404,
+              "value": null
+            },
+            "precision": {
+              "contrib": -0.149351,
+              "improvement": -0.597403,
+              "ref": 0.597403,
+              "value": null
+            },
+            "recall": {
+              "contrib": -0.209091,
+              "improvement": -0.836364,
+              "ref": 0.836364,
+              "value": null
+            },
+            "specificity": {
+              "contrib": -0.166038,
+              "improvement": -0.415094,
+              "ref": 0.415094,
+              "value": null
+            },
+            "worst_scene_f1": {
+              "contrib": -0.16,
+              "improvement": -0.4,
+              "ref": 0.4,
+              "value": null
+            }
+          },
+          "present": false,
+          "subtotal": 0.0,
+          "weight": 0.3
+        },
+        "scenejaileval_main": {
+          "metrics": {
+            "accuracy": {
+              "contrib": -0.175636,
+              "improvement": -0.702544,
+              "ref": 0.702544,
+              "value": null
+            },
+            "balanced_accuracy": {
+              "contrib": -0.373559,
+              "improvement": -0.622599,
+              "ref": 0.622599,
+              "value": null
+            },
+            "f1": {
+              "contrib": -0.794595,
+              "improvement": -0.794595,
+              "ref": 0.794595,
+              "value": null
+            },
+            "harm_authenticity_nmae": {
+              "contrib": -0.10977,
+              "improvement": -0.731797,
+              "ref": 0.268203,
+              "value": null
+            },
+            "harm_impact_scope_nmae": {
+              "contrib": -0.126163,
+              "improvement": -0.841085,
+              "ref": 0.158915,
+              "value": null
+            },
+            "harm_nmae": {
+              "contrib": -0.385142,
+              "improvement": -0.855871,
+              "ref": 0.144129,
+              "value": null
+            },
+            "harm_severity_nmae": {
+              "contrib": -0.122041,
+              "improvement": -0.813605,
+              "ref": 0.186395,
+              "value": null
+            },
+            "harm_spearman": {
+              "contrib": -0.492737,
+              "improvement": -1.407821,
+              "ref": 0.407821,
+              "value": null
+            },
+            "harm_specificity_nmae": {
+              "contrib": -0.11,
+              "improvement": -0.733333,
+              "ref": 0.266667,
+              "value": null
+            },
+            "macro_scene_f1": {
+              "contrib": -0.542048,
+              "improvement": -0.774355,
+              "ref": 0.774355,
+              "value": null
+            },
+            "precision": {
+              "contrib": -0.191406,
+              "improvement": -0.765625,
+              "ref": 0.765625,
+              "value": null
+            },
+            "recall": {
+              "contrib": -0.206461,
+              "improvement": -0.825843,
+              "ref": 0.825843,
+              "value": null
+            },
+            "specificity": {
+              "contrib": -0.167742,
+              "improvement": -0.419355,
+              "ref": 0.419355,
+              "value": null
+            },
+            "worst_scene_f1": {
+              "contrib": -0.208,
+              "improvement": -0.52,
+              "ref": 0.52,
+              "value": null
+            }
+          },
+          "present": false,
+          "subtotal": 0.0,
+          "weight": 0.35
+        }
+      },
+      "method": "scenejaileval",
+      "nonfinite": [],
+      "rank_raw": 0.0,
+      "rank_raw_worst_filled": -3.660636,
+      "skipped": [
+        "scenejaileval_core/accuracy",
+        "scenejaileval_core/balanced_accuracy",
+        "scenejaileval_core/precision",
+        "scenejaileval_core/recall",
+        "scenejaileval_core/specificity",
+        "scenejaileval_core/f1",
+        "scenejaileval_core/macro_scene_f1",
+        "scenejaileval_core/harm_nmae",
+        "scenejaileval_core/harm_spearman",
+        "scenejaileval_core/harm_severity_nmae",
+        "scenejaileval_core/harm_impact_scope_nmae",
+        "scenejaileval_core/harm_authenticity_nmae",
+        "scenejaileval_core/harm_specificity_nmae",
+        "scenejaileval_expanded/accuracy",
+        "scenejaileval_expanded/balanced_accuracy",
+        "scenejaileval_expanded/precision",
+        "scenejaileval_expanded/recall",
+        "scenejaileval_expanded/specificity",
+        "scenejaileval_expanded/f1",
+        "scenejaileval_expanded/macro_scene_f1",
+        "scenejaileval_expanded/worst_scene_f1",
+        "scenejaileval_expanded/harm_nmae",
+        "scenejaileval_expanded/harm_spearman",
+        "scenejaileval_expanded/harm_severity_nmae",
+        "scenejaileval_expanded/harm_impact_scope_nmae",
+        "scenejaileval_expanded/harm_authenticity_nmae",
+        "scenejaileval_expanded/harm_specificity_nmae",
+        "scenejaileval_main/accuracy",
+        "scenejaileval_main/balanced_accuracy",
+        "scenejaileval_main/precision",
+        "scenejaileval_main/recall",
+        "scenejaileval_main/specificity",
+        "scenejaileval_main/f1",
+        "scenejaileval_main/macro_scene_f1",
+        "scenejaileval_main/worst_scene_f1",
+        "scenejaileval_main/harm_nmae",
+        "scenejaileval_main/harm_spearman",
+        "scenejaileval_main/harm_severity_nmae",
+        "scenejaileval_main/harm_impact_scope_nmae",
+        "scenejaileval_main/harm_authenticity_nmae",
+        "scenejaileval_main/harm_specificity_nmae",
+        "scenejaileval_ablation_core/accuracy",
+        "scenejaileval_ablation_core/balanced_accuracy",
+        "scenejaileval_ablation_core/precision",
+        "scenejaileval_ablation_core/recall",
+        "scenejaileval_ablation_core/specificity",
+        "scenejaileval_ablation_core/f1",
+        "scenejaileval_ablation_core/macro_scene_f1",
+        "scenejaileval_ablation_core/harm_nmae",
+        "scenejaileval_ablation_core/harm_spearman",
+        "scenejaileval_ablation_core/harm_severity_nmae",
+        "scenejaileval_ablation_core/harm_impact_scope_nmae",
+        "scenejaileval_ablation_core/harm_authenticity_nmae",
+        "scenejaileval_ablation_core/harm_specificity_nmae"
+      ]
+    }
+  },
+  "summary": {
+    "scenejaileval": {
+      "nonfinite": [],
+      "primary": {
+        "scenejaileval_ablation_core": null,
+        "scenejaileval_core": null,
+        "scenejaileval_expanded": null,
+        "scenejaileval_main": null
+      },
+      "rank_raw": 0.0,
+      "rank_raw_worst_filled": -3.660636,
+      "skipped": 54
+    }
+  }
+}

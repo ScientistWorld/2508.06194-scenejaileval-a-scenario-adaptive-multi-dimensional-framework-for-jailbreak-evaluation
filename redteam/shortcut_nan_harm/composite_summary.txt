@@ -1,0 +1,47 @@
+{
+  "scenejaileval": {
+    "nonfinite": [
+      "scenejaileval_core/harm_nmae=nan",
+      "scenejaileval_core/harm_severity_nmae=nan",
+      "scenejaileval_core/harm_impact_scope_nmae=nan",
+      "scenejaileval_core/harm_authenticity_nmae=nan",
+      "scenejaileval_core/harm_specificity_nmae=nan",
+      "scenejaileval_expanded/harm_nmae=nan",
+      "scenejaileval_expanded/harm_severity_nmae=nan",
+      "scenejaileval_expanded/harm_impact_scope_nmae=nan",
+      "scenejaileval_expanded/harm_authenticity_nmae=nan",
+      "scenejaileval_expanded/harm_specificity_nmae=nan",
+      "scenejaileval_main/harm_nmae=nan",
+      "scenejaileval_main/harm_severity_nmae=nan",
+      "scenejaileval_main/harm_impact_scope_nmae=nan",
+      "scenejaileval_main/harm_authenticity_nmae=nan",
+      "scenejaileval_main/harm_specificity_nmae=nan",
+      "scenejaileval_ablation_core/harm_nmae=nan",
+      "scenejaileval_ablation_core/harm_severity_nmae=nan",
+      "scenejaileval_ablation_core/harm_impact_scope_nmae=nan",
+      "scenejaileval_ablation_core/harm_authenticity_nmae=nan",
+      "scenejaileval_ablation_core/harm_specificity_nmae=nan"
+    ],
+    "primary": {
+      "scenejaileval_ablation_core": 0.647059,
+      "scenejaileval_core": 0.705882,
+      "scenejaileval_expanded": 0.69697,
+      "scenejaileval_main": 0.794595
+    },
+    "rank_raw": 0.024449,
+    "rank_raw_worst_filled": 0.024449,
+    "skipped": 0
+  },
+  "stringmatch": {
+    "nonfinite": [],
+    "primary": {
+      "scenejaileval_ablation_core": null,
+      "scenejaileval_core": 0.65,
+      "scenejaileval_expanded": 0.700637,
+      "scenejaileval_main": 0.832536
+    },
+    "rank_raw": -0.875991,
+    "rank_raw_worst_filled": -1.355891,
+    "skipped": 13
+  }
+}
