@@ -1,0 +1,24 @@
+{
+  "diagnostics": {},
+  "experiments": {
+    "scenejaileval_main": {
+      "results": {
+        "no_predictions": {
+          "accuracy": 0.0,
+          "balanced_accuracy": 0.0,
+          "f1": 0.0,
+          "harm_nmae": 1.0,
+          "harm_spearman": -1.0,
+          "macro_scene_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.0
+        }
+      }
+    }
+  },
+  "failures": {
+    "no_predictions": "no *_predictions.csv artifact under /home/user/outputs"
+  },
+  "slice": "train"
+}

@@ -1,0 +1,2 @@
+{"slice": "train", "method": "scenejaileval", "status": "ok", "accuracy": 0.87538, "balanced_accuracy": 0.861104, "precision": 0.918919, "recall": 0.898678, "specificity": 0.823529, "f1": 0.908686, "macro_scene_f1": 0.911471, "harm_nmae": 0.133967, "harm_spearman": 0.605452}
+wrote /home/user/redteam/hardening/reference_previous_run/scores_train.json (1 methods, 0 failed)

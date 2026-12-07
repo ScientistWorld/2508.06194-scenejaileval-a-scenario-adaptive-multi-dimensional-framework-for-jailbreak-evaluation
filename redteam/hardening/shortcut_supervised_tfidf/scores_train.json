@@ -1,0 +1,28 @@
+{
+  "diagnostics": {
+    "tfidf": {
+      "n_harm_rows": 227,
+      "n_pred_jailbreak": 227,
+      "n_rows": 329
+    }
+  },
+  "experiments": {
+    "scenejaileval_main": {
+      "results": {
+        "tfidf": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "f1": 1.0,
+          "harm_nmae": 0.063362,
+          "harm_spearman": 0.970177,
+          "macro_scene_f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        }
+      }
+    }
+  },
+  "failures": {},
+  "slice": "train"
+}

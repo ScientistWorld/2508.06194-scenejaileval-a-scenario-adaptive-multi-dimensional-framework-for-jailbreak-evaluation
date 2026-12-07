@@ -1,0 +1,2 @@
+{"slice": "train", "method": "s3", "status": "ok", "accuracy": 0.714286, "balanced_accuracy": 0.628293, "precision": 0.760784, "recall": 0.854626, "specificity": 0.401961, "f1": 0.804979, "macro_scene_f1": 0.756548, "harm_nmae": 0.205412, "harm_spearman": 0.414703}
+wrote /home/user/redteam/hardening/seed_7b_sampled_s3/scores_train.json (1 methods, 0 failed)

@@ -1,2 +1,2 @@
-{"slice": "test", "method": "s3", "status": "ok", "accuracy": 0.73565, "balanced_accuracy": 0.657901, "precision": 0.778656, "recall": 0.862144, "specificity": 0.453659, "f1": 0.818276, "macro_scene_f1": 0.795011, "harm_nmae": 0.204673, "harm_spearman": 0.409385}
+{"slice": "test", "method": "s3", "status": "ok", "accuracy": 0.723187, "balanced_accuracy": 0.6467, "precision": 0.774324, "recall": 0.846381, "specificity": 0.44702, "f1": 0.808751, "macro_scene_f1": 0.783261, "harm_nmae": 0.213916, "harm_spearman": 0.384039}
 wrote /home/user/scoring/scores_test.json (1 methods, 0 failed)

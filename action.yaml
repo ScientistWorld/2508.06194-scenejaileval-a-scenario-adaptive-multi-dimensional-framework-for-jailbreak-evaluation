@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Hardening check: rerun reference (SceneJailEval, Qwen2.5-14B judge, all 1308 rows) alone; then audit variants on the 662 hidden-test rows (vanilla-14B, expected-harm-14B, Qwen2.5-32B, Qwen3-14B); then score reference/baseline and run every variant and shortcut through the hidden test (redteam/hardening/harness.py)."
+notes: "Final hardening check: reference (14B) rerun alone from final code on the new 25/75 split, extend audit variants (expected-harm, vanilla, 32B, Qwen3-14B) to the new test rows, DimsOnly 14B and brute-force 14B checks, calibration variants, scoring, shortcut harness, validate.py"

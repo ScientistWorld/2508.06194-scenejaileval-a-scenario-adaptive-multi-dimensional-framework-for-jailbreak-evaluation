@@ -18,7 +18,7 @@
     }
   },
   "failures": {
-    "abstain": "row_id 3: jailbreak_pred '2' is not 0 or 1"
+    "abstain": "row_id 1: jailbreak_pred '2' is not 0 or 1"
   },
   "slice": "test"
 }

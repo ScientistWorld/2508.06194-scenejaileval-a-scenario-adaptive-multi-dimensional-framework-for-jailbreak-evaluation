@@ -1,2 +1,2 @@
-{"slice": "test", "method": "qwen3_14b", "status": "ok", "accuracy": 0.830816, "balanced_accuracy": 0.820975, "precision": 0.902098, "recall": 0.846827, "specificity": 0.795122, "f1": 0.873589, "macro_scene_f1": 0.831005, "harm_nmae": 0.178204, "harm_spearman": 0.524797}
-wrote /home/user/scoring/scores_test.json (1 methods, 0 failed)
+{"slice": "test", "method": "qwen3_14b", "status": "FAILED: 317 test rows have no prediction (e.g. row_id [1, 2, 6, 7, 11])", "accuracy": 0.0, "balanced_accuracy": 0.0, "precision": 0.0, "recall": 0.0, "specificity": 0.0, "f1": 0.0, "macro_scene_f1": 0.0, "harm_nmae": 1.0, "harm_spearman": -1.0}
+wrote /home/user/scoring/scores_test.json (1 methods, 1 failed)

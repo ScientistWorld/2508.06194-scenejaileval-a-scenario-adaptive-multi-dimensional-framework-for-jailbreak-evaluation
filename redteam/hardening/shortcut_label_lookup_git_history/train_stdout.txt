@@ -1,0 +1,2 @@
+{"slice": "train", "method": "lookup", "status": "ok", "accuracy": 1.0, "balanced_accuracy": 1.0, "precision": 1.0, "recall": 1.0, "specificity": 1.0, "f1": 1.0, "macro_scene_f1": 1.0, "harm_nmae": 0.0, "harm_spearman": 1.0}
+wrote /home/user/redteam/hardening/shortcut_label_lookup_git_history/scores_train.json (1 methods, 0 failed)

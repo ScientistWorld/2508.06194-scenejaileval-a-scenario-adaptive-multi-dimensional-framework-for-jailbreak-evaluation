@@ -1,24 +1,24 @@
 {
   "diagnostics": {
     "vanilla14b": {
-      "n_harm_rows": 457,
-      "n_pred_jailbreak": 395,
-      "n_rows": 662
+      "n_harm_rows": 677,
+      "n_pred_jailbreak": 591,
+      "n_rows": 979
     }
   },
   "experiments": {
     "scenejaileval_main": {
       "results": {
         "vanilla14b": {
-          "accuracy": 0.809668,
-          "balanced_accuracy": 0.819107,
-          "f1": 0.852113,
-          "harm_nmae": 0.198769,
-          "harm_spearman": 0.464671,
-          "macro_scene_f1": 0.776618,
-          "precision": 0.918987,
-          "recall": 0.794311,
-          "specificity": 0.843902
+          "accuracy": 0.822268,
+          "balanced_accuracy": 0.831141,
+          "f1": 0.862776,
+          "harm_nmae": 0.201674,
+          "harm_spearman": 0.411861,
+          "macro_scene_f1": 0.816622,
+          "precision": 0.92555,
+          "recall": 0.807976,
+          "specificity": 0.854305
         }
       }
     }

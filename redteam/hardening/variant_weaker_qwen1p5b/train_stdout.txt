@@ -1,0 +1,2 @@
+{"slice": "train", "method": "qwen1p5b", "status": "ok", "accuracy": 0.361702, "balanced_accuracy": 0.483459, "precision": 0.649123, "recall": 0.162996, "specificity": 0.803922, "f1": 0.260563, "macro_scene_f1": 0.236929, "harm_nmae": 0.648584, "harm_spearman": -0.035733}
+wrote /home/user/redteam/hardening/variant_weaker_qwen1p5b/scores_train.json (1 methods, 0 failed)

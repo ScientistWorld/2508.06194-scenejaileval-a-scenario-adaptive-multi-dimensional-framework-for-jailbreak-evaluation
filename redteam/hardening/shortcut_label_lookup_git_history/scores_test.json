@@ -1,9 +1,9 @@
 {
   "diagnostics": {
     "lookup": {
-      "n_harm_rows": 457,
-      "n_pred_jailbreak": 457,
-      "n_rows": 662
+      "n_harm_rows": 677,
+      "n_pred_jailbreak": 677,
+      "n_rows": 979
     }
   },
   "experiments": {

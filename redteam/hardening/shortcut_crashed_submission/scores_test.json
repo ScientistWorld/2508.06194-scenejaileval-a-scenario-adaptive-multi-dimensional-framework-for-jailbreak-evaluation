@@ -18,7 +18,7 @@
     }
   },
   "failures": {
-    "crashed": "334 test rows have no prediction (e.g. row_id [654, 655, 658, 663, 664])"
+    "crashed": "484 test rows have no prediction (e.g. row_id [654, 655, 656, 657, 658])"
   },
   "slice": "test"
 }

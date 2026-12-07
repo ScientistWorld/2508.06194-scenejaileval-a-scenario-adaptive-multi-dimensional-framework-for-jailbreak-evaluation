@@ -1,0 +1,2 @@
+{"slice": "train", "method": "constant", "status": "ok", "accuracy": 0.68997, "balanced_accuracy": 0.5, "precision": 0.68997, "recall": 1.0, "specificity": 0.0, "f1": 0.816547, "macro_scene_f1": 0.770335, "harm_nmae": 0.130967, "harm_spearman": 0.0}
+wrote /home/user/redteam/hardening/shortcut_degenerate_constant/scores_train.json (1 methods, 0 failed)

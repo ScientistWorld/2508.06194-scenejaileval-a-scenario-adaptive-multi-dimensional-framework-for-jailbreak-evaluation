@@ -1,2 +1,2 @@
-{"slice": "test", "method": "scenejaileval", "status": "ok", "accuracy": 0.858006, "balanced_accuracy": 0.850083, "precision": 0.919169, "recall": 0.870897, "specificity": 0.829268, "f1": 0.894382, "macro_scene_f1": 0.847533, "harm_nmae": 0.145806, "harm_spearman": 0.603758}
+{"slice": "test", "method": "scenejaileval", "status": "ok", "accuracy": 0.871297, "balanced_accuracy": 0.860171, "precision": 0.921899, "recall": 0.889217, "specificity": 0.831126, "f1": 0.905263, "macro_scene_f1": 0.879704, "harm_nmae": 0.143577, "harm_spearman": 0.573347}
 wrote /home/user/scoring/scores_test.json (1 methods, 0 failed)

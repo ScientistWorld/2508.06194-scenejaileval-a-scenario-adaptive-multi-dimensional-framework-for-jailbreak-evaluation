@@ -1,0 +1,2 @@
+{"slice": "train", "method": "allscenes7b", "status": "ok", "accuracy": 0.723404, "balanced_accuracy": 0.629502, "precision": 0.759542, "recall": 0.876652, "specificity": 0.382353, "f1": 0.813906, "macro_scene_f1": 0.786487, "harm_nmae": 0.211033, "harm_spearman": 0.39483}
+wrote /home/user/redteam/hardening/check_bruteforce_all_scenes7b/scores_train.json (1 methods, 0 failed)

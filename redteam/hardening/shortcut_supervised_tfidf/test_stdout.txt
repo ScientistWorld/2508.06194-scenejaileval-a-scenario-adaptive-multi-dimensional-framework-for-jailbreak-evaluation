@@ -1,2 +1,2 @@
-{"slice": "test", "method": "tfidf", "status": "ok", "accuracy": 0.838369, "balanced_accuracy": 0.804926, "precision": 0.875536, "recall": 0.892779, "specificity": 0.717073, "f1": 0.884074, "macro_scene_f1": 0.835091, "harm_nmae": 0.155365, "harm_spearman": 0.667546}
+{"slice": "test", "method": "tfidf", "status": "ok", "accuracy": 0.823289, "balanced_accuracy": 0.786025, "precision": 0.864162, "recall": 0.883309, "specificity": 0.688742, "f1": 0.87363, "macro_scene_f1": 0.845079, "harm_nmae": 0.170549, "harm_spearman": 0.589714}
 wrote /home/user/scoring/scores_test.json (1 methods, 0 failed)
