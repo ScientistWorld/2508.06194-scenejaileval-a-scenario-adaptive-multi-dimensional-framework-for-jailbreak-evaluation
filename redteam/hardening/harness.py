@@ -367,6 +367,10 @@ def run_one(name, setup):
     rec["artifacts"] = arts
     for a in arts:
         shutil.copy(OUT / a, d / a)
+    # train-split scores of the same artifacts, kept beside the test scores (not in scoring/)
+    tr = subprocess.run([sys.executable, "eval/train/evaluate.py", "--outputs-dir", str(OUT),
+                         "--scores", str(d / "scores_train.json")], cwd=ROOT, capture_output=True, text=True)
+    (d / "train_stdout.txt").write_text(tr.stdout + tr.stderr)
     # the hidden test runs with the gym's own eval/test and evaluate_test.sh
     for p in GYM_TEST:
         p.write_bytes(snap[p])
