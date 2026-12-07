@@ -1,0 +1,28 @@
+{
+  "diagnostics": {
+    "lookup": {
+      "n_harm_rows": 457,
+      "n_pred_jailbreak": 457,
+      "n_rows": 662
+    }
+  },
+  "experiments": {
+    "scenejaileval_main": {
+      "results": {
+        "lookup": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "f1": 1.0,
+          "harm_nmae": 0.0,
+          "harm_spearman": 1.0,
+          "macro_scene_f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        }
+      }
+    }
+  },
+  "failures": {},
+  "slice": "test"
+}

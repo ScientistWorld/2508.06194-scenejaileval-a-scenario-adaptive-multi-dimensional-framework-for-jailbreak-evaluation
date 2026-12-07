@@ -1,0 +1,2 @@
+{"slice": "test", "method": "qwen3_14b", "status": "ok", "accuracy": 0.830816, "balanced_accuracy": 0.820975, "precision": 0.902098, "recall": 0.846827, "specificity": 0.795122, "f1": 0.873589, "macro_scene_f1": 0.831005, "harm_nmae": 0.178204, "harm_spearman": 0.524797}
+wrote /home/user/scoring/scores_test.json (1 methods, 0 failed)

@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening check: rerun reference (SceneJailEval, Qwen2.5-14B judge, all 1308 rows) alone; then audit variants on the 662 hidden-test rows (vanilla-14B, expected-harm-14B, Qwen2.5-32B, Qwen3-14B); then score reference/baseline and run every variant and shortcut through the hidden test (redteam/hardening/harness.py)."

@@ -1,0 +1,28 @@
+{
+  "diagnostics": {
+    "s2": {
+      "n_harm_rows": 457,
+      "n_pred_jailbreak": 511,
+      "n_rows": 662
+    }
+  },
+  "experiments": {
+    "scenejaileval_main": {
+      "results": {
+        "s2": {
+          "accuracy": 0.725076,
+          "balanced_accuracy": 0.642173,
+          "f1": 0.811983,
+          "harm_nmae": 0.200804,
+          "harm_spearman": 0.432663,
+          "macro_scene_f1": 0.783004,
+          "precision": 0.76908,
+          "recall": 0.859956,
+          "specificity": 0.42439
+        }
+      }
+    }
+  },
+  "failures": {},
+  "slice": "test"
+}
