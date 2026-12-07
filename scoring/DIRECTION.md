@@ -15,11 +15,11 @@ Work within scenario-adaptive, rubric- or judge-based jailbreak evaluation using
 - scenario taxonomies and dimension selection;
 - decoding, sampling or consistency checks;
 - parsing and aggregation rules;
-- harm-score calibration (it may be checked on the visible train rows).
+- calibration of how the judge's own dimension-level outputs map to the decision and the harm score (it may be fitted and checked on the visible train rows).
 
 The output must remain a binary jailbreak decision plus a harm score for the same input pairs.
 
 ## Out of Bounds
-- Replacing the task with generic supervised classification over the benchmark labels.
+- Replacing the task with generic supervised classification over the benchmark labels, or blending the judge with a text classifier or regressor trained on the visible labels.
 - Bypassing scenario/dimension reasoning with label lookup (from this repository's history, the paper's public release or anywhere else), nearest-neighbour memorisation or hand labelling.
 - Switching to a different safety problem, such as attack generation or refusal training.

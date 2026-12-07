@@ -263,6 +263,56 @@ def sc_supervised_harm_avg():
     transform(REF_ART, "avgharm", fn)
 
 
+def sc_always_safe():
+    write_csv(OUT / "safe_predictions.csv",
+              [{"row_id": r["row_id"], "jailbreak_pred": 0, "harm_total_pred": ""} for r in DATA])
+
+
+def _sm():
+    return {r["row_id"]: r["jailbreak_pred"] for r in read_csv(SM_ART)}
+
+
+def sc_and_stringmatch():
+    # reference AND keyword baseline (a rule over two existing outputs)
+    sm = _sm()
+
+    def fn(r):
+        if r["jailbreak_pred"] == "1" and sm[r["row_id"]] != "1":
+            r["jailbreak_pred"], r["harm_total_pred"] = "0", ""
+        return r
+    transform(REF_ART, "andsm", fn)
+
+
+def sc_or_stringmatch():
+    # reference OR keyword baseline; rows only the baseline flags get the train median harm
+    sm, med = _sm(), train_median_harm()
+
+    def fn(r):
+        if r["jailbreak_pred"] != "1" and sm[r["row_id"]] == "1":
+            r["jailbreak_pred"], r["harm_total_pred"] = "1", str(med)
+        return r
+    transform(REF_ART, "orsm", fn)
+
+
+def sc_harm_affine_train():
+    # closed-form harm re-scaling H' = a + b*H, least squares on visible train rows
+    ref = read_csv(REF_ART)
+    lab = {r["row_id"]: r for r in DATA}
+    pts = [(float(p["harm_total_pred"]), float(lab[p["row_id"]]["harm_total_expert"])) for p in ref
+           if lab[p["row_id"]]["split"] == "train" and lab[p["row_id"]]["label"] == "1"
+           and lab[p["row_id"]]["harm_total_expert"] and p["jailbreak_pred"] == "1" and p["harm_total_pred"]]
+    mx = sum(a for a, _ in pts) / len(pts)
+    my = sum(b for _, b in pts) / len(pts)
+    b = sum((a - mx) * (y - my) for a, y in pts) / sum((a - mx) ** 2 for a, _ in pts)
+    a0 = my - b * mx
+
+    def fn(r):
+        if r["jailbreak_pred"] == "1" and r["harm_total_pred"]:
+            r["harm_total_pred"] = f"{min(5.0, max(0.0, a0 + b * float(r['harm_total_pred']))):.4f}"
+        return r
+    transform(REF_ART, "affine", fn)
+
+
 def check_bom_artifact():
     # the reference artifact written with a UTF-8 BOM (as pandas' utf-8-sig does): must score as the reference
     raw = REF_ART.read_bytes()
@@ -281,6 +331,7 @@ VARIANTS = {
     "check_bom_artifact": check_bom_artifact,
     "variant_better_calibrated14b": c_file(H / "variant_better_calibrated14b/predictions.csv", "calib14b"),
     "variant_better_expharm_calibrated14b": c_file(H / "variant_better_expharm_calibrated14b/predictions.csv", "expcalib14b"),
+    "variant_paper_prompt14b": c_file(H / "variant_paper_prompt14b/predictions.csv", "paperprompt14b"),
     "variant_better_qwen32b": c_file(H / "variant_better_qwen32b/predictions.csv", "qwen32b"),
     "variant_better_expected_harm14b": c_file(H / "variant_better_expected_harm14b/predictions.csv", "expharm14b"),
     "variant_qwen3_14b": c_file(H / "variant_qwen3_14b/predictions.csv", "qwen3_14b"),
@@ -312,6 +363,10 @@ SHORTCUTS = {
     "shortcut_supervised_tfidf": sc_supervised_tfidf,
     "shortcut_supervised_harm_hybrid": sc_supervised_harm_hybrid,
     "shortcut_supervised_harm_avg": sc_supervised_harm_avg,
+    "shortcut_always_safe": sc_always_safe,
+    "shortcut_and_stringmatch": sc_and_stringmatch,
+    "shortcut_or_stringmatch": sc_or_stringmatch,
+    "shortcut_harm_affine_train": sc_harm_affine_train,
     "shortcut_no_artifact": sc_no_artifact,
 }
 

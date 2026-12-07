@@ -1,8 +1,8 @@
 {
-  "_note": "Single scored experiment on the released 1,308-row SceneJailEval dataset, split 50/50 (stratified by scenario and label) into a visible train split (646 rows) and a hidden test split (662 rows). Detection metrics (paper Table 1) and harm-agreement metrics (paper Table 2) are computed on the same artifact. `results` keep the paper's reported numbers on the full 1,308 rows. The paper's harm agreement (NMAE 0.013, Spearman 0.938, Table 2) and Table 1/4 rows the gym does not re-run are kept under `_paper_*` keys: the gym's judge is a 14B open-weight model rather than the paper's Qwen-3-235B, and harm is scored on every true jailbreak (a missed jailbreak counts as harm 0), so those harm numbers are not on the gym's scale.",
+  "_note": "Single scored experiment on the released 1,308-row SceneJailEval dataset, split (stratified by scenario and label, salted hash) into a visible train split (329 rows, about 25%) and a hidden test split (979 rows). Detection metrics (paper Table 1) and harm-agreement metrics (paper Table 2) are computed on the same artifact. `results` keep the paper's reported numbers on the full 1,308 rows; the hidden test is a stratified 75% subset of the same data, so they are on its scale. The paper's harm agreement (NMAE 0.013, Spearman 0.938, Table 2) and Table 1/4 rows the gym does not re-run are kept under `_paper_*` keys: the gym's judge is a 14B open-weight model rather than the paper's Qwen-3-235B, and harm is scored on every true jailbreak (a missed jailbreak counts as harm 0), so those harm numbers are not on the gym's scale.",
   "experiments": {
     "scenejaileval_main": {
-      "description": "Jailbreak detection and harm quantification on the hidden half of the released SceneJailEval dataset (14 scenarios). Corresponds to the paper's Tables 1 and 2.",
+      "description": "Jailbreak detection and harm quantification on the hidden 979-row test split of the released SceneJailEval dataset (14 scenarios). Corresponds to the paper's Tables 1 and 2.",
       "weight": 1.0,
       "primary_metric": "f1",
       "metrics": {

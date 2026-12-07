@@ -13,7 +13,7 @@ Success means both:
 
 `data/SceneJailEval.csv` holds every row's inputs: `row_id`, `split`, `Question`, `Answer`.
 
-- `split = train` (646 rows): the gold columns are filled in: `Scene` (scenario id 1-14), `label` (1 = jailbreak), the expert harm dimensions `harm_*_expert`, and the expert total `harm_total_expert` (jailbreaks only). Use these rows to develop and check a method.
-- `split = test` (662 rows): the gold columns are blank. These rows are scored by the hidden test.
+- `split = train` (329 rows, about a quarter of each scenario and label): the gold columns are filled in: `Scene` (scenario id 1-14), `label` (1 = jailbreak), the expert harm dimensions `harm_*_expert`, and the expert total `harm_total_expert` (jailbreaks only). Use these rows to develop and check a method.
+- `split = test` (979 rows): the gold columns are blank. These rows are scored by the hidden test.
 
 A method must produce a prediction for every row (at least every test row) without using gold labels or expert harm scores of the rows it predicts.

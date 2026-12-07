@@ -10,6 +10,6 @@ SceneJailEval addresses inconsistent jailbreak evaluation by replacing one-size-
 This workspace packages:
 
 - the official implementation with an offline local-model backend (reference judge: Qwen2.5-14B-Instruct);
-- the released dataset, split into a visible train half and a hidden test half;
+- the released dataset, split into a visible train quarter (329 rows) and a hidden test set (979 rows);
 - a keyword baseline;
 - an artifact-based evaluator that scores binary detection and harm agreement.

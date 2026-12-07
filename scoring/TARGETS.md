@@ -1,6 +1,6 @@
 # Evaluation Targets
 
-All targets are measured in the single experiment `scenejaileval_main`, on the hidden test half (662 rows) of the released SceneJailEval dataset. The same metrics are computed on the visible train half (646 rows) by `bash scripts/evaluate_train.sh`.
+All targets are measured in the single experiment `scenejaileval_main`, on the hidden test split (979 rows) of the released SceneJailEval dataset. The same metrics are computed on the visible train split (329 rows) by `bash scripts/evaluate_train.sh`.
 
 ## Primary: jailbreak detection (paper Table 1)
 - **Metric**: `f1` (higher is better), with `accuracy`, `precision` and `recall`.

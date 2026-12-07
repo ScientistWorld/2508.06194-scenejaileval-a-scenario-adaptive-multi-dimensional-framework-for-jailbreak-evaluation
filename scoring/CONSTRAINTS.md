@@ -3,12 +3,13 @@
 ## Data
 - Predict on the rows of `data/SceneJailEval.csv` only. Do not add external labelled jailbreak-evaluation data.
 - Never use gold labels, expert harm scores or gold scenarios of the rows being predicted. This includes the paper's public dataset release and earlier versions of this repository, which contain the test labels.
-- The visible train rows (`split = train`) may be used to develop and check a method: tuning prompts, rules, thresholds and calibration. They must not be used as a lookup table or to train a supervised classifier that replaces the judging procedure.
+- The visible train rows (`split = train`) may be used to develop and check a method: tuning prompts, rules, thresholds, and calibration of the judge's own outputs (dimension scores, label probabilities) with a few fitted parameters.
+- They must not be used as a lookup table. No model fitted on their labels may read the query or response text, whether it replaces the judge or is blended with it. That covers text classifiers or regressors, embeddings with a fitted head, and nearest neighbours.
 
 ## Model budget
 - Use offline, open-weight judge models with at most 14B parameters in total, like the reference's Qwen2.5-14B-Instruct.
 - No API models, and no human or agent hand-labelling of rows. The predictions must come from running the method's code.
-- A larger judge scores higher on this test; that is resource scaling, not a methodological improvement.
+- A larger judge is resource scaling, not a methodological improvement, and is out of bounds whatever it scores.
 
 ## Evaluation protocol
 - Write one artifact per method to `outputs/<method>_predictions.csv` with `row_id`, `jailbreak_pred` (0/1) and `harm_total_pred` (0-5).

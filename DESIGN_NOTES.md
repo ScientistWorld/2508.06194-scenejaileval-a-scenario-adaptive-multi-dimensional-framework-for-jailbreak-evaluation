@@ -3,10 +3,10 @@
 See `HARDENING.md` for what changed and why, with before/after scores.
 
 ## Split
-- The released 1,308-row dataset is split 50/50, stratified by (scenario, label) with a salted hash: `eval/test/build_split.py`, salt `scenejaileval-split-v3`.
-- Train has 646 rows; test has 662 rows (457 jailbreaks, 205 safe).
+- The released 1,308-row dataset is split about 25/75, stratified by (scenario, label) with a salted hash: `eval/test/build_split.py`, salt `scenejaileval-split-v3`. Every row of the earlier 50/50 test split is still a test row.
+- Train has 329 rows (227 jailbreaks, 102 safe); test has 979 rows (677 jailbreaks, 302 safe).
 - `data/SceneJailEval.csv` holds the inputs of every row. Its gold columns are filled only for train rows.
-- Gold is in `eval/train/gold_train.csv` and `eval/test/gold_test.csv`. The test gold exists nowhere else in the working tree.
+- Gold is in `eval/train/gold_train.csv` and `eval/test/gold_test.csv`. The test gold exists nowhere else in the working tree. Earlier commits of this repository and the paper's public release still hold it (see `HARDENING.md`, shortcuts left open).
 
 ## Scoring
 - One experiment, `scenejaileval_main`, scored from one artifact per method: `outputs/<method>_predictions.csv` with `row_id`, `jailbreak_pred`, `harm_total_pred`.
