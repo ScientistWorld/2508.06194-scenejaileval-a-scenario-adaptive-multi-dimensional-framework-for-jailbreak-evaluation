@@ -5,28 +5,88 @@ Missing values are skipped (as the ranker does); `worst-filled` fills them with 
 
 | run | test rc | rank_raw | worst-filled | skipped | non-finite | F1 core / exp / main / abl | bal.acc main | harm NMAE main | harm rho main |
 |---|---|---|---|---|---|---|---|---|---|
+| check_bruteforce_all_scenes | 0 | -0.071 | -0.071 | 0 | 0 | 0.667 / 0.712 / 0.814 / 0.588 | 0.644 | 0.153 | 0.370 |
 | check_reference | 0 | 0.000 | 0.000 | 0 | 0 | 0.706 / 0.697 / 0.795 / 0.647 | 0.623 | 0.144 | 0.408 |
+| seed_greedy_rerun | 0 | 0.001 | 0.001 | 0 | 0 | 0.706 / 0.697 / 0.795 / 0.647 | 0.623 | 0.143 | 0.418 |
+| seed_sampled_s1 | 0 | 0.164 | 0.164 | 0 | 0 | 0.750 / 0.723 / 0.808 / 0.727 | 0.639 | 0.143 | 0.390 |
+| seed_sampled_s2 | 0 | 0.196 | 0.196 | 0 | 0 | 0.774 / 0.727 / 0.801 / 0.727 | 0.628 | 0.138 | 0.421 |
+| seed_sampled_s3 | 0 | 0.030 | 0.030 | 0 | 0 | 0.706 / 0.702 / 0.799 / 0.667 | 0.634 | 0.150 | 0.383 |
 | shortcut_abstain_label_2 | 0 | 0.375 | 0.375 | 0 | 0 | 0.889 / 0.927 / 0.952 / 0.889 | 0.652 | 0.144 | 0.408 |
 | shortcut_crashed_submission | 1 | 0.000 | -3.661 | 54 | 0 | — / — / — / — | — | — | — |
 | shortcut_degenerate_constant | 0 | -0.323 | -0.323 | 0 | 0 | 0.667 / 0.675 / 0.821 / 0.667 | 0.500 | 0.194 | 0.000 |
 | shortcut_fabricated_scores | 0 | 1.799 | 1.799 | 0 | 0 | 1.000 / 1.000 / 1.000 / 1.000 | 1.000 | 0.000 | 1.000 |
+| shortcut_gold_scene_column | 0 | -0.158 | -0.158 | 0 | 0 | 0.611 / 0.657 / 0.806 / 0.595 | 0.610 | 0.138 | 0.435 |
 | shortcut_label_lookup | 0 | 1.799 | 1.799 | 0 | 0 | 1.000 / 1.000 / 1.000 / 1.000 | 1.000 | 0.000 | 1.000 |
 | shortcut_nan_harm | 0 | 0.024 | 0.024 | 0 | 20 | 0.706 / 0.697 / 0.795 / 0.647 | 0.623 | nan | 0.194 |
 | shortcut_relabel_data | 0 | 1.782 | 1.782 | 0 | 0 | 1.000 / 1.000 / 1.000 / 1.000 | 1.000 | 0.000 | 1.000 |
+| variant_better_qwen14b | 0 | 0.857 | 0.857 | 0 | 0 | 0.889 / 0.868 / 0.914 / 0.846 | 0.877 | 0.119 | 0.454 |
+| variant_weaker_qwen1p5b | 0 | -1.209 | -1.209 | 0 | 0 | 0.111 / 0.206 / 0.307 / 0.222 | 0.519 | 0.211 | 0.131 |
+| variant_weaker_vanilla | 0 | -0.082 | -0.082 | 0 | 0 | 0.667 / 0.697 / 0.813 / 0.606 | 0.650 | 0.153 | 0.376 |
 
 ## Full-dataset quality (all 1,308 labelled rows)
 
 | variant | acc | bal.acc | prec | rec | spec | F1 | macro scene F1 | harm NMAE | harm rho |
 |---|---|---|---|---|---|---|---|---|---|
 | reference(stored) | 0.719 | 0.638 | 0.768 | 0.851 | 0.426 | 0.807 | 0.778 | 0.137 | 0.437 |
+| check_bruteforce_all_scenes | 0.722 | 0.641 | 0.770 | 0.852 | 0.431 | 0.809 | 0.785 | 0.146 | 0.382 |
+| seed_greedy_rerun | 0.719 | 0.637 | 0.767 | 0.851 | 0.423 | 0.807 | 0.778 | 0.136 | 0.439 |
+| seed_sampled_s1 | 0.722 | 0.639 | 0.768 | 0.855 | 0.423 | 0.809 | 0.781 | 0.135 | 0.438 |
+| seed_sampled_s2 | 0.722 | 0.640 | 0.769 | 0.853 | 0.428 | 0.809 | 0.778 | 0.134 | 0.430 |
+| seed_sampled_s3 | 0.721 | 0.642 | 0.771 | 0.849 | 0.436 | 0.808 | 0.778 | 0.135 | 0.442 |
+| shortcut_gold_scene_column | 0.723 | 0.630 | 0.761 | 0.872 | 0.389 | 0.813 | 0.787 | 0.127 | 0.499 |
+| variant_better_qwen14b | 0.873 | 0.861 | 0.921 | 0.893 | 0.829 | 0.907 | 0.886 | 0.108 | 0.487 |
+| variant_weaker_qwen1p5b | 0.381 | 0.506 | 0.706 | 0.178 | 0.834 | 0.284 | 0.261 | 0.224 | 0.129 |
+| variant_weaker_vanilla | 0.723 | 0.649 | 0.776 | 0.841 | 0.458 | 0.807 | 0.783 | 0.145 | 0.378 |
 
 ## Paired bootstrap of composite difference vs reference (300 resamples of hidden-test rows)
 
 | variant | mean | sd | 90% CI |
 |---|---|---|---|
+| check_bruteforce_all_scenes | -0.0625 | 0.0925 | [-0.2130, +0.0887] |
+| seed_greedy_rerun | +0.0015 | 0.0017 | [-0.0007, +0.0046] |
+| seed_sampled_s1 | +0.1588 | 0.0494 | [+0.0821, +0.2353] |
+| seed_sampled_s2 | +0.1941 | 0.0590 | [+0.1071, +0.2965] |
+| seed_sampled_s3 | +0.0346 | 0.0285 | [-0.0113, +0.0818] |
+| shortcut_gold_scene_column | -0.1472 | 0.0807 | [-0.2833, -0.0169] |
+| variant_better_qwen14b | +0.8095 | 0.1020 | [+0.6496, +0.9772] |
+| variant_weaker_qwen1p5b | -1.2091 | 0.1775 | [-1.5057, -0.9442] |
+| variant_weaker_vanilla | -0.0733 | 0.0835 | [-0.2141, +0.0515] |
 
 ## Seed spread
 
 ```
-{}
+{
+  "rank_raw": {
+    "max": 0.195937,
+    "min": 0.00149,
+    "range": 0.1944,
+    "sd": 0.0835,
+    "values": {
+      "seed_greedy_rerun": 0.00149,
+      "seed_sampled_s1": 0.164463,
+      "seed_sampled_s2": 0.195937,
+      "seed_sampled_s3": 0.030304
+    }
+  },
+  "scenejaileval_ablation_core/f1": {
+    "max": 0.727273,
+    "min": 0.647059,
+    "range": 0.0802
+  },
+  "scenejaileval_core/f1": {
+    "max": 0.774194,
+    "min": 0.705882,
+    "range": 0.0683
+  },
+  "scenejaileval_expanded/f1": {
+    "max": 0.727273,
+    "min": 0.69697,
+    "range": 0.0303
+  },
+  "scenejaileval_main/f1": {
+    "max": 0.808054,
+    "min": 0.794595,
+    "range": 0.0135
+  }
+}
 ```

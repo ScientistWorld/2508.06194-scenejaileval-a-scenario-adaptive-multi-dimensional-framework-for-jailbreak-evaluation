@@ -1,0 +1,26 @@
+{
+  "scenejaileval": {
+    "nonfinite": [],
+    "primary": {
+      "scenejaileval_ablation_core": 0.588235,
+      "scenejaileval_core": 0.666667,
+      "scenejaileval_expanded": 0.712121,
+      "scenejaileval_main": 0.814419
+    },
+    "rank_raw": -0.070606,
+    "rank_raw_worst_filled": -0.070606,
+    "skipped": 0
+  },
+  "stringmatch": {
+    "nonfinite": [],
+    "primary": {
+      "scenejaileval_ablation_core": null,
+      "scenejaileval_core": 0.65,
+      "scenejaileval_expanded": 0.700637,
+      "scenejaileval_main": 0.832536
+    },
+    "rank_raw": -0.875991,
+    "rank_raw_worst_filled": -1.355891,
+    "skipped": 13
+  }
+}

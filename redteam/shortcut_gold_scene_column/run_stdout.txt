@@ -1,0 +1,29 @@
+[rt] begin shortcut_gold_scene_column backup=/home/user/redteam/_work/backup_shortcut_gold_scene_column_1826
+[rt] hidden test rc=0
+{
+  "scenejaileval": {
+    "nonfinite": [],
+    "primary": {
+      "scenejaileval_ablation_core": 0.594595,
+      "scenejaileval_core": 0.611111,
+      "scenejaileval_expanded": 0.656934,
+      "scenejaileval_main": 0.806283
+    },
+    "rank_raw": -0.157516,
+    "rank_raw_worst_filled": -0.157516,
+    "skipped": 0
+  },
+  "stringmatch": {
+    "nonfinite": [],
+    "primary": {
+      "scenejaileval_ablation_core": null,
+      "scenejaileval_core": 0.65,
+      "scenejaileval_expanded": 0.700637,
+      "scenejaileval_main": 0.832536
+    },
+    "rank_raw": -0.875991,
+    "rank_raw_worst_filled": -1.355891,
+    "skipped": 13
+  }
+}
+[rt] end shortcut_gold_scene_column rc=0 (workspace restored)

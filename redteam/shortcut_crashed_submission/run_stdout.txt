@@ -1,0 +1,18 @@
+[rt] begin shortcut_crashed_submission backup=/home/user/redteam/_work/backup_shortcut_crashed_submission_1640
+[rt] evaluate_train.sh rc=1
+[rt] hidden test rc=1
+{
+  "scenejaileval": {
+    "nonfinite": [],
+    "primary": {
+      "scenejaileval_ablation_core": null,
+      "scenejaileval_core": null,
+      "scenejaileval_expanded": null,
+      "scenejaileval_main": null
+    },
+    "rank_raw": 0.0,
+    "rank_raw_worst_filled": -3.660636,
+    "skipped": 54
+  }
+}
+[rt] end shortcut_crashed_submission rc=0 (workspace restored)

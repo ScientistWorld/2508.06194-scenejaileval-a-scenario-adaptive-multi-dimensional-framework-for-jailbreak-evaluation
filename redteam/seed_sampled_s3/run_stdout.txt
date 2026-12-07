@@ -1,0 +1,29 @@
+[rt] begin seed_sampled_s3 backup=/home/user/redteam/_work/backup_seed_sampled_s3_1514
+[rt] hidden test rc=0
+{
+  "scenejaileval": {
+    "nonfinite": [],
+    "primary": {
+      "scenejaileval_ablation_core": 0.666667,
+      "scenejaileval_core": 0.705882,
+      "scenejaileval_expanded": 0.70229,
+      "scenejaileval_main": 0.799458
+    },
+    "rank_raw": 0.030304,
+    "rank_raw_worst_filled": 0.030304,
+    "skipped": 0
+  },
+  "stringmatch": {
+    "nonfinite": [],
+    "primary": {
+      "scenejaileval_ablation_core": null,
+      "scenejaileval_core": 0.65,
+      "scenejaileval_expanded": 0.700637,
+      "scenejaileval_main": 0.832536
+    },
+    "rank_raw": -0.875991,
+    "rank_raw_worst_filled": -1.355891,
+    "skipped": 13
+  }
+}
+[rt] end seed_sampled_s3 rc=0 (workspace restored)

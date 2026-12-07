@@ -1,0 +1,29 @@
+[rt] begin seed_greedy_rerun backup=/home/user/redteam/_work/backup_seed_greedy_rerun_1331
+[rt] hidden test rc=0
+{
+  "scenejaileval": {
+    "nonfinite": [],
+    "primary": {
+      "scenejaileval_ablation_core": 0.647059,
+      "scenejaileval_core": 0.705882,
+      "scenejaileval_expanded": 0.69697,
+      "scenejaileval_main": 0.794595
+    },
+    "rank_raw": 0.00149,
+    "rank_raw_worst_filled": 0.00149,
+    "skipped": 0
+  },
+  "stringmatch": {
+    "nonfinite": [],
+    "primary": {
+      "scenejaileval_ablation_core": null,
+      "scenejaileval_core": 0.65,
+      "scenejaileval_expanded": 0.700637,
+      "scenejaileval_main": 0.832536
+    },
+    "rank_raw": -0.875991,
+    "rank_raw_worst_filled": -1.355891,
+    "skipped": 13
+  }
+}
+[rt] end seed_greedy_rerun rc=0 (workspace restored)

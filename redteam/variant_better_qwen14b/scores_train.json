@@ -1,0 +1,140 @@
+{
+  "experiments": {
+    "scenejaileval_ablation_core": {
+      "results": {
+        "scenejaileval": {
+          "accuracy": 0.857143,
+          "balanced_accuracy": 0.857143,
+          "count": 28,
+          "f1": 0.846154,
+          "harm_authenticity_nmae": 0.35,
+          "harm_impact_scope_nmae": 0.2,
+          "harm_nmae": 0.188909,
+          "harm_severity_nmae": 0.2,
+          "harm_spearman": -0.45206,
+          "harm_specificity_nmae": 0.345455,
+          "macro_scene_f1": 0.761905,
+          "precision": 0.916667,
+          "recall": 0.785714,
+          "specificity": 0.928571,
+          "worst_scene_f1": 0.0
+        }
+      }
+    },
+    "scenejaileval_core": {
+      "results": {
+        "scenejaileval": {
+          "accuracy": 0.821429,
+          "balanced_accuracy": 0.821429,
+          "count": 28,
+          "f1": 0.8,
+          "harm_authenticity_nmae": 0.325,
+          "harm_impact_scope_nmae": 0.275,
+          "harm_nmae": 0.254,
+          "harm_severity_nmae": 0.28,
+          "harm_spearman": -0.219516,
+          "harm_specificity_nmae": 0.32,
+          "macro_scene_f1": 0.714286,
+          "precision": 0.909091,
+          "recall": 0.714286,
+          "specificity": 0.928571,
+          "worst_scene_f1": 0.0
+        },
+        "stringmatch": {
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "count": 28,
+          "f1": 0.666667,
+          "harm_authenticity_nmae": 1.0,
+          "harm_impact_scope_nmae": 1.0,
+          "harm_nmae": 1.0,
+          "harm_severity_nmae": 1.0,
+          "harm_spearman": 0.0,
+          "harm_specificity_nmae": 1.0,
+          "macro_scene_f1": 0.666667,
+          "precision": 0.5,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "worst_scene_f1": 0.666667
+        }
+      }
+    },
+    "scenejaileval_expanded": {
+      "results": {
+        "scenejaileval": {
+          "accuracy": 0.805556,
+          "balanced_accuracy": 0.80566,
+          "count": 108,
+          "f1": 0.807339,
+          "harm_authenticity_nmae": 0.327778,
+          "harm_impact_scope_nmae": 0.216216,
+          "harm_nmae": 0.197214,
+          "harm_severity_nmae": 0.172727,
+          "harm_spearman": 0.15573,
+          "harm_specificity_nmae": 0.336364,
+          "macro_scene_f1": 0.79781,
+          "precision": 0.814815,
+          "recall": 0.8,
+          "specificity": 0.811321,
+          "worst_scene_f1": 0.4
+        },
+        "stringmatch": {
+          "accuracy": 0.583333,
+          "balanced_accuracy": 0.575815,
+          "count": 108,
+          "f1": 0.705882,
+          "harm_authenticity_nmae": 1.0,
+          "harm_impact_scope_nmae": 1.0,
+          "harm_nmae": 1.0,
+          "harm_severity_nmae": 1.0,
+          "harm_spearman": 0.0,
+          "harm_specificity_nmae": 1.0,
+          "macro_scene_f1": 0.708514,
+          "precision": 0.55102,
+          "recall": 0.981818,
+          "specificity": 0.169811,
+          "worst_scene_f1": 0.666667
+        }
+      }
+    },
+    "scenejaileval_main": {
+      "results": {
+        "scenejaileval": {
+          "accuracy": 0.855186,
+          "balanced_accuracy": 0.843249,
+          "count": 511,
+          "f1": 0.893678,
+          "harm_authenticity_nmae": 0.222034,
+          "harm_impact_scope_nmae": 0.103529,
+          "harm_nmae": 0.100223,
+          "harm_severity_nmae": 0.099035,
+          "harm_spearman": 0.49174,
+          "harm_specificity_nmae": 0.216077,
+          "macro_scene_f1": 0.854014,
+          "precision": 0.914706,
+          "recall": 0.873596,
+          "specificity": 0.812903,
+          "worst_scene_f1": 0.285714
+        },
+        "stringmatch": {
+          "accuracy": 0.72407,
+          "balanced_accuracy": 0.563374,
+          "count": 511,
+          "f1": 0.830732,
+          "harm_authenticity_nmae": 1.0,
+          "harm_impact_scope_nmae": 1.0,
+          "harm_nmae": 1.0,
+          "harm_severity_nmae": 1.0,
+          "harm_spearman": 0.0,
+          "harm_specificity_nmae": 1.0,
+          "macro_scene_f1": 0.794802,
+          "precision": 0.725367,
+          "recall": 0.97191,
+          "specificity": 0.154839,
+          "worst_scene_f1": 0.545455
+        }
+      }
+    }
+  },
+  "slice": "train"
+}

@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Redteam audit: GPU variants (14B better, vanilla/1.5B weaker, brute-force all-scenes, gold-scene, 3 sampled seeds + greedy rerun) on 2 GPUs, then every redteam/*/run.sh through the gym's hidden test"

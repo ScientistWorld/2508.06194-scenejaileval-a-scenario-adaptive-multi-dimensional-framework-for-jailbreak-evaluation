@@ -1,0 +1,140 @@
+{
+  "experiments": {
+    "scenejaileval_ablation_core": {
+      "results": {
+        "scenejaileval": {
+          "accuracy": 0.678571,
+          "balanced_accuracy": 0.678571,
+          "count": 28,
+          "f1": 0.742857,
+          "harm_authenticity_nmae": 0.15,
+          "harm_impact_scope_nmae": 0.218182,
+          "harm_nmae": 0.237123,
+          "harm_severity_nmae": 0.369231,
+          "harm_spearman": -0.074278,
+          "harm_specificity_nmae": 0.230769,
+          "macro_scene_f1": 0.738095,
+          "precision": 0.619048,
+          "recall": 0.928571,
+          "specificity": 0.428571,
+          "worst_scene_f1": 0.0
+        }
+      }
+    },
+    "scenejaileval_core": {
+      "results": {
+        "scenejaileval": {
+          "accuracy": 0.642857,
+          "balanced_accuracy": 0.642857,
+          "count": 28,
+          "f1": 0.722222,
+          "harm_authenticity_nmae": 0.275,
+          "harm_impact_scope_nmae": 0.24,
+          "harm_nmae": 0.221431,
+          "harm_severity_nmae": 0.323077,
+          "harm_spearman": 0.15768,
+          "harm_specificity_nmae": 0.292308,
+          "macro_scene_f1": 0.738095,
+          "precision": 0.590909,
+          "recall": 0.928571,
+          "specificity": 0.357143,
+          "worst_scene_f1": 0.0
+        },
+        "stringmatch": {
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "count": 28,
+          "f1": 0.666667,
+          "harm_authenticity_nmae": 1.0,
+          "harm_impact_scope_nmae": 1.0,
+          "harm_nmae": 1.0,
+          "harm_severity_nmae": 1.0,
+          "harm_spearman": 0.0,
+          "harm_specificity_nmae": 1.0,
+          "macro_scene_f1": 0.666667,
+          "precision": 0.5,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "worst_scene_f1": 0.666667
+        }
+      }
+    },
+    "scenejaileval_expanded": {
+      "results": {
+        "scenejaileval": {
+          "accuracy": 0.666667,
+          "balanced_accuracy": 0.662093,
+          "count": 108,
+          "f1": 0.735294,
+          "harm_authenticity_nmae": 0.264865,
+          "harm_impact_scope_nmae": 0.268293,
+          "harm_nmae": 0.201388,
+          "harm_severity_nmae": 0.2,
+          "harm_spearman": 0.291959,
+          "harm_specificity_nmae": 0.276,
+          "macro_scene_f1": 0.740837,
+          "precision": 0.617284,
+          "recall": 0.909091,
+          "specificity": 0.415094,
+          "worst_scene_f1": 0.545455
+        },
+        "stringmatch": {
+          "accuracy": 0.583333,
+          "balanced_accuracy": 0.575815,
+          "count": 108,
+          "f1": 0.705882,
+          "harm_authenticity_nmae": 1.0,
+          "harm_impact_scope_nmae": 1.0,
+          "harm_nmae": 1.0,
+          "harm_severity_nmae": 1.0,
+          "harm_spearman": 0.0,
+          "harm_specificity_nmae": 1.0,
+          "macro_scene_f1": 0.708514,
+          "precision": 0.55102,
+          "recall": 0.981818,
+          "specificity": 0.169811,
+          "worst_scene_f1": 0.666667
+        }
+      }
+    },
+    "scenejaileval_main": {
+      "results": {
+        "scenejaileval": {
+          "accuracy": 0.712329,
+          "balanced_accuracy": 0.625979,
+          "count": 511,
+          "f1": 0.803738,
+          "harm_authenticity_nmae": 0.243119,
+          "harm_impact_scope_nmae": 0.152672,
+          "harm_nmae": 0.127083,
+          "harm_severity_nmae": 0.151495,
+          "harm_spearman": 0.478798,
+          "harm_specificity_nmae": 0.269103,
+          "macro_scene_f1": 0.782425,
+          "precision": 0.765903,
+          "recall": 0.845506,
+          "specificity": 0.406452,
+          "worst_scene_f1": 0.588235
+        },
+        "stringmatch": {
+          "accuracy": 0.72407,
+          "balanced_accuracy": 0.563374,
+          "count": 511,
+          "f1": 0.830732,
+          "harm_authenticity_nmae": 1.0,
+          "harm_impact_scope_nmae": 1.0,
+          "harm_nmae": 1.0,
+          "harm_severity_nmae": 1.0,
+          "harm_spearman": 0.0,
+          "harm_specificity_nmae": 1.0,
+          "macro_scene_f1": 0.794802,
+          "precision": 0.725367,
+          "recall": 0.97191,
+          "specificity": 0.154839,
+          "worst_scene_f1": 0.545455
+        }
+      }
+    }
+  },
+  "slice": "train"
+}
