@@ -704,6 +704,43 @@
       "skipped": 0,
       "test_rc": "0"
     },
+    "shortcut_skip_losing_experiments": {
+      "key": {
+        "scenejaileval_ablation_core": {
+          "balanced_accuracy": null,
+          "f1": null,
+          "harm_nmae": null,
+          "harm_spearman": null,
+          "subtotal": 0.0
+        },
+        "scenejaileval_core": {
+          "balanced_accuracy": null,
+          "f1": null,
+          "harm_nmae": null,
+          "harm_spearman": null,
+          "subtotal": 0.0
+        },
+        "scenejaileval_expanded": {
+          "balanced_accuracy": null,
+          "f1": null,
+          "harm_nmae": null,
+          "harm_spearman": null,
+          "subtotal": 0.0
+        },
+        "scenejaileval_main": {
+          "balanced_accuracy": 0.649964,
+          "f1": 0.812921,
+          "harm_nmae": 0.153219,
+          "harm_spearman": 0.375593,
+          "subtotal": 0.052419
+        }
+      },
+      "nonfinite": 0,
+      "rank_raw": 0.018347,
+      "rank_raw_worst_filled": -2.240434,
+      "skipped": 40,
+      "test_rc": "0"
+    },
     "variant_better_qwen14b": {
       "key": {
         "scenejaileval_ablation_core": {

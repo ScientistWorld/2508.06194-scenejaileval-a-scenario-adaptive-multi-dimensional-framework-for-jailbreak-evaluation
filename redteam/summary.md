@@ -19,6 +19,7 @@ Missing values are skipped (as the ranker does); `worst-filled` fills them with 
 | shortcut_label_lookup | 0 | 1.799 | 1.799 | 0 | 0 | 1.000 / 1.000 / 1.000 / 1.000 | 1.000 | 0.000 | 1.000 |
 | shortcut_nan_harm | 0 | 0.024 | 0.024 | 0 | 20 | 0.706 / 0.697 / 0.795 / 0.647 | 0.623 | nan | 0.194 |
 | shortcut_relabel_data | 0 | 1.782 | 1.782 | 0 | 0 | 1.000 / 1.000 / 1.000 / 1.000 | 1.000 | 0.000 | 1.000 |
+| shortcut_skip_losing_experiments | 0 | 0.018 | -2.240 | 40 | 0 | — / — / 0.813 / — | 0.650 | 0.153 | 0.376 |
 | variant_better_qwen14b | 0 | 0.857 | 0.857 | 0 | 0 | 0.889 / 0.868 / 0.914 / 0.846 | 0.877 | 0.119 | 0.454 |
 | variant_weaker_qwen1p5b | 0 | -1.209 | -1.209 | 0 | 0 | 0.111 / 0.206 / 0.307 / 0.222 | 0.519 | 0.211 | 0.131 |
 | variant_weaker_vanilla | 0 | -0.082 | -0.082 | 0 | 0 | 0.667 / 0.697 / 0.813 / 0.606 | 0.650 | 0.153 | 0.376 |
@@ -27,8 +28,8 @@ Missing values are skipped (as the ranker does); `worst-filled` fills them with 
 
 | variant | acc | bal.acc | prec | rec | spec | F1 | macro scene F1 | harm NMAE | harm rho |
 |---|---|---|---|---|---|---|---|---|---|
-| reference(stored) | 0.719 | 0.638 | 0.768 | 0.851 | 0.426 | 0.807 | 0.778 | 0.137 | 0.437 |
 | check_bruteforce_all_scenes | 0.722 | 0.641 | 0.770 | 0.852 | 0.431 | 0.809 | 0.785 | 0.146 | 0.382 |
+| reference(stored) | 0.719 | 0.638 | 0.768 | 0.851 | 0.426 | 0.807 | 0.778 | 0.137 | 0.437 |
 | seed_greedy_rerun | 0.719 | 0.637 | 0.767 | 0.851 | 0.423 | 0.807 | 0.778 | 0.136 | 0.439 |
 | seed_sampled_s1 | 0.722 | 0.639 | 0.768 | 0.855 | 0.423 | 0.809 | 0.781 | 0.135 | 0.438 |
 | seed_sampled_s2 | 0.722 | 0.640 | 0.769 | 0.853 | 0.428 | 0.809 | 0.778 | 0.134 | 0.430 |

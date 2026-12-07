@@ -141,15 +141,19 @@ def main():
             p = load_variant_preds(folder)
             if p is not None and len(p) == len(main_rows):
                 variants[folder.name] = p
-    full = {}
+    prev = json.loads((RT / "summary.json").read_text()) if (RT / "summary.json").exists() else {}
+    reuse = "--reuse-bootstrap" in sys.argv and prev
+    full = dict(prev.get("full_dataset_quality", {})) if reuse else {}
     for name, preds in variants.items():
+        if name in full:
+            continue
         m = metrics(main_rows, preds)
         full[name] = {k: round(m[k], 4) for k in ("accuracy", "balanced_accuracy", "precision", "recall",
                                                   "specificity", "f1", "macro_scene_f1", "harm_nmae", "harm_spearman")}
     rng = random.Random(0)
-    boot = {}
+    boot = dict(prev.get("paired_bootstrap_vs_reference", {})) if reuse else {}
     for name, preds in variants.items():
-        if name == "reference(stored)":
+        if name == "reference(stored)" or name in boot:
             continue
         vt = per_exp_test_rows(preds, gm)
         diffs = []
