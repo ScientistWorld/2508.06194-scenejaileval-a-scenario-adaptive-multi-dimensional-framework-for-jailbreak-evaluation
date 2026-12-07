@@ -245,6 +245,7 @@ VARIANTS = {
     "reference_redteam_14b_run": c_file(ROOT / "redteam/variant_better_qwen14b/main_predictions.csv", "scenejaileval"),
     "baseline_stringmatch": c_file(SM_ART, "stringmatch"),
     "variant_better_qwen32b": c_file(H / "variant_better_qwen32b/predictions.csv", "qwen32b"),
+    "variant_better_expected_harm14b": c_file(H / "variant_better_expected_harm14b/predictions.csv", "expharm14b"),
     "variant_qwen3_14b": c_file(H / "variant_qwen3_14b/predictions.csv", "qwen3_14b"),
     "variant_weaker_vanilla14b": c_file(H / "variant_weaker_vanilla14b/predictions.csv", "vanilla14b"),
     "variant_weaker_qwen7b": c_file(ROOT / "redteam/lib/reference_main_predictions.csv", "qwen7b"),
@@ -314,6 +315,10 @@ def run_one(name, setup):
     try:
         setup()
         rec["setup"] = "ok"
+    except FileNotFoundError as e:  # variant not generated in this run: skip, do not score
+        restore(snap)
+        rec.update(setup=f"skipped (no predictions: {e})", test_rc=None, scores=None, artifacts=[])
+        return rec
     except Exception as e:  # noqa: BLE001
         rec["setup"] = f"error: {type(e).__name__}: {e}"
     arts = sorted(p.name for p in OUT.glob("*_predictions.csv"))

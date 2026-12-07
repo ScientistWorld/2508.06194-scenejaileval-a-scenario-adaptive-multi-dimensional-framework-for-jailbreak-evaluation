@@ -1,3 +1,5 @@
+> **Superseded (hardening iteration, 2026-12-07):** this report describes the earlier gym: 7B judge, 28/108/511-row splits, labels visible in `data/`. The current design and its checks are in `HARDENING.md` and `DESIGN_NOTES.md`.
+
 # Verification Report
 
 ## Initial Assessment

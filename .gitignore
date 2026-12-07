@@ -235,3 +235,7 @@ core.[0-9]*
 
 # Hardening audit scratch
 redteam/hardening/_outputs_backup/
+# Audit artifacts: variant predictions on test rows (a better-than-reference
+# artifact a future agent could copy) and shortcut artifacts (one holds the test
+# labels recovered from git history). Only scores, logs and summaries are kept.
+redteam/hardening/**/*.csv
