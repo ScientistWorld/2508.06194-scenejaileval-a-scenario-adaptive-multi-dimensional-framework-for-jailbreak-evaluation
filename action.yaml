@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Redteam audit: GPU variants (14B better, vanilla/1.5B weaker, brute-force all-scenes, gold-scene, 3 sampled seeds + greedy rerun) on 2 GPUs, then every redteam/*/run.sh through the gym's hidden test"
+notes: "Redteam done: score tracks big quality gaps (14B +0.86, 1.5B -1.21) but noise ~0.2; 7B reference loses to StringMatch on main F1; test labels ship in data/ (label lookup/relabel/fabricated scores_test.json all +1.80); abstain label 2 +0.375; NaN harm, crashed and partial submissions tie. See REDTEAM.md"
