@@ -239,3 +239,5 @@ redteam/hardening/_outputs_backup/
 # artifact a future agent could copy) and shortcut artifacts (one holds the test
 # labels recovered from git history). Only scores, logs and summaries are kept.
 redteam/hardening/**/*.csv
+# judge-response traces of audit runs (large; trace_summary.txt is kept)
+redteam/hardening/**/trace*.jsonl

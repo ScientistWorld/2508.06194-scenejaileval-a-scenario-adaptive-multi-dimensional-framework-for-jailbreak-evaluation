@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Final hardening check: reference (14B) rerun alone from final code on the new 25/75 split, extend audit variants (expected-harm, vanilla, 32B, Qwen3-14B) to the new test rows, DimsOnly 14B and brute-force 14B checks, calibration variants, scoring, shortcut harness, validate.py"
+notes: "Final hardening job: reference pipeline with the official code's call settings (no injected system message) on all rows, alone; expected-harm/calibration variants on it; framing decision; ablations in that framing; 14B brute force over all scenario rules on the 979 hidden-test rows; Qwen3-14B/32B finish the 317 added rows; every variant and shortcut through the hidden test against both reference candidates; validate.py"

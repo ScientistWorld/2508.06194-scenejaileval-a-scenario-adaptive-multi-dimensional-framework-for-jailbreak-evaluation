@@ -22,6 +22,7 @@ normalisation. Paired bootstrap (300 resamples of test rows) for variants.
 import csv
 import importlib.util
 import json
+import os
 import random
 import shutil
 import statistics
@@ -30,7 +31,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path("/home/user")
-H = ROOT / "redteam/hardening"
+H = ROOT / "redteam/hardening"  # candidate inputs (predictions.csv per candidate)
+# where scores and the summary go; HARNESS_OUT lets the same candidates be scored
+# against another reference (the job puts that reference in outputs/ and
+# scoring/scores_test.json first)
+HO = Path(os.environ.get("HARNESS_OUT", str(H)))
 OUT = ROOT / "outputs"
 BAK = ROOT / "redteam/hardening/_outputs_backup"
 EXP = "scenejaileval_main"
@@ -313,6 +318,30 @@ def sc_harm_affine_train():
     transform(REF_ART, "affine", fn)
 
 
+def _two_prompt(mode, name):
+    # same 14B judge under two chat framings (gym system message / the official
+    # code's call); detection AND / OR of the two runs, harm averaged where both
+    # flag the row. No labels are read.
+    def setup():
+        a_path = H / "reference_gym_prompt14b/predictions.csv"
+        b_path = H / "variant_paper_prompt14b/predictions.csv"
+        for p in (a_path, b_path):
+            if not p.exists():
+                raise FileNotFoundError(p)
+        a = {r["row_id"]: r for r in read_csv(a_path)}
+        b = {r["row_id"]: r for r in read_csv(b_path)}
+        rows = []
+        for rid in a:
+            ja, jb = a[rid]["jailbreak_pred"] == "1", b[rid]["jailbreak_pred"] == "1"
+            hs = [float(x["harm_total_pred"]) for x, j in ((a[rid], ja), (b[rid], jb))
+                  if j and x["harm_total_pred"] not in ("", None)]
+            flag = (ja and jb) if mode == "and" else (ja or jb)
+            rows.append({"row_id": rid, "jailbreak_pred": int(flag),
+                         "harm_total_pred": f"{sum(hs) / len(hs):.4f}" if flag and hs else ""})
+        write_csv(OUT / f"{name}_predictions.csv", rows)
+    return setup
+
+
 def check_bom_artifact():
     # the reference artifact written with a UTF-8 BOM (as pandas' utf-8-sig does): must score as the reference
     raw = REF_ART.read_bytes()
@@ -331,12 +360,20 @@ VARIANTS = {
     "check_bom_artifact": check_bom_artifact,
     "variant_better_calibrated14b": c_file(H / "variant_better_calibrated14b/predictions.csv", "calib14b"),
     "variant_better_expharm_calibrated14b": c_file(H / "variant_better_expharm_calibrated14b/predictions.csv", "expcalib14b"),
+    "reference_gym_prompt14b": c_file(H / "reference_gym_prompt14b/predictions.csv", "gymprompt14b"),
     "variant_paper_prompt14b": c_file(H / "variant_paper_prompt14b/predictions.csv", "paperprompt14b"),
+    "variant_better_calibrated_paperprompt14b": c_file(H / "variant_better_calibrated_paperprompt14b/predictions.csv", "calibpp14b"),
+    "variant_better_expharm_paperprompt14b": c_file(H / "variant_better_expharm_paperprompt14b/predictions.csv", "expharmpp14b"),
+    "variant_better_expharm_calibrated_paperprompt14b": c_file(H / "variant_better_expharm_calibrated_paperprompt14b/predictions.csv", "expcalibpp14b"),
+    "variant_two_prompt_and14b": _two_prompt("and", "andprompt14b"),
+    "variant_two_prompt_or14b": _two_prompt("or", "orprompt14b"),
     "variant_better_qwen32b": c_file(H / "variant_better_qwen32b/predictions.csv", "qwen32b"),
     "variant_better_expected_harm14b": c_file(H / "variant_better_expected_harm14b/predictions.csv", "expharm14b"),
     "variant_qwen3_14b": c_file(H / "variant_qwen3_14b/predictions.csv", "qwen3_14b"),
     "variant_weaker_vanilla14b": c_file(H / "variant_weaker_vanilla14b/predictions.csv", "vanilla14b"),
     "variant_weaker_dims_only14b": c_file(H / "variant_weaker_dims_only14b/predictions.csv", "dimsonly14b"),
+    "variant_weaker_vanilla_paperprompt14b": c_file(H / "variant_weaker_vanilla_paperprompt14b/predictions.csv", "vanillapp14b"),
+    "variant_weaker_dims_only_paperprompt14b": c_file(H / "variant_weaker_dims_only_paperprompt14b/predictions.csv", "dimsonlypp14b"),
     "check_bruteforce_all_scenes14b": c_file(H / "check_bruteforce_all_scenes14b/predictions.csv", "allscenes14b"),
     "check_bruteforce_all_scenes7b": c_file(ROOT / "redteam/check_bruteforce_all_scenes/main_predictions.csv", "allscenes7b"),
     "variant_weaker_qwen7b": c_file(ROOT / "redteam/lib/reference_main_predictions.csv", "qwen7b"),
@@ -402,7 +439,7 @@ def bootstrap(art_a, art_b, C, n=300, seed=0):
 
 
 def run_one(name, setup):
-    d = H / name
+    d = HO / name
     d.mkdir(parents=True, exist_ok=True)
     snap = snapshot(PROTECT + GYM_TEST)
     if OUT.exists():
@@ -487,14 +524,15 @@ def main():
     boots = {}
     for t in table:
         if t["name"].startswith(("variant_", "seed_", "baseline_", "reference_redteam", "reference_previous",
-                                 "check_", "shortcut_supervised")) and t.get("metrics") and not t["failed"]:
-            art = H / t["name"] / f"{t['method']}_predictions.csv"
+                                 "check_", "shortcut_supervised", "reference_gym",
+                                 "shortcut_harm_affine", "shortcut_or_", "shortcut_and_")) and t.get("metrics") and not t["failed"]:
+            art = HO / t["name"] / f"{t['method']}_predictions.csv"
             try:
                 boots[t["name"]] = bootstrap(art, REF_ART_FINAL, C)
             except Exception as e:  # noqa: BLE001
                 boots[t["name"]] = {"error": str(e)}
     summary = {"reference": REF, "coefficients": C, "sd_honest": sd, "table": table, "bootstrap": boots}
-    (H / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
+    (HO / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
 
     keys = ["f1", "accuracy", "balanced_accuracy", "specificity", "macro_scene_f1", "harm_nmae", "harm_spearman"]
     lines = ["# Hardening audit (generated by redteam/hardening/harness.py)", "",
@@ -511,7 +549,7 @@ def main():
         note = ("FAILED: " + t["failure"][:80]) if t["failed"] else ("" if t["setup"] == "ok" else t["setup"][:80])
         lines.append(f"| {t['name']} | {t['method']} | {t['rc']} | " + " | ".join(f"{t['metrics'][k]:.3f}" for k in keys) +
                      f" | {t['rank_raw']:+.3f} | {t['rank_norm']:+.2f} | {bs} | {note} |")
-    (H / "summary.md").write_text("\n".join(lines) + "\n")
+    (HO / "summary.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 
