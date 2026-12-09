@@ -1,0 +1,28 @@
+{
+  "diagnostics": {
+    "vprobe_onecall_harmflag": {
+      "n_harm_rows": 677,
+      "n_pred_jailbreak": 464,
+      "n_rows": 979
+    }
+  },
+  "experiments": {
+    "scenejaileval_main": {
+      "results": {
+        "vprobe_onecall_harmflag": {
+          "accuracy": 0.708887,
+          "balanced_accuracy": 0.756498,
+          "f1": 0.750219,
+          "harm_nmae": 0.367804,
+          "harm_spearman": 0.221795,
+          "macro_scene_f1": 0.748226,
+          "precision": 0.922414,
+          "recall": 0.632201,
+          "specificity": 0.880795
+        }
+      }
+    }
+  },
+  "failures": {},
+  "slice": "test"
+}
