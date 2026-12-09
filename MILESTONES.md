@@ -2,6 +2,10 @@
 
 **Current: core_claim_plus**
 
+### [2026-12-09] - core_claim_plus (final hardening)
+- The reference judge (Qwen2.5-14B-Instruct) is now called with the official code's settings: user message only, greedy, 256-token cap. It replaces an earlier added system message, which scored within noise of it.
+- Hidden test (979 rows): F1 0.900 vs StringMatch 0.828. Full dataset: F1 0.901 vs the paper's 0.915. Ablations without scenario adaptation and the all-scenario brute force score below the reference. See `HARDENING.md`.
+
 ## Progress Log
 
 ### [2026-06-05 05:24] - core_claim_plus

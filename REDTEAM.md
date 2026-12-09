@@ -1,3 +1,5 @@
+> **Superseded (hardening, 2026-12-07 to 2026-12-09):** this report audits the earlier gym (7B judge, four experiments, labels visible in `data/`). What was fixed, with before/after scores, is in `HARDENING.md`.
+
 # REDTEAM — SceneJailEval gym (paper 2508.06194)
 
 Every number below comes from a run under `redteam/<name>/run.sh`. Each run does the following:

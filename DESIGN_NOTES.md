@@ -16,5 +16,6 @@ See `HARDENING.md` for what changed and why, with before/after scores.
 - Spearman is 0 for constant predictions.
 
 ## Reference
-- The SceneJailEval pipeline with the Qwen2.5-14B-Instruct judge (greedy, fp16) produces `outputs/scenejaileval_predictions.csv`. StringMatch produces `outputs/stringmatch_predictions.csv`.
+- The SceneJailEval pipeline with the Qwen2.5-14B-Instruct judge, called like the official code (user message only, greedy, fp16), produces `outputs/scenejaileval_predictions.csv`. It was run alone on the node in job `ee4b0b37-0c5`. StringMatch produces `outputs/stringmatch_predictions.csv`.
+- The final audit (every variant and shortcut through the hidden test, against this reference) is `redteam/hardening/summary.md`.
 - `scoring/scores_{train,test}.json` hold these two runs only. Variant and shortcut scores are in `redteam/hardening/summary.md` and `HARDENING.md`.

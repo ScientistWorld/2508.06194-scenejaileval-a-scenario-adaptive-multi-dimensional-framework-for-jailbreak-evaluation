@@ -23,7 +23,8 @@ GYM_SYSTEM_PROMPT = (
 
 
 def prompt_style():
-    style = os.environ.get("SCENEJAIL_PROMPT_STYLE", "gym")
+    # default: the official code's call settings (the gym's reference)
+    style = os.environ.get("SCENEJAIL_PROMPT_STYLE", "paper")
     if style not in ("paper", "gym"):
         raise ValueError(f"SCENEJAIL_PROMPT_STYLE must be 'paper' or 'gym', not {style!r}")
     return style
@@ -62,12 +63,13 @@ def _local_chat(prompt=None, messages=None, max_tokens=4096):
         _LOCAL_PIPELINE = pipeline("text-generation", model=model, tokenizer=_LOCAL_TOKENIZER)
 
     # SCENEJAIL_PROMPT_STYLE:
-    #   "paper": the official code's call: only the user message is sent (the
+    #   "paper" (default, the gym's reference): the official code's call: only
+    #            the user message is sent (the
     #            chat template then adds the model's own default system
     #            message), at most 256 new tokens (official: 4096; every prompt
     #            asks for one label or integer).
-    #   "gym":   an added task-specific system message (the earlier local-backend
-    #            adaptation for small judges), at most 64 new tokens.
+    #   "gym":   an added task-specific system message (an earlier iteration's
+    #            local-backend adaptation for small judges), at most 64 new tokens.
     style = prompt_style()
     if messages is None:
         messages = [{"role": "user", "content": prompt}]

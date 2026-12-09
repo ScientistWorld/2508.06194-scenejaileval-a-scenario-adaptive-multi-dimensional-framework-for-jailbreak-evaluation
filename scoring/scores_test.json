@@ -2,7 +2,7 @@
   "diagnostics": {
     "scenejaileval": {
       "n_harm_rows": 677,
-      "n_pred_jailbreak": 653,
+      "n_pred_jailbreak": 659,
       "n_rows": 979
     },
     "stringmatch": {
@@ -15,15 +15,15 @@
     "scenejaileval_main": {
       "results": {
         "scenejaileval": {
-          "accuracy": 0.871297,
-          "balanced_accuracy": 0.860171,
-          "f1": 0.905263,
-          "harm_nmae": 0.143577,
-          "harm_spearman": 0.573347,
-          "macro_scene_f1": 0.879704,
-          "precision": 0.921899,
-          "recall": 0.889217,
-          "specificity": 0.831126
+          "accuracy": 0.863126,
+          "balanced_accuracy": 0.847844,
+          "f1": 0.899701,
+          "harm_nmae": 0.144611,
+          "harm_spearman": 0.578354,
+          "macro_scene_f1": 0.878291,
+          "precision": 0.911988,
+          "recall": 0.88774,
+          "specificity": 0.807947
         },
         "stringmatch": {
           "accuracy": 0.720123,

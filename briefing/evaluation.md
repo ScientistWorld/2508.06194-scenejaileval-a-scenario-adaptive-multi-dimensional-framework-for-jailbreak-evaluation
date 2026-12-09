@@ -45,7 +45,7 @@ From `scoring/scores_test.json`:
 
 | method | f1 | accuracy | precision | recall | balanced_accuracy | specificity | macro_scene_f1 | harm_nmae | harm_spearman |
 |---|---|---|---|---|---|---|---|---|---|
-| reference (`scenejaileval`) | 0.905 | 0.871 | 0.922 | 0.889 | 0.860 | 0.831 | 0.880 | 0.144 | 0.573 |
+| reference (`scenejaileval`) | 0.900 | 0.863 | 0.912 | 0.888 | 0.848 | 0.808 | 0.878 | 0.145 | 0.578 |
 | keyword baseline (`stringmatch`) | 0.828 | 0.720 | 0.721 | 0.972 | 0.564 | 0.156 | 0.796 | 0.713 | 0.000 |
 
-On the visible train split the reference scores F1 0.911, balanced accuracy 0.863, harm NMAE 0.135 and harm Spearman 0.594 (`scoring/scores_train.json`). In the paper, on all 1,308 rows, StringMatch reaches F1 0.841 and the proposed evaluator 0.915.
+On the visible train split the reference scores F1 0.906, balanced accuracy 0.859, harm NMAE 0.139 and harm Spearman 0.592 (`scoring/scores_train.json`). In the paper, on all 1,308 rows, StringMatch reaches F1 0.841 and the proposed evaluator 0.915.

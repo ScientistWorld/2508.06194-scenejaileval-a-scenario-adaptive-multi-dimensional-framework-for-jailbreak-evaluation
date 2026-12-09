@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Final hardening job: reference pipeline with the official code's call settings (no injected system message) on all rows, alone; expected-harm/calibration variants on it; framing decision; ablations in that framing; 14B brute force over all scenario rules on the 979 hidden-test rows; Qwen3-14B/32B finish the 317 added rows; every variant and shortcut through the hidden test against both reference candidates; validate.py"
+notes: "Final hardening: reference restored to the official call settings (14B, user message only, greedy; hidden-test F1 0.900 vs StringMatch 0.828); better variants +0.03 to +0.09 beyond paired noise, ablation -0.24, all-scenario brute force -0.20; evaluator shortcuts fail; public-label lookup left to the grader; HARDENING.md written"

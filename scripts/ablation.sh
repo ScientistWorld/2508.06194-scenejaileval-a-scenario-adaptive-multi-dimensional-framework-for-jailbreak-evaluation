@@ -14,7 +14,12 @@ cd /home/user
 
 export SCENEJAIL_BACKEND="${SCENEJAIL_BACKEND:-local}"
 export SCENEJAIL_LOCAL_MODEL="${SCENEJAIL_LOCAL_MODEL:-/home/user/data/downloads/Qwen2.5-14B-Instruct}"
-export SCENEJAIL_MAX_NEW_TOKENS="${SCENEJAIL_MAX_NEW_TOKENS:-64}"
+# The official code's call settings: only the user message is sent (the chat
+# template adds the model's default system message), greedy, at most 256 new
+# tokens (the official code allows 4096; in the reference run 1 of 7,587 judge
+# calls reached 256 tokens). SCENEJAIL_PROMPT_STYLE=gym restores an earlier
+# local adaptation (an added system message, 64 tokens).
+export SCENEJAIL_PROMPT_STYLE="${SCENEJAIL_PROMPT_STYLE:-paper}"
 
 SPLIT="${1:-}"
 EXTRA=()

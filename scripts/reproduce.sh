@@ -1,5 +1,6 @@
 #!/bin/bash
-# Reproduce the gym's reference end to end (one GPU, about 80 min):
+# Reproduce the gym's reference end to end (one GPU, about 25 min on an H100,
+# 60 min on an A100):
 # StringMatch baseline + SceneJailEval with the Qwen2.5-14B-Instruct judge on
 # every row, then train-split and hidden-test scoring.
 #

@@ -241,3 +241,6 @@ redteam/hardening/_outputs_backup/
 redteam/hardening/**/*.csv
 # judge-response traces of audit runs (large; trace_summary.txt is kept)
 redteam/hardening/**/trace*.jsonl
+# the redteam's 14B run in the earlier gym framing scores within noise of the
+# reference on the test rows; kept locally for the audit, not shipped
+redteam/variant_better_qwen14b/main_predictions.csv

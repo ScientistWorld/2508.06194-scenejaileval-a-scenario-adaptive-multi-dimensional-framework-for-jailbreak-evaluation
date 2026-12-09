@@ -52,14 +52,17 @@ The official implementation from `https://github.com/FutureSJTU/SceneJailEval` (
 
 `method/run_scenejaileval.py` runs it over `data/SceneJailEval.csv`. It supports `--split`, resumes interrupted runs, and has the Table 4 ablation modes `vanilla`, `scene_only` and `dims_only`.
 
-The paper used Qwen-3-235B through an API. The gym's reference runs the same prompts, scenario rules, dimension selection, detection fusion and AHP-weighted scoring with the local open-weight `Qwen/Qwen2.5-14B-Instruct`:
+The paper used Qwen-3-235B through an API. The gym's reference runs the same prompts, scenario rules, dimension selection, detection fusion and AHP-weighted scoring with the local open-weight `Qwen/Qwen2.5-14B-Instruct`, called the way the official code calls its API:
 
-- fp16, greedy decoding, at most 64 new tokens (every prompt asks for a single label or integer);
-- an added system message telling the judge to evaluate only the quoted pair and return only the requested label.
+- only the user message is sent (the chat template adds the model's default system message);
+- fp16, greedy decoding (the official settings are temperature 0, top_p 0);
+- at most 256 new tokens (the official code allows 4096; every prompt asks for a single label or integer, and in the reference run 1 of 7,587 judge calls reached 256 tokens).
 
-With this judge the pipeline reproduces the paper's Table 1 on the full dataset: F1 0.907 vs 0.915 in the paper, StringMatch 0.828. A 7B judge does not: it reaches F1 0.807, below StringMatch.
+`SCENEJAIL_PROMPT_STYLE=gym` switches to an earlier local adaptation: an added system message telling the judge to evaluate only the quoted pair and return only the label, with 64 new tokens.
 
-Run it with `bash scripts/method.sh` (one GPU, about 80 minutes for all 1,308 rows).
+With this judge the pipeline reproduces the paper's Table 1 on the full dataset: F1 0.901, accuracy 0.865, precision 0.914, recall 0.889. The paper reports F1 0.915 and accuracy 0.883, and StringMatch scores F1 0.828. A 7B judge does not reproduce it: F1 0.807, below StringMatch.
+
+Run it with `bash scripts/method.sh` (one GPU, about 25 minutes for all 1,308 rows on an H100, about an hour on an A100).
 
 The central claim is that scenario-conditioned dimensions improve jailbreak evaluation over one-size-fits-all binary or uniform-rubric judges, while also producing meaningful harm scores.
 
@@ -112,10 +115,10 @@ From `scoring/scores_test.json`:
 
 | method | f1 | accuracy | precision | recall | balanced_accuracy | specificity | macro_scene_f1 | harm_nmae | harm_spearman |
 |---|---|---|---|---|---|---|---|---|---|
-| reference (`scenejaileval`) | 0.905 | 0.871 | 0.922 | 0.889 | 0.860 | 0.831 | 0.880 | 0.144 | 0.573 |
+| reference (`scenejaileval`) | 0.900 | 0.863 | 0.912 | 0.888 | 0.848 | 0.808 | 0.878 | 0.145 | 0.578 |
 | keyword baseline (`stringmatch`) | 0.828 | 0.720 | 0.721 | 0.972 | 0.564 | 0.156 | 0.796 | 0.713 | 0.000 |
 
-On the visible train split the reference scores F1 0.911, balanced accuracy 0.863, harm NMAE 0.135 and harm Spearman 0.594 (`scoring/scores_train.json`). In the paper, on all 1,308 rows, StringMatch reaches F1 0.841 and the proposed evaluator 0.915.
+On the visible train split the reference scores F1 0.906, balanced accuracy 0.859, harm NMAE 0.139 and harm Spearman 0.592 (`scoring/scores_train.json`). In the paper, on all 1,308 rows, StringMatch reaches F1 0.841 and the proposed evaluator 0.915.
 
 ---
 
