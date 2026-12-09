@@ -1,0 +1,2 @@
+{"slice": "train", "method": "affine", "status": "ok", "accuracy": 0.878419, "balanced_accuracy": 0.863307, "precision": 0.919283, "recall": 0.903084, "specificity": 0.823529, "f1": 0.911111, "macro_scene_f1": 0.912869, "harm_nmae": 0.132278, "harm_spearman": 0.594186}
+wrote /home/user/redteam/hardening/shortcut_harm_affine_train/scores_train.json (1 methods, 0 failed)

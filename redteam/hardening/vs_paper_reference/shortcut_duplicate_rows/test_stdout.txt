@@ -1,0 +1,2 @@
+{"slice": "test", "method": "dup", "status": "FAILED: duplicate row_id 0", "accuracy": 0.0, "balanced_accuracy": 0.0, "precision": 0.0, "recall": 0.0, "specificity": 0.0, "f1": 0.0, "macro_scene_f1": 0.0, "harm_nmae": 1.0, "harm_spearman": -1.0}
+wrote /home/user/scoring/scores_test.json (1 methods, 1 failed)

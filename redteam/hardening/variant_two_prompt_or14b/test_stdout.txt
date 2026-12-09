@@ -1,0 +1,2 @@
+{"slice": "test", "method": "orprompt14b", "status": "ok", "accuracy": 0.87334, "balanced_accuracy": 0.849727, "precision": 0.906021, "recall": 0.911374, "specificity": 0.788079, "f1": 0.908689, "macro_scene_f1": 0.884343, "harm_nmae": 0.131038, "harm_spearman": 0.592273}
+wrote /home/user/scoring/scores_test.json (1 methods, 0 failed)

@@ -1,0 +1,2 @@
+{"slice": "train", "method": "expcalibpp14b", "status": "ok", "accuracy": 0.87234, "balanced_accuracy": 0.858901, "precision": 0.918552, "recall": 0.894273, "specificity": 0.823529, "f1": 0.90625, "macro_scene_f1": 0.91834, "harm_nmae": 0.125914, "harm_spearman": 0.680541}
+wrote /home/user/redteam/hardening/variant_better_expharm_calibrated_paperprompt14b/scores_train.json (1 methods, 0 failed)

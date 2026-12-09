@@ -1,0 +1,28 @@
+{
+  "diagnostics": {
+    "qwen32b": {
+      "n_harm_rows": 677,
+      "n_pred_jailbreak": 739,
+      "n_rows": 979
+    }
+  },
+  "experiments": {
+    "scenejaileval_main": {
+      "results": {
+        "qwen32b": {
+          "accuracy": 0.863126,
+          "balanced_accuracy": 0.81116,
+          "f1": 0.905367,
+          "harm_nmae": 0.128735,
+          "harm_spearman": 0.573073,
+          "macro_scene_f1": 0.882037,
+          "precision": 0.867388,
+          "recall": 0.946824,
+          "specificity": 0.675497
+        }
+      }
+    }
+  },
+  "failures": {},
+  "slice": "test"
+}

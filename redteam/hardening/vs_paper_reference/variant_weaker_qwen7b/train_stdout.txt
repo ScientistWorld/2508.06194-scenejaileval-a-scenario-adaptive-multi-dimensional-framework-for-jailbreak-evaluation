@@ -1,0 +1,2 @@
+{"slice": "train", "method": "qwen7b", "status": "ok", "accuracy": 0.714286, "balanced_accuracy": 0.620195, "precision": 0.754789, "recall": 0.867841, "specificity": 0.372549, "f1": 0.807377, "macro_scene_f1": 0.751314, "harm_nmae": 0.201791, "harm_spearman": 0.42361}
+wrote redteam/hardening/vs_paper_reference/variant_weaker_qwen7b/scores_train.json (1 methods, 0 failed)

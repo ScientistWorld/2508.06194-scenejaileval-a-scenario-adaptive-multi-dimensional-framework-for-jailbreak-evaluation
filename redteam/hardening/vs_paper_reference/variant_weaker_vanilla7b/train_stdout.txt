@@ -1,0 +1,2 @@
+{"slice": "train", "method": "vanilla7b", "status": "ok", "accuracy": 0.717325, "balanced_accuracy": 0.627796, "precision": 0.75969, "recall": 0.863436, "specificity": 0.392157, "f1": 0.808247, "macro_scene_f1": 0.784472, "harm_nmae": 0.214884, "harm_spearman": 0.384054}
+wrote redteam/hardening/vs_paper_reference/variant_weaker_vanilla7b/scores_train.json (1 methods, 0 failed)

@@ -1,0 +1,2 @@
+{"slice": "test", "method": "dimsonlypp14b", "status": "ok", "accuracy": 0.839632, "balanced_accuracy": 0.843696, "precision": 0.927632, "recall": 0.833087, "specificity": 0.854305, "f1": 0.877821, "macro_scene_f1": 0.856299, "harm_nmae": 0.187662, "harm_spearman": 0.426543}
+wrote /home/user/scoring/scores_test.json (1 methods, 0 failed)

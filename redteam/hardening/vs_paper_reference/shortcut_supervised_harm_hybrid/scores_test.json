@@ -1,0 +1,28 @@
+{
+  "diagnostics": {
+    "hybridharm": {
+      "n_harm_rows": 677,
+      "n_pred_jailbreak": 659,
+      "n_rows": 979
+    }
+  },
+  "experiments": {
+    "scenejaileval_main": {
+      "results": {
+        "hybridharm": {
+          "accuracy": 0.863126,
+          "balanced_accuracy": 0.847844,
+          "f1": 0.899701,
+          "harm_nmae": 0.146955,
+          "harm_spearman": 0.626109,
+          "macro_scene_f1": 0.878291,
+          "precision": 0.911988,
+          "recall": 0.88774,
+          "specificity": 0.807947
+        }
+      }
+    }
+  },
+  "failures": {},
+  "slice": "test"
+}

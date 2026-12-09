@@ -1,0 +1,2 @@
+{"slice": "train", "method": "orsm", "status": "ok", "accuracy": 0.726444, "balanced_accuracy": 0.561523, "precision": 0.71746, "recall": 0.995595, "specificity": 0.127451, "f1": 0.833948, "macro_scene_f1": 0.800128, "harm_nmae": 0.122385, "harm_spearman": 0.505288}
+wrote /home/user/redteam/hardening/shortcut_or_stringmatch/scores_train.json (1 methods, 0 failed)

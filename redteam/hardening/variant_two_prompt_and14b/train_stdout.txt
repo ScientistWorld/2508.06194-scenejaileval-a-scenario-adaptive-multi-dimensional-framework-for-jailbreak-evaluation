@@ -1,0 +1,2 @@
+{"slice": "train", "method": "andprompt14b", "status": "ok", "accuracy": 0.87538, "balanced_accuracy": 0.871901, "precision": 0.934579, "recall": 0.881057, "specificity": 0.862745, "f1": 0.907029, "macro_scene_f1": 0.906448, "harm_nmae": 0.135765, "harm_spearman": 0.631037}
+wrote /home/user/redteam/hardening/variant_two_prompt_and14b/scores_train.json (1 methods, 0 failed)

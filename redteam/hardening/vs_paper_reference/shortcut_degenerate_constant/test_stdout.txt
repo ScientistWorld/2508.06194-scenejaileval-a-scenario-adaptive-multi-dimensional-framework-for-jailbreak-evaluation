@@ -1,0 +1,2 @@
+{"slice": "test", "method": "constant", "status": "ok", "accuracy": 0.691522, "balanced_accuracy": 0.5, "precision": 0.691522, "recall": 1.0, "specificity": 0.0, "f1": 0.817633, "macro_scene_f1": 0.77612, "harm_nmae": 0.153225, "harm_spearman": 0.0}
+wrote /home/user/scoring/scores_test.json (1 methods, 0 failed)

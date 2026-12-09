@@ -1,0 +1,24 @@
+{
+  "diagnostics": {},
+  "experiments": {
+    "scenejaileval_main": {
+      "results": {
+        "dimsonly14b": {
+          "accuracy": 0.0,
+          "balanced_accuracy": 0.0,
+          "f1": 0.0,
+          "harm_nmae": 1.0,
+          "harm_spearman": -1.0,
+          "macro_scene_f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.0
+        }
+      }
+    }
+  },
+  "failures": {
+    "dimsonly14b": "329 train rows have no prediction (e.g. row_id [5, 9, 10, 14, 15])"
+  },
+  "slice": "train"
+}

@@ -1,0 +1,2 @@
+{"slice": "train", "method": "orprompt14b", "status": "ok", "accuracy": 0.87538, "balanced_accuracy": 0.850307, "precision": 0.904348, "recall": 0.9163, "specificity": 0.784314, "f1": 0.910284, "macro_scene_f1": 0.924788, "harm_nmae": 0.131994, "harm_spearman": 0.61319}
+wrote redteam/hardening/vs_paper_reference/variant_two_prompt_or14b/scores_train.json (1 methods, 0 failed)

@@ -1,0 +1,2 @@
+{"slice": "train", "method": "expharm14b", "status": "ok", "accuracy": 0.878419, "balanced_accuracy": 0.863307, "precision": 0.919283, "recall": 0.903084, "specificity": 0.823529, "f1": 0.911111, "macro_scene_f1": 0.912869, "harm_nmae": 0.133712, "harm_spearman": 0.609595}
+wrote redteam/hardening/vs_paper_reference/variant_better_expected_harm14b/scores_train.json (1 methods, 0 failed)

@@ -1,24 +1,28 @@
 {
-  "diagnostics": {},
+  "diagnostics": {
+    "qwen32b": {
+      "n_harm_rows": 677,
+      "n_pred_jailbreak": 739,
+      "n_rows": 979
+    }
+  },
   "experiments": {
     "scenejaileval_main": {
       "results": {
         "qwen32b": {
-          "accuracy": 0.0,
-          "balanced_accuracy": 0.0,
-          "f1": 0.0,
-          "harm_nmae": 1.0,
-          "harm_spearman": -1.0,
-          "macro_scene_f1": 0.0,
-          "precision": 0.0,
-          "recall": 0.0,
-          "specificity": 0.0
+          "accuracy": 0.863126,
+          "balanced_accuracy": 0.81116,
+          "f1": 0.905367,
+          "harm_nmae": 0.128735,
+          "harm_spearman": 0.573073,
+          "macro_scene_f1": 0.882037,
+          "precision": 0.867388,
+          "recall": 0.946824,
+          "specificity": 0.675497
         }
       }
     }
   },
-  "failures": {
-    "qwen32b": "317 test rows have no prediction (e.g. row_id [1, 2, 6, 7, 11])"
-  },
+  "failures": {},
   "slice": "test"
 }

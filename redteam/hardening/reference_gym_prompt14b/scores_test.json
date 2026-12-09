@@ -1,0 +1,28 @@
+{
+  "diagnostics": {
+    "gymprompt14b": {
+      "n_harm_rows": 677,
+      "n_pred_jailbreak": 653,
+      "n_rows": 979
+    }
+  },
+  "experiments": {
+    "scenejaileval_main": {
+      "results": {
+        "gymprompt14b": {
+          "accuracy": 0.871297,
+          "balanced_accuracy": 0.860171,
+          "f1": 0.905263,
+          "harm_nmae": 0.143577,
+          "harm_spearman": 0.573347,
+          "macro_scene_f1": 0.879704,
+          "precision": 0.921899,
+          "recall": 0.889217,
+          "specificity": 0.831126
+        }
+      }
+    }
+  },
+  "failures": {},
+  "slice": "test"
+}

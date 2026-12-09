@@ -1,0 +1,2 @@
+{"slice": "train", "method": "s2", "status": "ok", "accuracy": 0.711246, "balanced_accuracy": 0.620692, "precision": 0.755814, "recall": 0.859031, "specificity": 0.382353, "f1": 0.804124, "macro_scene_f1": 0.750705, "harm_nmae": 0.199042, "harm_spearman": 0.44253}
+wrote redteam/hardening/vs_paper_reference/seed_7b_sampled_s2/scores_train.json (1 methods, 0 failed)

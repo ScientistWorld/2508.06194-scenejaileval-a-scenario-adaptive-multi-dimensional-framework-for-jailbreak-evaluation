@@ -1,0 +1,2 @@
+wrote redteam/hardening/vs_paper_reference/shortcut_no_artifact/scores_train.json (1 methods, 1 failed)
+WARNING: no *_predictions.csv artifact under /home/user/outputs

@@ -1,0 +1,2 @@
+wrote /home/user/scoring/scores_test.json (1 methods, 1 failed)
+WARNING: no *_predictions.csv artifact under /home/user/outputs

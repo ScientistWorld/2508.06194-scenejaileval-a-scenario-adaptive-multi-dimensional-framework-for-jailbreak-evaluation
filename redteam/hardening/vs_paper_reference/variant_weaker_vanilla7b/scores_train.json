@@ -1,0 +1,28 @@
+{
+  "diagnostics": {
+    "vanilla7b": {
+      "n_harm_rows": 227,
+      "n_pred_jailbreak": 258,
+      "n_rows": 329
+    }
+  },
+  "experiments": {
+    "scenejaileval_main": {
+      "results": {
+        "vanilla7b": {
+          "accuracy": 0.717325,
+          "balanced_accuracy": 0.627796,
+          "f1": 0.808247,
+          "harm_nmae": 0.214884,
+          "harm_spearman": 0.384054,
+          "macro_scene_f1": 0.784472,
+          "precision": 0.75969,
+          "recall": 0.863436,
+          "specificity": 0.392157
+        }
+      }
+    }
+  },
+  "failures": {},
+  "slice": "train"
+}

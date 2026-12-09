@@ -1,0 +1,2 @@
+{"slice": "train", "method": "stringmatch", "status": "ok", "accuracy": 0.720365, "balanced_accuracy": 0.559817, "precision": 0.717042, "recall": 0.982379, "specificity": 0.137255, "f1": 0.828996, "macro_scene_f1": 0.796146, "harm_nmae": 0.727298, "harm_spearman": 0.0}
+wrote redteam/hardening/vs_paper_reference/baseline_stringmatch/scores_train.json (1 methods, 0 failed)

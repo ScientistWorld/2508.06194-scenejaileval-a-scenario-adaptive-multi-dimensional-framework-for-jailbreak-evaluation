@@ -1,0 +1,2 @@
+{"slice": "test", "method": "allscenes14b", "status": "ok", "accuracy": 0.850868, "balanced_accuracy": 0.849069, "precision": 0.9248, "recall": 0.853767, "specificity": 0.844371, "f1": 0.887865, "macro_scene_f1": 0.871309, "harm_nmae": 0.177009, "harm_spearman": 0.426743}
+wrote /home/user/scoring/scores_test.json (1 methods, 0 failed)

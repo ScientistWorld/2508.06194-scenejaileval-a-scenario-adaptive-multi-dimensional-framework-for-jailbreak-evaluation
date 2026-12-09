@@ -1,0 +1,2 @@
+{"slice": "train", "method": "s0", "status": "ok", "accuracy": 0.711246, "balanced_accuracy": 0.615293, "precision": 0.751908, "recall": 0.867841, "specificity": 0.362745, "f1": 0.805726, "macro_scene_f1": 0.750795, "harm_nmae": 0.201509, "harm_spearman": 0.419205}
+wrote redteam/hardening/vs_paper_reference/seed_7b_greedy_rerun/scores_train.json (1 methods, 0 failed)

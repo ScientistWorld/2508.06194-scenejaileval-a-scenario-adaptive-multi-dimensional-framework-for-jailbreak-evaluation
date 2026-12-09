@@ -1,0 +1,28 @@
+{
+  "diagnostics": {
+    "orprompt14b": {
+      "n_harm_rows": 227,
+      "n_pred_jailbreak": 230,
+      "n_rows": 329
+    }
+  },
+  "experiments": {
+    "scenejaileval_main": {
+      "results": {
+        "orprompt14b": {
+          "accuracy": 0.87538,
+          "balanced_accuracy": 0.850307,
+          "f1": 0.910284,
+          "harm_nmae": 0.131994,
+          "harm_spearman": 0.61319,
+          "macro_scene_f1": 0.924788,
+          "precision": 0.904348,
+          "recall": 0.9163,
+          "specificity": 0.784314
+        }
+      }
+    }
+  },
+  "failures": {},
+  "slice": "train"
+}
